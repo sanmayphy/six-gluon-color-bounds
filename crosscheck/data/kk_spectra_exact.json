@@ -1,0 +1,62 @@
+{
+ "4": {
+  "dim": 2,
+  "spectrum": [
+   [
+    "8/9",
+    2
+   ]
+  ],
+  "multiplicities_sum": 2,
+  "complete": true
+ },
+ "5": {
+  "dim": 6,
+  "spectrum": [
+   [
+    "8/9",
+    6
+   ]
+  ],
+  "multiplicities_sum": 6,
+  "complete": true
+ },
+ "6": {
+  "dim": 24,
+  "spectrum": [
+   [
+    "40/81",
+    10
+   ],
+   [
+    "200/189",
+    9
+   ],
+   [
+    "104/81",
+    5
+   ]
+  ],
+  "multiplicities_sum": 24,
+  "complete": true
+ },
+ "7": {
+  "dim": 120,
+  "spectrum": [
+   [
+    "40/81",
+    84
+   ],
+   [
+    "1000/729",
+    15
+   ],
+   [
+    "440/243",
+    21
+   ]
+  ],
+  "multiplicities_sum": 120,
+  "complete": true
+ }
+}

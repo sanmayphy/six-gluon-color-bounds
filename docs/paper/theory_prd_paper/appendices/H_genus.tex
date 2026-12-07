@@ -1,0 +1,137 @@
+%======================================================================================
+\section{Color loops and the genus at six points}
+\label{app:genus}
+%======================================================================================
+
+The genus expansion of Sec.~\ref{sec:expansion} is 't~Hooft's counting of powers of $N$~\cite{tHooft:1973alw}, applied to a single
+pair of traces. Here we draw it in the double-line notation of the large-$N$ literature~\cite{Coleman:1985rnk,Manohar:1998xv,Srednicki:2007qs,Schwartz:2014sze}
+and work it out for six gluons. The conventions are those of Sec.~\ref{sec:colour}: the U($N$) generators are normalized to
+$\Tr(T^aT^b)=\delta^{ab}$, with $a=0,\dots,N^2-1$ and $T^0=N^{-1/2}\mathbf 1$, and obey the Fierz identity
+$\sum_{a=0}^{N^2-1}T^a_{ij}T^a_{kl}=\delta_{il}\delta_{jk}$. Reference~\cite{Srednicki:2007qs} uses the same normalization and
+labels the U(1) generator $a=N^2$.
+
+In the double-line notation every fundamental index runs along a line, and the generator $T^{a_m}_{ij}$ of gluon $m$ is a
+pair of lines that carry its row index $i$ and its column index $j$. In the trace $t_\sigma^a$ the column index of each
+generator is the row index of the next one, so the $n$ double lines meet at a vertex in the cyclic order of $\sigma$. The
+complex conjugate $\overline{t_\tau^a}$ is a second vertex. By Hermiticity it equals $t_{\tau^R}^a$, so its cyclic order is
+that of $\tau^R$. With $\overline{T^a_{kl}}=T^a_{lk}$ the Fierz identity reads
+$\sum_{a=0}^{N^2-1}T^a_{ij}\overline{T^a_{kl}}=\delta_{ik}\delta_{jl}$, so the sum over $a_m$ joins the double line of gluon
+$m$ at one vertex to that at the other, row index to row index and column index to column index. Every index line then
+closes into a loop with a free sum $\sum_{i=1}^N\delta_{ii}=N$, and by the contraction rule of Sec.~\ref{sec:colour} the loops
+are the cycles of $\hat\sigma\hat\tau^{-1}$. Hence
+\begin{equation}
+\sum_{a_1,\dots,a_n=0}^{N^2-1}t_\sigma^a\,\overline{t_\tau^a}=N^{F},\qquad F=c(\hat\sigma\hat\tau^{-1}),
+\label{eq:dlsum}
+\end{equation}
+which is Eq.~\eqref{eq:CN}, since $C_N$ is real and symmetric. The double-line diagram is a vacuum diagram with $V=2$
+vertices, $E=n$ propagators and $F$ index loops. Gluing a disk into every index loop turns it into a closed orientable
+surface whose faces are the loops, and Euler's formula $V-E+F=2-2g$~\cite{tHooft:1973alw,Coleman:1985rnk,Manohar:1998xv,Srednicki:2007qs,Schwartz:2014sze} fixes its
+genus,
+\begin{equation}
+2-n+c(\hat\sigma\hat\tau^{-1})=2-2g ,
+\label{eq:euler}
+\end{equation}
+so that $C_N[\sigma,\tau]=N^{n-2g}$. This is the surface of Sec.~\ref{sec:expansion} described from the other side. There the
+two traces are its faces and the color loops its vertices; here the traces are the vertices and the color loops the
+faces.
+
+Every diagram has at least one index loop, and $n-F=2g$ is even. Hence $F\ge1$ for odd $n$ and $F\ge2$ for even $n$, and
+\begin{equation}
+0\le g\le g_{\max}=\Big\lfloor\frac{n-1}2\Big\rfloor .
+\label{eq:gmax}
+\end{equation}
+Every ordering reaches the upper bound with its reverse. For $\tau=\sigma^R$ the conjugate trace is
+$\overline{t_{\sigma^R}^a}=t_\sigma^a$, so both vertices carry the cyclic order of $\sigma$, and since
+$\widehat{\sigma^R}=\hat\sigma^{-1}$ the index loops are the cycles of
+\begin{equation}
+\hat\sigma\,\widehat{\sigma^R}^{\,-1}=\hat\sigma^{2},\qquad
+c(\hat\sigma^2)=\begin{cases}1,& n\ \text{odd},\\ 2,& n\ \text{even}.\end{cases}
+\label{eq:topgenus}
+\end{equation}
+The permutation $\hat\sigma^2$ moves every gluon two places along $\sigma$. For odd $n$ it is a single cycle, and for even
+$n$ it splits into the gluons at the odd and at the even positions of $\sigma$. The lowest power of $N$ in the color matrix
+is therefore $N$ for odd $n$ and $N^2$ for even $n$.
+
+\begin{figure*}
+\includegraphics[width=0.86\textwidth]{figures/fig_genus.pdf}
+\caption{Double-line diagrams of the color factor $C_N[\sigma,\tau]$ of six gluons for $\sigma=(1,2,3,4,5,6)$, drawn as
+Fig.~80.4 of Ref.~\cite{Srednicki:2007qs}. In each panel the trace $t_\sigma$ is on the left and the complex conjugate of the trace
+$t_\tau$ on the right, with the gluons listed in the order of the trace and the outer lines closing the traces. Each gluon
+is a double line, and each closed index line, drawn in its own color, gives a factor $N$. The arrows show the direction of
+the index lines at both traces. (a) $\tau=\sigma$: six loops, a sphere. (b) $\tau=(1,2,4,3,5,6)$: four loops, a torus.
+(c) $\tau=\sigma^R$: two loops, genus two.}
+\label{fig:genus}
+\end{figure*}
+
+Figure~\ref{fig:genus} shows the six-gluon case for $\sigma=(1,2,3,4,5,6)$, drawn in the way Fig.~80.4 of
+Ref.~\cite{Srednicki:2007qs} draws the four-gluon case. For $\tau=\sigma$ the six double lines run side by side, the index loops are the six gaps between
+neighboring double lines, counted around the circle, and the surface is a sphere. For $\tau=(1,2,4,3,5,6)$, which exchanges
+gluons 3 and 4, two double lines cross and three of the loops merge into one. Then $\hat\sigma\hat\tau^{-1}=(3\,5\,4)$ has
+four cycles, and the surface is a torus. For the reversed ordering $\tau=\sigma^R=(1,6,5,4,3,2)$ only the two loops of
+$\hat\sigma^2=(1\,3\,5)(2\,4\,6)$ remain, and the surface has genus two, the largest possible for six gluons.
+
+Let $d_g(n)$ be the number of orderings $\tau$ that form a genus-$g$ pair with a given ordering $\sigma$, its genus-$g$
+partners. It is the same for every
+ordering, because relabeling the gluons does not change the number of loops. Each ordering of six gluons has one partner at
+genus zero, itself, $d_1(6)=35$ at genus one and $d_2(6)=84$ at genus two, so every row of the six-gluon color matrix sums to
+\begin{equation}
+\sum_{\tau\in\mathcal O_6}C_N[\sigma,\tau]=N^6+35N^4+84N^2 .
+\label{eq:row6}
+\end{equation}
+The genus-one partners arise from $\sigma$ by exchanging two blocks of consecutive gluons, as in panel (b) of
+Fig.~\ref{fig:genus}. Two neighboring blocks are fixed by three cuts of the circle of $\sigma$, which gives $\binom63=20$
+partners, and two blocks that are not neighbors by four cuts, which gives $\binom64=15$. For example, $(1,4,5,2,3,6)$
+exchanges the blocks $\{2,3\}$ and $\{4,5\}$, and $(1,5,3,4,2,6)$ the blocks $\{2\}$ and $\{5\}$. The other 84 orderings,
+the reverse among them, have genus two.
+
+The same counting appears in $\mathcal N=4$ super-Yang-Mills theory, in the free two-point function of the chiral primary
+operator $\Tr Z^n$ built from a complex adjoint scalar $Z$. Its propagator, $\langle Z_{ij}\overline{Z_{kl}}\rangle=
+\delta_{ik}\delta_{jl}$, is the color sum over one gluon above. We label the fields of $\Tr Z^n$ by $1,\dots,n$ in cyclic order
+and each field of $\overline{\Tr Z^n}$ by its Wick partner. The labels of the second trace then form an ordering $\tau$, the
+$n$ contractions that differ by a rotation give the same $\tau$, and each contraction is the double-line diagram of
+$\sigma=(1,\dots,n)$ and $\tau$. Hence
+\begin{equation}
+\begin{aligned}
+&\big\langle\Tr Z^n\,\overline{\Tr Z^n}\big\rangle=n\sum_{\tau\in\mathcal O_n}C_N[\sigma,\tau]\\
+&\qquad=\frac1{n+1}\Big[\prod_{k=0}^{n}(N+k)-\prod_{k=0}^{n}(N-k)\Big].
+\end{aligned}
+\label{eq:bmn}
+\end{equation}
+The closed form is Eq.~(2.4) of Ref.~\cite{Kristjansen:2002bb}, where it was derived with matrix-model techniques. As the distribution of
+the number of cycles of $\hat\sigma\beta$ over the $n$-cycles $\beta$ it had been found by Zagier~\cite{Zagier1995OnTD}. At $n=6$ it
+reproduces Eq.~\eqref{eq:row6}. Expanding the two products in powers of $N$ gives the number of partners at every genus,
+\begin{equation}
+d_g(n)=\frac{2}{n(n+1)}\genfrac{[}{]}{0pt}{}{n+1}{n-2g},
+\label{eq:dg}
+\end{equation}
+where $\genfrac{[}{]}{0pt}{}{m}{k}$ is the coefficient of $N^k$ in $\prod_{j=0}^{m-1}(N+j)$, a Stirling number of the first kind,
+which counts the permutations of $m$ objects with $k$ cycles. In particular, $d_1(n)=\binom{n+1}4$. The genus expansion of
+this correlator was central to the comparison of $\mathcal N=4$
+super-Yang-Mills theory with strings on a plane wave, and its genus-one term was counted there by dividing the $n$
+contractions into three or four groups, $\binom n3+\binom n4=\binom{n+1}4$~\cite{Kristjansen:2002bb,Constable:2002hw}. These groups are the blocks
+exchanged above.
+
+The counts limit the interference terms of Eq.~\eqref{eq:Hg}. Since
+$2|\overline{A_\sigma}A_\tau|\le|A_\sigma|^2+|A_\tau|^2$, any vector of partial amplitudes obeys $|H_g|\le d_g(n)L$. Powers of
+$1/N^2$ alone therefore do not make subleading color small. For SU(3) the ratio $d_1(n)/N^2$ is $5/9$ for four gluons, but
+$15/9$ for five and $35/9$ for six. The bounds are attained together by the vector whose entries are all equal. It is the
+eigenvector of $C_N$ with the largest eigenvalue, the common row sum of $C_N$, and for six gluons and SU(3) it gives
+$r=160/27\approx5.9$. U(1) decoupling, $\sum_{\sigma\in\mathcal O_n}A_\sigma=0$, makes every amplitude orthogonal to this vector.
+
+For six gluons Eq.~\eqref{eq:Hg} gives $A^\dagger C_NA=N^6H_0+N^4H_1+N^2H_2$. U(1) decoupling sets
+$\Gamma_2=H_0+H_1+H_2=0$, and Eq.~\eqref{eq:partial} keeps a single correction,
+\begin{equation}
+r=\Big(1-\frac1{N^2}\Big)\Big(1+\frac{\Gamma_1}{N^2L}\Big),
+\label{eq:r6}
+\end{equation}
+with $\Gamma_1=L+H_1=-H_2$. Six-gluon MHV amplitudes stay far inside the bounds $|H_1|\le35L$ and $|H_2|\le84L$. By
+Eq.~\eqref{eq:r6} the floor~\eqref{eq:floor} and the ceiling~\eqref{eq:band} state that
+$0\le\Gamma_1\le\frac32L$, that is,
+\begin{equation}
+-L\le H_1\le\tfrac12L,\qquad -\tfrac32L\le H_2\le0 ,
+\label{eq:window6}
+\end{equation}
+with $(H_0,H_1,H_2)=(L,-L,0)$ at the planar events of the floor and $(L,\frac12L,-\frac32L)$ at the octahedral events of
+the ceiling. The 35 genus-one and 84 genus-two partners of each ordering therefore interfere almost completely
+destructively, and what remains of their interference confines $r_{\rm MHV}$ to $8/9\le r_{\rm MHV}\le28/27$ for SU(3).
+

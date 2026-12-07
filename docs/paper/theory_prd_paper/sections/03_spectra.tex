@@ -1,0 +1,314 @@
+%======================================================================================
+\section{Spectral bounds}
+\label{sec:spectra}
+%======================================================================================
+
+The simplest bounds come from linear algebra. Linear relations among the color-ordered amplitudes, such as the KK relations,
+confine the amplitude vector $A$ to the subspace $S\subset\mathbb C^{(n-1)!}$ of all vectors that obey them. The ratio $r$ of
+Eq.~\eqref{eq:r} then lies between the minimum and the maximum of $v^\dagger C_Nv/(N^nv^\dagger v)$ over the nonzero vectors
+$v\in S$. We call the stationary values of this quotient the eigenvalues of $C_N/N^n$ on $S$; they are the roots of
+Eq.~\eqref{eq:pencil} below. The more relations we know, the
+smaller is $S$ and the narrower this range.
+
+The physics behind these bounds is interference. A single cubic diagram has $r=1-1/N^2$, because the only effect of
+subleading color on its color sum is that a gluon has $N^2-1$ colors instead of $N^2$ [Eq.~\eqref{eq:onediagram}]. Every
+deviation from this value comes from the interference of different diagrams, of which leading color keeps only a part. The
+deviation depends on the weights of the diagrams, and our knowledge of them grows in three stages.
+
+The KK relations follow from the color structure alone and leave the weights arbitrary. Up to five points they still
+exclude any deviation. At six points the interference can have either sign, $-4\le\Gamma_1/L\le4$ in Eq.~\eqref{eq:partial},
+and at its most destructive the diagrams cancel completely for SU(2) (Secs.~\ref{sec:kkspace} and \ref{sec:kkderivation}).
+The BCJ relations add the propagators, which tie the weights to the momenta. For two incoming gluons this seems to exclude
+destructive interference at six points, $\Gamma_1\ge0$, but not at seven (Sec.~\ref{sec:bcjspace}). The Parke-Taylor
+formula, finally, fixes MHV amplitudes completely. In the color sum without complex conjugation the deviation then
+vanishes. It is therefore due to the relative phases of the color-ordered amplitudes, and it is absent in planar events,
+where these are relatively real (Sec.~\ref{sec:identities}). At six points the phases make the interference constructive,
+$0\le\Gamma_1/L\le\frac32$ (Secs.~\ref{sec:floor} and \ref{sec:ceiling}), and Sec.~\ref{sec:beyond} asks whether this
+persists beyond.
+
+The applications use these ranges, whose upper end is a safe maximum weight in event generation
+(Sec.~\ref{sec:efficiency}). For helicities other than MHV and anti-MHV the bounds of this section are the only ones. The
+MHV proofs use its matrix $K$ and, for the Mangano-Parke form of Sec.~\ref{sec:floor}, the representations of
+Sec.~\ref{sec:kkderivation}. A reader interested mainly in them can go directly to Sec.~\ref{sec:identities} and return
+to Sec.~\ref{sec:kkderivation} when it is needed.
+
+\subsection{The Kleiss-Kuijf subspace}
+\label{sec:kkspace}
+
+On the KK subspace the eigenvalues of $C_N/N^n$ can be computed exactly (Table~\ref{tab:spectra}). The KK relations express all
+orderings through the $(n-2)!$ amplitudes $A(1,\omega,n)$ of the Del Duca-Dixon-Maltoni (DDM)
+basis~\cite{Kleiss:1988ne,DelDuca:1999rs}, $A=KA_{\rm DDM}$ with an integer matrix $K$. Its entry in the row of the ordering
+$(1,\alpha,n,\beta)$ and the column of $\omega$ is $(-1)^{|\beta|}$ if $\omega$ is a shuffle of $\alpha$ and the reverse of $\beta$,
+and zero otherwise. On the KK subspace $r$ is therefore the ratio of two quadratic forms in $A_{\rm DDM}$, the color matrix
+$K^TC_NK$ of this basis and its leading-color part $N^nK^TK$, and the eigenvalues are the roots $\mu$ of
+\begin{equation}
+\det\big(K^TC_NK-\mu\,N^nK^TK\big)=0 .
+\label{eq:pencil}
+\end{equation}
+The KK-compressed color matrix is also used to speed up color sums, for example in Ref.~\cite{Gu:2026zbf}, but not to bound~$r$.
+
+\begin{table}[t]
+\caption{Exact spectrum of $C_N/N^n$ on the Kleiss-Kuijf subspace. For each irreducible representation of $S_n$ the table lists
+its dimension, which is the multiplicity of the eigenvalue, the vector from which Sec.~\ref{sec:kkderivation} derives it, with
+its $L$ and $|\mathcal E|^2$, the ratio $\Gamma_1/L$ of Eq.~\eqref{eq:su2}, which holds for every $N$, and the eigenvalue
+$\frac89(1+\frac19\Gamma_1/L)$ for SU(3).}
+\label{tab:spectra}
+\begin{ruledtabular}
+\begin{tabular}{cccccccc}
+$n$ & rep. & dim. & vector & $L$ & $|\mathcal E|^2$ & $\Gamma_1/L$ & SU(3)\\
+\hline
+4 & $(2^2)$ & 2 & $v$ & 12 & 36 & 0 & $8/9$\\
+5 & $(3,1^2)$ & 6 & $v$ & 120 & 360 & 0 & $8/9$\\
+6 & $(3,1^3)$ & 10 & & & 0 & $-4$ & $40/81$\\
+ & $(4,2)$ & 9 & $v$ & 1680 & 7200 & $12/7$ & $200/189$\\
+ & $(2^3)$ & 5 & $u$ & 216 & 1296 & $4$ & $104/81$\\
+7 & $(4,2,1)$ & 35 & & & 0 & $-4$ & $40/81$\\
+ & $(3,2,1^2)$ & 35 & & & 0 & $-4$ & $40/81$\\
+ & $(2^2,1^3)$ & 14 & & & 0 & $-4$ & $40/81$\\
+ & $(5,1^2)$ & 15 & $v$ & 30240 & 201600 & $44/9$ & $1000/729$\\
+ & $(3^2,1)$ & 21 & $w$ & 2592 & 25920 & $28/3$ & $440/243$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Permutation symmetry has long been used to diagonalize color factors~\cite{Zeppenfeld:1988bz}, and it underlies a recent fast
+evaluation of exact color sums~\cite{Frederix:2026cay,Frederix:2026lml}. Here it determines the form of the spectrum. Relabeling
+the gluons leaves both forms unchanged, and it splits the KK subspace into irreducible representations of
+$S_n$~\cite{Edison:2012fn,Kol:2014yua}. Up to seven points no representation occurs twice. By Schur's lemma $r$ then takes a
+single value on each of them. The multiplicity of this value is the dimension of the representation, and one vector is enough
+to compute it. The image of a DDM basis vector under a Young symmetrizer~\cite{Fulton:2004uyc} is such a vector. Its components
+are integers, so the eigenvalues are rational, and we computed them in exact arithmetic. As a check that does not rely on
+representation theory we also computed, for $N=3$ and every eigenvalue $p/q$, the rank of the integer matrix
+$q\,K^TC_NK-p\,N^nK^TK$. It falls short of $(n-2)!$ by the multiplicity of $p/q$, and the multiplicities add up to $(n-2)!$, so no
+eigenvalue is missing. At four and five points the spectrum consists of the single value $8/9$. This is the Mangano-Parke
+result $r\equiv1-1/N^2$~\cite{Mangano:1990by}, seen from the spectral side. At six points, however, three eigenvalues appear, and
+the KK relations alone would allow $r$ anywhere between $40/81$ and $104/81$. At eight points two representations, $(4,2^2)$ and
+$(3^2,1^2)$, occur twice, and the spectrum is no longer rational.
+
+\subsection{Derivation of the spectrum}
+\label{sec:kkderivation}
+
+The numbers in Table~\ref{tab:spectra} can also be derived manually. We first read the vectors of the KK subspace as color
+factors. The color factor of a cubic diagram has a structure constant $i\sqrt2f^{abc}=\Tr([T^a,T^b]T^c)$ at each of its $n-2$
+vertices, so it is a trace of nested commutators. Expanding the commutators gives a combination
+$\sum_{\sigma\in\mathcal O_n}A_\sigma t_\sigma$ of traces, and we call $A$ the vector of the diagram. For the half-ladders
+with gluons 1 and $n$ at their ends, written with $T_i\equiv T^{a_i}$, these vectors are the columns of $K$,
+\begin{equation}
+\Tr\big(T_1[T_{\omega_2},[\cdots,[T_{\omega_{n-1}},T_n]\cdots]]\big)=\sum_{\sigma\in\mathcal O_n}K_{\sigma\omega}\,t_\sigma ,
+\label{eq:halfladder}
+\end{equation}
+because every gluon that a commutator places to the right of $T_n$ brings a minus sign, and these gluons appear there in
+reversed order. The half-ladders thus form a basis of the KK subspace, and by the Jacobi identity the vectors of all other
+cubic diagrams lie in it as well. We call the vectors of this subspace KK vectors. A single cubic diagram expands into
+$2^{n-2}$ different traces with coefficients $\pm1$, and its color sum follows from
+$\sum_{c,d=1}^{N^2-1}f^{acd}f^{bcd}=N\delta^{ab}$, applied to one outer vertex after another. Hence
+\begin{equation}
+L=2^{n-2},\qquad A^\dagger C_NA=(2N)^{n-2}(N^2-1).
+\label{eq:onediagram}
+\end{equation}
+A single diagram has $r=1-1/N^2$ at every $n$, and all corrections to this value come from the interference of different
+diagrams. At four and five points the KK subspace is a single representation, so $r=1-1/N^2$ holds there for every amplitude.
+
+The color sum of two different cubic diagrams is, up to a sign, the color factor of the vacuum diagram that results from
+joining their external lines. This diagram has $2(n-2)$ vertices, and all its lines are in the adjoint representation. As
+usual, its color factor is evaluated by removing the smallest loop again and again~\cite{vanRitbergen:1998pn}. A loop of two
+lines gives a factor $C_A=2N$, and a loop of three lines gives $\frac12C_A$ times a vertex. In a loop of four lines, the trace of four adjoint
+generators, exchanging two neighboring generators costs a commutator, which leaves a loop of three lines. Such a loop is
+therefore the symmetrized trace $d_A^{abcd}$, plus tree diagrams with a factor $C_A$. A loop of five lines changes sign when
+its direction is reversed, and the same exchanges restore the old direction, so it reduces to loops of four lines. Diagrams
+in which every loop has at least six lines need 14 vertices (Table~2 of Ref.~\cite{vanRitbergen:1998pn}) and do not occur up
+to seven points.
+
+Up to five points the diagram has at most six vertices. Two lines of $d_A^{abcd}$ then end on the same vertex, and the tensor
+drops out, because it is symmetric and the structure constants are antisymmetric. All color sums are multiples of
+$C_A^{n-2}(N^2-1)$, and $r=1-1/N^2$ once more. At six points two tensors fit into the diagram for the first time, and the
+quartic Casimir known from the four-loop QCD beta function~\cite{vanRitbergen:1997va,Czakon:2004bu} appears. In our
+normalization it is $\sum_{a,b,c,d=1}^{N^2-1}d_A^{abcd}d_A^{abcd}=\frac23N^2(N^2-1)(N^2+36)$. It comes from two diagrams only,
+shown in Fig.~\ref{fig:quartic}. At seven points there are two more vertices, and they give a factor $C_A$, even between two
+tensors (App.~\ref{app:interference}). Both color structures have the form $(N^2-1)(\alpha N^{n-2}+\beta N^{n-4})$, and the
+coefficients of $N^n$ and $N^{n-2}$ in the color sum are $H_0=L$ and $H_1=\Gamma_1-L$. For every KK vector at six and seven
+points we thus have
+\begin{equation}
+A^\dagger C_NA=(N^2-1)\big(N^{n-2}L+N^{n-4}\Gamma_1\big),
+\label{eq:quartic}
+\end{equation}
+and $r=(1-N^{-2})(1+N^{-2}\Gamma_1/L)$, where $\Gamma_1$ comes from the quartic Casimir alone. In the partial-sum
+formula~\eqref{eq:partial} the top-genus form vanishes at seven points. Appendix~\ref{app:interference} proves that the
+top-genus form $-H_{(n-1)/2}$ vanishes on the KK subspace for every odd $n\ge5$, so that the sum in Eq.~\eqref{eq:partial}
+then stops at $k=(n-5)/2$. At five points App.~\ref{app:fivepoint} derives this also from the pairing identity of
+Sec.~\ref{sec:pairing}. At seven points we have confirmed it in exact integer arithmetic as a check: with $K$ of size
+$720\times120$, the $120\times120$ matrix $K^TM_{H_3}K$ vanishes identically.
+
+In Eq.~\eqref{eq:quartic} $L$ and $\Gamma_1$ do not depend on $N$, so $\Gamma_1/L$ can be computed for SU(2). There $T^a=\sigma^a/\sqrt2$ with the
+Pauli matrices $\sigma^a$, the structure constants are $f^{abc}=\epsilon^{abc}$, and commutators become cross products.
+Contracting the color index of every gluon $i$ with a three-vector $x_i$ turns the color factor of a KK vector into
+$(i\sqrt2)^{n-2}$ times a function $\mathcal E(x_1,\dots,x_n)$ that is linear in every $x_i$ and invariant under rotations.
+For the half-ladder it is $x_1\cdot(x_{\omega_2}\times(\cdots(x_{\omega_{n-1}}\times x_n)))$. Let $|\mathcal E|^2$ be the sum
+of the squared moduli of the $3^n$ coefficients of $\mathcal E$. The SU(2) color sum is $2^{n-2}|\mathcal E|^2$, so
+$r=|\mathcal E|^2/(4L)$ at $N=2$, and the comparison with $r=\frac34(1+\frac14\Gamma_1/L)$ gives
+\begin{equation}
+\frac{\Gamma_1}{L}=4\Big(\frac{|\mathcal E|^2}{3L}-1\Big)\ge-4 .
+\label{eq:su2}
+\end{equation}
+The color sum of SU(2) cannot be negative, and every vector of the KK subspace at six and seven points therefore has
+$r\ge(1-N^{-2})(1-4N^{-2})$. This is the lowest eigenvalue, $40/81$ for SU(3), and its eigenvectors are the KK vectors with
+$\mathcal E=0$.
+
+The dimension of this eigenspace follows from counting the functions $\mathcal E$. There are as many independent functions
+that are linear in each of $n$ vectors and invariant under rotations as there are ways to couple $n$ unit spins to spin zero,
+namely 15 for six vectors and 36 for seven, as we find by adding one spin after another. Relabeling the gluons permutes
+their arguments, so they form a representation of $S_n$. The Young diagram of a function can be read off when it is a product
+of determinants. Each determinant of two or three of the vectors is a column of two or three boxes, and each vector outside
+the determinants is a column of one box~\cite{Fulton:2004uyc}. In this way the functions of the vectors below belong to
+$(4,2)$ and $(2^3)$, of dimensions 9 and 5, and to $(5,1^2)$ and $(3^2,1)$, of dimensions 15 and 21, as the hook-length
+formula gives. At six points the sum of the 15 products of three scalar products belongs to $(6)$, of dimension 1. Since
+$1+9+5=15$ and $15+21=36$, there are no other functions. No KK vector gives $(6)$, whose functions are symmetric in all
+gluons, because a cubic diagram changes sign when the two gluons at one of its outer vertices are exchanged. The functions
+$\mathcal E$ of the KK vectors thus span $9+5=14$ dimensions at six points and $15+21=36$ at seven, and $\mathcal E=0$ on a
+subspace of dimension $24-14=10$ and $120-36=84$, respectively. It carries the other representations of
+Table~\ref{tab:spectra}~\cite{Kol:2014yua}, with $35+35+14=84$ at seven points. The KK vectors orthogonal to this subspace
+carry the same representations as the functions $\mathcal E$, each once. By Schur's lemma $\Gamma_1/L$ takes one value on
+each of them, and it remains to find one vector for each.
+
+For $(4,2)$ and $(5,1^2)$ we take the sum $v$ of all half-ladders with gluons 1 and $n$ at their ends. It is symmetric in the
+other $n-2$ gluons, and it is the only such KK vector, up to normalization, because the permutations of these gluons just
+permute the half-ladders, which form a basis. The projection of $v$ onto the subspace $\mathcal E=0$ is symmetric in the same
+gluons and thus a multiple of $v$, and it vanishes since $\mathcal E(v)\ne0$. Hence $v$ is orthogonal to this subspace. For
+an ordering $(1,\alpha,n,\beta)$ with $|\beta|=k$ the entries of $K$ add up to $A_\sigma=(-1)^k\binom{n-2}{k}$, and there are
+$(n-2)!$ such orderings, so
+\begin{equation}
+L(v)=(n-2)!\sum_{k=0}^{n-2}\binom{n-2}{k}^2=(n-2)!\binom{2n-4}{n-2} .
+\label{eq:Lv}
+\end{equation}
+To find $|\mathcal E|^2$ we set $x_1=y$, $x_n=z$ and all other vectors equal to $x$. Since
+$x\times(x\times(x\times z))=-x^2\,(x\times z)$,
+\begin{equation}
+\mathcal E(v)=\begin{cases}4!\,x^2\,(x\times y)\cdot(x\times z),&{\rm for}~n=6,\\[2pt] 5!\,x^4\,y\cdot(x\times z),&{\rm for}~n=7,\end{cases}
+\label{eq:Ev}
+\end{equation}
+so $v$ belongs to $(4,2)$ and $(5,1^2)$, respectively. Equation~\eqref{eq:Ev} has the form
+$\mathcal E(v)=(n-2)!\sum_{a,b=1}^{3}y_az_bQ_{ab}(x)$. To turn it into $|\mathcal E(v)|^2$ we use a property of symmetric functions.
+Let $F(x_1,\dots,x_m)$ be linear in each of the $m$ vectors and unchanged when they are permuted, and let $Q(x)=F(x,\dots,x)$.
+Then the squares of the $3^m$ coefficients of $F$ add up to $Q(\partial)Q(x)/m!$, where $Q(\partial)$ is $Q$ with every component
+$x_a$ replaced by $\partial/\partial x_a$. The $m$ derivatives can act on the $m$ factors of $x$ in $m!$ ways, and because $F$ is
+symmetric, each way gives the sum of the squared coefficients. For every $a$ and $b$, the coefficient of $y_az_b$ in $\mathcal E(v)$
+is such a function of the vectors of the $n-2$ gluons $2,\dots,n-1$, and it equals $(n-2)!\,Q_{ab}(x)$ when they are all $x$.
+Hence $|\mathcal E(v)|^2=(n-2)!\sum_{a,b=1}^{3}Q_{ab}(\partial)Q_{ab}(x)$. At six points $Q_{ab}=x^2(x^2\delta_{ab}-x_ax_b)$, and
+from $\partial^2x^4=20x^2$ and $\partial^2(x^2x_ax_b)=14x_ax_b+2x^2\delta_{ab}$ we find
+$\partial^2Q_{ab}=18x^2\delta_{ab}-14x_ax_b$. At seven points $Q_{ab}=x^4\sum_{c=1}^{3}\epsilon_{acb}x_c$, and from
+$\partial^2(x^4x_c)=28x^2x_c$ and $\partial^2(x^2x_c)=10x_c$ we find $\partial^2\partial^2(x^4x_c)=280x_c$. The sums
+$\sum_{a,b=1}^{3}Q_{ab}(\partial)Q_{ab}(x)$ at six and seven points are therefore
+\begin{equation}
+\begin{gathered}
+\sum_{a,b=1}^{3}(\partial^2\delta_{ab}-\partial_a\partial_b)(18x^2\delta_{ab}-14x_ax_b)=300,\\
+2\sum_{c=1}^{3}\partial_c(280x_c)=1680,
+\end{gathered}
+\label{eq:normv}
+\end{equation}
+so that $|\mathcal E(v)|^2=4!\cdot300=7200$ and $5!\cdot1680=201600$, for six and seven points, respectively. With $L(v)=1680$ and $30240$ the ratio $\Gamma_1/L$ is
+$12/7$ and $44/9$. At four and five points the same steps give $L(v)=12$ and $120$ and $|\mathcal E(v)|^2=36$ and $360$, so
+that $\Gamma_1=0$ there, as it must be.
+
+For $(2^3)$ we take the sum of nine diagrams,
+\begin{equation}
+u=\sum_{i=1}^{3}\sum_{j=4}^{6}\Tr\big([[T_{i'},T_{i''}],[T_i,T_j]]\,[T_{j'},T_{j''}]\big),
+\label{eq:udef}
+\end{equation}
+where $(i,i',i'')$ is a cyclic permutation of $(1,2,3)$ and $(j,j',j'')$ one of $(4,5,6)$. It is antisymmetric in the gluons
+$1,2,3$ and in $4,5,6$, and again it is the only such KK vector, up to normalization. To see this, let us antisymmetrize any cubic
+diagram in both triples. If the diagram consists of three pairs of gluons joined at a central vertex, it either becomes a
+multiple of $u$ or, if all pairs are mixed, it vanishes, because the structure constant at the center is antisymmetric. All
+other diagrams are traces of two nested commutators of three gluons each. By the Jacobi identity the nested commutator of the
+three gluons of one triple vanishes, and those of two gluons of one triple and one of the other are multiples of
+$[[T_1,T_2],T_4]$ and $[[T_5,T_6],T_3]$, antisymmetrized. The trace of their product equals that of
+$[T_1,T_2]\,[[T_5,T_6],[T_4,T_3]]$, because $[T_4,[T_5,T_6]]$ drops out, and this is a multiple of $u$. Like $v$, therefore,
+$u$ is orthogonal to the subspace $\mathcal E=0$. A diagram in $u$ contributes $\pm1$ to the orderings in which its three
+pairs are neighbors, and every ordering has two sets of three pairs of neighbors. Two of the nine diagrams therefore
+contribute, with equal signs, to each of the 36 orderings in which both triples are consecutive, none to the 12 orderings in
+which the triples alternate, and one to each of the other 72, so $L(u)=36\cdot4+72=216$. If $x_1,x_2,x_3$ and also
+$x_4,x_5,x_6$ are the unit vectors $e_1,e_2,e_3$, then $\mathcal E(u)=\sum_{i,j=1}^{3}[e_i\times(e_i\times e_j)]\cdot
+e_j=\sum_{i,j=1}^{3}(\delta_{ij}-1)=-6$. By antisymmetry
+\begin{equation}
+\begin{gathered}
+\mathcal E(u)=-6\,[x_1\cdot(x_2\times x_3)]\,[x_4\cdot(x_5\times x_6)],\\
+|\mathcal E(u)|^2=36\cdot6\cdot6=1296,
+\end{gathered}
+\label{eq:Eu}
+\end{equation}
+so $u$ belongs to $(2^3)$, and $\Gamma_1/L=4$.
+
+For $(3^2,1)$ we look for a vector that is symmetric in the gluons $1,2,3$ and in $4,5,6$. The KK vectors with this property
+are the traces $\Tr(P\,T_7)$, where $P$ is a combination of nested commutators of three letters $X$ and three letters $Y$,
+and the gluons $1,2,3$ are assigned to the $X$ and $4,5,6$ to the $Y$ in all $3!\,3!$ ways. We take
+\begin{equation}
+w=\Tr\big([[X,U],[Y,U]]\,T_7\big),\qquad U=[X,Y].
+\label{eq:wdef}
+\end{equation}
+Since $[U,U]=0$, the Jacobi identity gives $[X,[Y,U]]=[Y,[X,U]]\equiv W$, and it reduces every $P$ to a combination of
+$[[X,U],[Y,U]]$, $[X,[Y,W]]$ and $[Y,[X,W]]$. For example, $[X,[X,[Y,[Y,U]]]]=[[X,U],[Y,U]]+2[X,[Y,W]]-[Y,[X,W]]$. For SU(2),
+with $x$ and $y$ the vectors of $X$ and $Y$, $z$ that of gluon 7, and $\ell=x\times y$, the commutators $U$ and $W$ become
+$\ell$ and $-(x\cdot y)\,\ell$, up to factors of $i\sqrt2$. The difference of the last two $P$ is $[U,W]$. It is even under
+the exchange of $X$ and $Y$ and has $\mathcal E=0$. Their sum and the first $P$ are odd, with $\mathcal E$ proportional to
+$(x\cdot y)^2\,z\cdot\ell$ and to $\ell^2\,z\cdot\ell$, the latter because $(x\times\ell)\times(y\times\ell)=\ell^2\ell$. No
+odd combination of these has $\mathcal E=0$, so the projection of $w$ onto the subspace $\mathcal E=0$, which is odd,
+vanishes, and $w$ is orthogonal to this subspace. From $[X,U]=XXY-2XYX+YXX$ and $[Y,U]=-XYY+2YXY-YYX$ the squared
+coefficients of the 18 words in $[[X,U],[Y,U]]$ add up to $2\cdot6\cdot6=72$. Each word stands for $3!\,3!$ orderings, so
+$L(w)=36\cdot72=2592$. The rule used for $v$ and Cayley's identity,
+$f(\partial_x\times\partial_y)f(x\times y)=(k+1)!\,f(\partial_\ell)f(\ell)$ for functions $f$ of degree $k$, give
+\begin{equation}
+\begin{gathered}
+\mathcal E(w)=36\,\ell^2\,z\cdot\ell,\\
+|\mathcal E(w)|^2=36\cdot4!\sum_{a=1}^{3}\partial_a\partial^2(\ell^2\ell_a)=25920,
+\end{gathered}
+\label{eq:Ew}
+\end{equation}
+where $\partial$ is the gradient with respect to $\ell$ and the sum is 30. Thus $w$ belongs to $(3^2,1)$, and
+$\Gamma_1/L=28/3$, which completes Table~\ref{tab:spectra}.
+
+\subsection{The BCJ subspace}
+\label{sec:bcjspace}
+
+Physical amplitudes satisfy more than the KK relations, and at six points the additional BCJ constraints make a large
+difference. The BCJ subspace depends on the kinematics, so we sampled it for $2\to4$ scattering with two incoming gluons. At
+400 random points in $D=4$, and at another 400 in $D=10$, the smallest eigenvalue never fell below $8/9$
+[Fig.~\ref{fig:theory}(a)]. We then tried hard to break this bound. We minimized the smallest eigenvalue over $2\to4$
+kinematics from 40 starting points in four dimensions and from 20 in ten. In four dimensions every run converged to $8/9$ to
+within $2\times10^{-14}$, and in ten every run ended within $3\times10^{-9}$ of it. No run went below it. Wherever a run
+converged, it did so near a planar event or in a collinear limit. Physical events tell the same story. Among the $10^6$
+events of the LHC-like sample described in App.~\ref{app:generator}, a third of which are NMHV (the amplitudes are tested in
+App.~\ref{app:properties}), none has $r$ below $8/9$
+[Fig.~\ref{fig:theory}(c)]. The incoming gluons matter, however. For $3\to3$ kinematics, which obey the same BCJ relations,
+the smallest eigenvalue falls below $8/9$ at most points we sampled, to about $0.7$. About a quarter of the NMHV amplitudes
+we sampled lie below the floor, down to $r\approx0.81$. These observations lead us to conjecture a BCJ floor: at six points
+and for $2\to4$ kinematics in any dimension, every vector in the BCJ subspace satisfies $r\ge8/9$, and in particular so does
+every six-gluon helicity amplitude. Since $r=(1-N^{-2})(1+N^{-2}\Gamma_1/L)$ for every such vector [Eq.~\eqref{eq:partial}],
+the conjecture for SU(3) is the conjecture $r\ge1-N^{-2}$ for every $N$. By Eq.~\eqref{eq:su2} it states that
+$|\mathcal E|^2\ge3L$, that is, the SU(2) color sum, which can vanish on the KK subspace, never falls below its value without
+subleading color. Appendix~\ref{app:real} explains why the conjecture needs two incoming gluons. For generic $2\to4$ kinematics in five
+or more dimensions the scattering equations~\cite{Cachazo:2013hca} have no real solution, and we found none at the
+four-dimensional points we sampled, whereas for $3\to3$ kinematics they often have one. A real solution gives a real vector
+of the BCJ subspace on which $\Gamma_1$ vanishes. Unless this vector lies in the kernel of $\Gamma_1$, which it never did at
+the points we sampled, $\Gamma_1$ then takes negative values on the subspace. In four dimensions the conjecture concerns NMHV
+amplitudes alone. Appendix~\ref{app:sectors} proves that $\Gamma_1$ does not couple different helicity sectors there, so the
+six-point MHV floor of Sec.~\ref{sec:floor} covers the MHV and anti-MHV directions of the BCJ subspace. What remains is one
+inequality between the two conjugate pairs of NMHV solutions of the scattering equations.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_theory.pdf}
+\caption{(a) Smallest eigenvalue of $C_N/N^n$ on the BCJ subspace at random $2\to n-2$ kinematics (400 points
+each at $n=6$, 40 at $n=7$). It never falls below $8/9$ at $n=6$ in $D=4$ and $D=10$, and it is near $40/81$ at $n=7$.
+(b) Two-dimensional histogram of the MHV correction $\delta_{\rm MHV}$, $r_{\rm MHV}=\frac89(1+\delta_{\rm MHV})$,
+against the parity-odd invariants for 3000 six-gluon events. (c) $r-8/9$ on the $10^6$ events of the LHC-like sample of
+App.~\ref{app:generator}, by helicity class ($\overline{\rm MHV}$ denotes anti-MHV). No event falls below the floor, including the NMHV events, which the MHV floor
+of Eq.~\eqref{eq:floor} does not cover.}
+\label{fig:theory}
+\end{figure*}
+
+The mechanism does not survive at seven points. There the BCJ subspace reaches down to about $40/81$ at every point we
+examined, close to vectors whose SU(2) color factor vanishes, so gauge invariance alone no longer protects the floor. Physical amplitudes are again more constrained than the
+subspace they live in. In four dimensions the amplitudes of the MHV, NMHV, N$^2$MHV and anti-MHV classes span only 1, 11,
+11 and 1 dimensions, respectively. The MHV and anti-MHV amplitudes stay above $8/9$, but at the 24 points we sampled the
+NMHV and N$^2$MHV amplitudes dip to $r\approx0.844$. Beyond six points, then, the floor discussed in the rest of the paper
+can hold only for MHV amplitudes.
+

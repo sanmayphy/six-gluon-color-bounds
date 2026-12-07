@@ -1,0 +1,109 @@
+%======================================================================================
+\section{Color factors of interfering diagrams}
+\label{app:interference}
+%======================================================================================
+
+Here we derive what Sec.~\ref{sec:kkderivation} uses about the interference of two cubic diagrams: the color factors with six
+and with seven gluons, and the vanishing of the top-genus form for every odd $n\ge5$.
+
+\begin{figure}
+\includegraphics[width=0.95\columnwidth]{figures/fig_quartic.pdf}
+\caption{The two vacuum diagrams with eight vertices in which every loop has at least four lines, with their color factors up
+to a sign. They are the only interference terms of six gluons that contain the quartic Casimir. The dashed curve cuts the
+lines of the six gluons and separates the two cubic diagrams (blue and orange). In (a) these are the terms $(i,j)=(1,4)$ and
+$(2,5)$ of $u$ in Eq.~\eqref{eq:udef}.}
+\label{fig:quartic}
+\end{figure}
+With the adjoint generators $(\mathbf T^a)_{bc}=-i\sqrt2f^{abc}$ of Sec.~\ref{sec:colourops} and $C_A=2N$, a loop of four lines
+is [Eq.~(42) of Ref.~\cite{vanRitbergen:1998pn}]
+\begin{equation}
+\begin{aligned}
+&\Tr(\mathbf T^a\mathbf T^b\mathbf T^c\mathbf T^d)\\
+&\quad=d_A^{abcd}+\frac{C_A}3\sum_{e=1}^{N^2-1}\big(f^{ade}f^{bce}-f^{abe}f^{cde}\big).
+\end{aligned}
+\label{eq:box}
+\end{equation}
+With six gluons the joined diagram has eight vertices. If it has a loop of two or three lines, a factor $C_A$ comes out and six
+vertices remain, so the color factor is a multiple of $C_A^4(N^2-1)$. Otherwise its smallest loop has four lines. The other
+four vertices then form a second loop of four lines, and four lines join the two loops. They may or may not cross, which gives
+the two diagrams of Fig.~\ref{fig:quartic}. By Eq.~\eqref{eq:box} their color factors are
+\begin{equation}
+\begin{aligned}
+\text{(a)}\quad&d_{44}+\tfrac1{12}C_A^4(N^2-1)\\
+&\quad=2N^2(N^2-1)(N^2+12),\\
+\text{(b)}\quad&d_{44}-\tfrac1{24}C_A^4(N^2-1)=24N^2(N^2-1),
+\end{aligned}
+\label{eq:cube}
+\end{equation}
+where $d_{44}=\sum_{a,b,c,d=1}^{N^2-1}d_A^{abcd}d_A^{abcd}=\frac23N^2(N^2-1)(N^2+36)$ is $2^4$ times the value for $C_A=N$ in
+Refs.~\cite{vanRitbergen:1997va,Czakon:2004bu}. Up to a common sign, a pair of diagrams that joins to (a) contributes 2 to $L$
+and 24 to $\Gamma_1$, a pair that joins to (b) contributes 24 to $\Gamma_1$ and nothing to $L$, and no other pair contributes to
+$\Gamma_1$. We can then count the rows of $u$ and $v$ at six points in Table~\ref{tab:spectra}. Each of the nine diagrams of
+$u$ in Eq.~\eqref{eq:udef} gives 16 with itself, (a) with the four diagrams that differ from it in both $i$ and $j$, and zero
+with the other four, so $L(u)=9\cdot16+36\cdot2=216$ and $\Gamma_1(u)=36\cdot24=864$. Each of the 24 half-ladders of $v$ gives (a)
+with one half-ladder and (b) with four, for $\omega=(2,3,4,5)$ with $(4,5,2,3)$ and with $(4,5,3,2)$, $(5,3,4,2)$, $(5,4,2,3)$ and
+$(5,4,3,2)$. Hence $\Gamma_1(v)=24\cdot5\cdot24=2880$. With $L(v)=1680$ the ratios $\Gamma_1/L$ are $4$ and $12/7$, as in
+Table~\ref{tab:spectra}.
+
+With seven gluons the joined diagram has ten vertices. A loop of five lines is reduced to loops of four lines. A loop of two or
+three lines, and the tree diagrams in Eq.~\eqref{eq:box}, give a factor $C_A$ and a diagram with eight vertices. This leaves
+$d_A^{abcd}$ in place of a loop of four lines. The other six vertices are joined by seven lines, so they contain a loop of at
+most four lines, which gives a factor $C_A$ or a second tensor. In the latter case two vertices lie between the tensors. If
+two lines of a vertex end on the same tensor, the result is zero. Otherwise four lines connect the tensors, and a gluon is
+exchanged between two of them. Since the tensors are symmetric, all six pairs $i,j$ of these lines give the same result, and
+color conservation,
+$(\sum_{i=1}^4\mathbf T_i)^2=4C_A+12\,\mathbf T_i\cdot\mathbf T_j=0$, fixes it, $\mathbf T_i\cdot\mathbf T_j=-\frac13C_A$
+[Eq.~(102) of Ref.~\cite{vanRitbergen:1998pn}]. Every color sum of seven gluons is therefore $C_A$ times a combination of
+$C_A^4(N^2-1)$ and $d_{44}$.
+
+We now turn to the top-genus form $H_{(n-1)/2}$, the sum of $\overline{A_\sigma}A_\tau$ over the pairs of orderings with a single
+color loop, and show that it vanishes on the KK subspace for every odd $n\ge5$. Let us read two orderings $\sigma$ and $\tau$
+from gluon 1. For $a,b=2,\dots,n$ we set $J_{ab}=1$ if $a$ stands before $b$ in $\sigma$ and behind it in $\tau$, $J_{ab}=-1$ in
+the opposite case, and $J_{ab}=0$ if the two orderings agree. In the double-line diagram, drawn as in Fig.~\ref{fig:genus}, the
+lines of $a$ and $b$ cross if $J_{ab}\ne0$, and these crossings determine the number $F$ of index loops. To see this, we let
+momenta $p_1,\dots,p_n$ with $\sum_{a=1}^{n}p_a=0$ flow through the double lines from $t_\sigma$ to $\overline{t_\tau}$. Let $x_a$ be
+the sum of the momenta of the gluons from 1 to $a$ in the order of $\sigma$, and $y_a$ the same in the order of $\tau$. These
+are the region momenta of the gaps below gluon $a$ on the two sides, and those of the gaps above it are $x_a-p_a$ and
+$y_a-p_a$. A gluon $b$ contributes to only one of $x_a$ and $y_a$ if its line crosses that of $a$, so
+\begin{equation}
+y_a-x_a=\sum_{b=2}^{n}J_{ab}\,p_b .
+\label{eq:mismatch}
+\end{equation}
+If the right-hand side vanishes for every $a$, the region momenta agree at the two ends of every index line and are therefore
+constant along every index loop. Conversely, any choice of one region momentum for each of the $F$ loops gives such momenta
+$p_a$, each the difference of the region momenta below and above its gluon, and only a common shift of all region momenta has
+no effect. The solutions of $\sum_{b=2}^{n}J_{ab}\,p_b=0$ thus form a space of $F-1$ dimensions, and the antisymmetric matrix
+$J$ has
+\begin{equation}
+{\rm rank}\,J=n-1-(F-1)=n-F=2g .
+\label{eq:rankJ}
+\end{equation}
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/fig_cancel.pdf}
+\caption{Two double-line diagrams of five gluons that cancel in the top-genus form, drawn as in Fig.~\ref{fig:genus} with
+$\sigma=(1,2,3,4,5)$. They differ only in the place of gluon 3 (orange) in $\tau$, which the commutator with $T_3$ puts (a)
+before and (b) behind gluons 5 and 4, with opposite signs. Each of them is a single index loop.}
+\label{fig:cancel}
+\end{figure}
+In Fig.~\ref{fig:genus} no lines cross in (a), one pair crosses in (b), and all ten pairs of the gluons $2,\dots,6$ cross in (c),
+and $J$ has rank 0, 2 and 4. A single loop requires odd $n$, and $J$ is then invertible. Following the loop once around, we
+find the region momenta for any given integers $y_a-x_a$, and they are integers again. The inverse of $J$ is therefore an
+integer matrix as well, and $\det J=\pm1$. As the square of the Pfaffian it is $\det J=1$. The same criterion for a single
+index loop is used in noncommutative field theory~\cite{Minwalla:1999px}. For odd $n$ the top-genus form is thus the sum of
+$\overline{A_\sigma}A_\tau\det J$ over all $\sigma$ and $\tau$.
+
+In the half-ladder~\eqref{eq:halfladder} the commutator with $T_i$ puts gluon $i$ to the left of all gluons inside it, with
+the sign $\kappa_i=1$, or to their right, with the sign $\kappa_i=-1$. The order of two gluons is thus fixed by one sign, that
+of the gluon with the outer commutator. If $\tau$ is a trace of a second half-ladder, with signs $\kappa'_i$, every entry of
+$J$ is half the sum or the difference of a $\kappa$ and a $\kappa'$. Hence $\det J$ is a polynomial of degree $n-1$ in the
+$2(n-2)$ signs, and each of its terms lacks at least one of them if $n>3$. The two values of the missing sign cancel in the
+top-genus form of the two half-ladders,
+\begin{equation}
+\sum_{\kappa,\kappa'=\pm1}\Big(\prod_{i=2}^{n-1}\kappa_i\kappa'_i\Big)\det J(\kappa,\kappa')=0\qquad(n>3),
+\label{eq:signsum}
+\end{equation}
+and the top-genus form vanishes on the KK subspace, which the half-ladders span. Figure~\ref{fig:cancel} shows the simplest
+case. For five gluons and two half-ladders $\Tr(T_1[T_2,[T_3,[T_4,T_5]]])$ the determinant is
+$\frac1{16}(\kappa_2-\kappa'_2)^2(\kappa_4-\kappa'_4)^2$. There is a single loop if gluon 2 changes sides between the two traces
+and gluon 4 does, too, no matter where gluon 3 is. The two terms of the commutator with $T_3$ therefore cancel.
+

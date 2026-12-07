@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: 'If you use this code or these data, please cite the paper and this record.'
+title: 'Code, verification scripts and event samples for "Exact bounds on the full-color to leading-color ratio of squared six-gluon MHV tree amplitudes"'
+version: '1.0'
+type: dataset
+authors:
+  - family-names: Ganguly
+    given-names: Sanmay
+    affiliation: 'Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India'
+    orcid: 'https://orcid.org/0000-0003-1285-9261'
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - QCD
+  - scattering amplitudes
+  - color decomposition
+  - leading color
+  - full color
+  - six-gluon amplitudes
+  - MHV amplitudes
+  - sum of squares
+  - event generation
+  - LHC
+doi: '10.5281/zenodo.24904482'
+repository-code: 'https://github.com/sanmayphy/six-gluon-color-bounds'
+preferred-citation:
+  type: article
+  title: 'Exact bounds on the full-color to leading-color ratio of squared six-gluon MHV tree amplitudes'
+  authors:
+    - family-names: Ganguly
+      given-names: Sanmay
+      affiliation: 'Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India'
+      orcid: 'https://orcid.org/0000-0003-1285-9261'

@@ -1,0 +1,200 @@
+%======================================================================================
+\section{Color sums and the ratio $r$}
+\label{sec:setup}
+%======================================================================================
+
+The color orderings of the $n$ gluons are labeled by $\sigma=(\sigma_1,\dots,\sigma_n)$, up to cyclic shifts and with
+indices taken modulo $n$, and $\mathcal O_n$ denotes the set of all $(n-1)!$ of them. The reversed ordering is
+$\sigma^R=(\sigma_n,\dots,\sigma_1)$. When two traces are contracted, what matters is how their color lines join up. We
+encode this by regarding $\sigma$ also as the permutation $\hat\sigma$ that sends each gluon to its right-hand neighbor,
+$\hat\sigma(\sigma_k)=\sigma_{k+1}$. Then $\sigma^R$ corresponds to $\hat\sigma^{-1}$. For any permutation $\pi$ we write
+$c(\pi)$ for the number of its cycles, counting fixed points.
+
+We use the kinematic and color conventions of Badger, Henn, Plefka and Zoia~\cite{Badger:2023eqz}. The metric is $\eta={\rm diag}(+,-,-,-)$, and all momenta are outgoing. A massless momentum is written as
+$p^{\dot\alpha\alpha}=\tilde\lambda^{\dot\alpha}\lambda^\alpha$, and the brackets are
+$\ang{ij}=\lambda_i^\alpha\lambda_{j\alpha}$ and $[ij]=\tilde\lambda_{i\dot\alpha}\tilde\lambda_j^{\dot\alpha}$, so that
+$s_{ij}=2p_i\cdot p_j=\ang{ij}[ji]$. An incoming leg is continued as $|{-p}\rangle=i|p\rangle$, $|{-p}]=i|p]$. The conventions matter
+only through overall phases, which cancel in every color sum below. The gluon polarizations and the color-ordered Feynman rules
+enter only the numerical evaluation of the amplitudes. They are given in App.~\ref{app:generator}, with the tests of our code
+against Ref.~\cite{Badger:2023eqz}. Couplings are absorbed into the color-ordered amplitudes. Every $n$-gluon tree amplitude
+carries the factor $g_s^{n-2}$, where $g_s$ is the strong coupling, so it cancels in $r$ and in every color sum below.
+
+\subsection{Color algebra and the ratio $r$}
+\label{sec:colour}
+
+For the color algebra we use Hermitian generators $T^a$ of U($N$), $a=0,\dots,N^2-1$, normalized to
+\(\Tr(T^aT^b)=\delta^{ab}\), with \(T^0=N^{-1/2}\mathbf 1\) the U(1) generator. Dropping $a=0$ gives SU($N$). The generators
+obey \([T^a,T^b]=i\sqrt2\sum_{c=1}^{N^2-1}f^{abc}T^c\) and the Fierz identity
+\(\sum_{a=0}^{N^2-1}T^a_{ij}T^a_{kl}=\delta_{il}\delta_{jk}\). The color-dressed tree amplitude is
+\begin{equation}
+\begin{gathered}
+\mathcal M^{a_1\cdots a_n}=\sum_{\sigma\in\mathcal O_n}A_\sigma\,t_\sigma^{a_1\cdots a_n},\\
+t_\sigma^{a_1\cdots a_n}=\Tr(T^{a_{\sigma_1}}\cdots T^{a_{\sigma_n}}),
+\end{gathered}
+\end{equation}
+where the $A_\sigma$ are the color-ordered amplitudes with couplings absorbed. For fixed momenta and helicities we collect
+them into the vector $A=(A_\sigma)_{\sigma\in\mathcal O_n}\in\mathbb C^{(n-1)!}$. Its complex conjugate is
+$\overline{A}=(\overline{A_\sigma})_{\sigma\in\mathcal O_n}$, with $\overline{A_\sigma}={\rm Re}\,A_\sigma-i\,{\rm Im}\,A_\sigma$, and
+$A^\dagger=\overline{A}^{\,T}$ is its conjugate transpose. The bar denotes complex conjugation throughout. Summing over colors
+gives
+\begin{equation}
+\begin{gathered}
+|\mathcal M_\FC|^2\equiv\sum_{a_1,\dots,a_n=1}^{N^2-1}|\mathcal M^{a}|^2=A^\dagger CA,\\
+C_{\sigma\tau}\equiv C^{{\rm SU}(N)}_{\sigma\tau}=\sum_{a_1,\dots,a_n=1}^{N^2-1}\overline{t_\sigma^a}\,t_\tau^a ,
+\end{gathered}
+\end{equation}
+with $a=(a_1,\dots,a_n)$ running over SU($N$) indices. We will also need the color sum \emph{without} complex conjugation,
+$\ang{X,Y}=\sum_{a_1,\dots,a_n=0}^{N^2-1}X^{a_1,\dots,a_n}Y^{a_1,\dots,a_n}$, with the $a_i$ running over U($N$) indices. For example,
+$\ang{\mathcal M,\mathcal M}$ is the color sum of $\mathcal M\cdot\mathcal M$, not of $\overline{\mathcal M}\cdot\mathcal M$.
+
+Everything below rests on three standard facts about these sums. Contracting two traces with the Fierz identity joins
+their color lines into closed loops, each worth a factor $N$, as in 't~Hooft's double-line
+notation~\cite{tHooft:1973alw,Maltoni:2002mq,DelDuca:1999rs}. The loops are the cycles of $\hat\sigma\hat\rho$, so that
+$\ang{t_\sigma,t_\rho}=N^{c(\hat\sigma\hat\rho)}$. Hermiticity reverses a trace under complex conjugation,
+$\overline{t_\sigma}=t_{\sigma^R}$. Together the two facts give the color matrix
+\begin{equation}
+C_N[\sigma,\tau]=N^{c(\hat\sigma\hat\tau^{-1})}
+\label{eq:CN}
+\end{equation}
+for U($N$). Finally, the U(1) gluon decouples. If one index is $a_j=0$, then $t_\sigma=N^{-1/2}t_{\sigma\setminus j}$, where
+$\sigma\setminus j$ is the ordering $\sigma$ with $j$ removed. All components of $\mathcal M$ with a U(1) index are therefore
+combinations of the sums $\sum_{\sigma\supset\sigma'}A_\sigma$ over the $n-1$ ways of inserting $j$ into an ordering
+$\sigma'$ of the other gluons, that is, over the orderings with $\sigma\setminus j=\sigma'$. These sums vanish by the U(1)
+decoupling identity. For physical amplitudes the U($N$) and SU($N$) color sums therefore agree,
+$A^\dagger C^{{\rm SU}(N)}A=A^\dagger C_NA$.
+
+We therefore use the simpler U($N$) form $C_N$ throughout. Its diagonal entries equal $N^n$, which suggests the planar
+normalization of leading color,
+\begin{equation}
+|\mathcal M_\LC|^2=N^n A^\dagger A,\qquad r=\frac{|\mathcal M_\FC|^2}{|\mathcal M_\LC|^2}=\frac{A^\dagger C_NA}{N^nA^\dagger A}.
+\label{eq:r}
+\end{equation}
+AmpliCol~\cite{Frederix:2026ejl} uses the same normalization, with the gluon leading-color factor $N_c^n\delta_{\sigma\tau}$. With
+AmpliCol's own trace algebra, as implemented in pyAmpliCol~\cite{Frederix:2026lml} (commit \texttt{de667a9}), we checked that its
+full-color matrix agrees with ours entry by entry for $n=4,5,6$. The $r$ of this paper is therefore exactly AmpliCol's
+reweighting factor for gluons. The earlier convention of Ref.~\cite{Frederix:2024uvy} uses the SU($N$) diagonal instead,
+$|\mathcal M_\LC|^2=\sum_{\sigma\in\mathcal O_n}C^{{\rm SU}(N)}_{\sigma\sigma}|A_\sigma|^2$. That diagonal is also constant, so
+the two conventions differ by a fixed factor, $C^{{\rm SU}(N)}_{\sigma\sigma}/N^n=0.626$, $0.555$ and $0.493$ for SU(3) at
+$n=4,5,6$. All thresholds quoted below ($8/9$, $40/81$, \dots) refer to Eq.~\eqref{eq:r}.
+
+The amplitudes do not fill the whole space of orderings. The KK relations~\cite{Kleiss:1988ne} confine them to a fixed subspace of
+dimension $(n-2)!$, and the BCJ relations~\cite{Bern:2008qj,Bern:2019prr} cut this down further to a kinematics-dependent subspace of
+dimension $(n-3)!$~\cite{Cachazo:2013gna}. We build the latter directly from the Mandelstam invariants, so we can work in any number of
+dimensions.
+
+\subsection{MHV amplitudes in celestial coordinates}
+\label{sec:celestial}
+
+MHV amplitudes are most naturally written in terms of the directions of the gluons. For the $i$-th external leg we write $\lambda_i=t_i(1,z_i)$ and
+label its massless momentum by a complex number $z_i$, its celestial coordinate. Then $\ang{ij}=t_it_j(z_j-z_i)$. For a
+real momentum the celestial coordinate is the stereographic image of the direction of motion $\hat n_i$ on the celestial
+sphere, $z_i=(\hat n_i^1+i\hat n_i^2)/(1+\hat n_i^3)$. In our spinor conventions
+\begin{equation}
+p_i^\mu=\tfrac12\,{\rm sgn}(E_i)\,|t_i|^2\,\big(1+|z_i|^2,\;2\,{\rm Re}\,z_i,\;2\,{\rm Im}\,z_i,\;1-|z_i|^2\big),
+\label{eq:dict}
+\end{equation}
+for incoming ($E_i<0$) and outgoing gluons alike. We will use two consequences many times. The Mandelstam invariants are
+$s_{ij}={\rm sgn}(E_iE_j)\,|t_it_j|^2\,|z_i-z_j|^2$, and the parity-odd invariant of four momenta,
+$\varepsilon(p_a,p_b,p_c,p_d)=\det(p_a,p_b,p_c,p_d)$, is proportional to the determinant of the four vectors
+$(1,{\rm Re}\,z,{\rm Im}\,z,|z|^2)$. Four momenta are therefore linearly dependent exactly when their four directions lie on
+one circle of the celestial sphere. More generally, a set of momenta spans only a three-dimensional subspace exactly when
+all their directions lie on one circle. Planar momentum configurations, that is, $(2+1)$-dimensional kinematics, are the simplest example. A Lorentz
+transformation acts on undotted spinors as $\lambda\mapsto M\lambda$, with
+$M=\big(\begin{smallmatrix}\delta&\gamma\\ \beta&\alpha\end{smallmatrix}\big) \in{\rm SL}(2,\mathbb C)$. The corresponding action of
+the Lorentz group on the celestial coordinates is realized through M\"obius transformations
+$z\mapsto(\alpha z+\beta)/(\gamma z+\delta)$~\cite{Pasterski:2017ylz,Zhu:2026ofh}, which map circles to circles.
+
+Let us define the Parke-Taylor factors of the celestial coordinates,
+\begin{equation}
+\begin{aligned}
+\PT_\sigma(z)&=\prod_{k=1}^n\frac{1}{z_{\sigma_k}-z_{\sigma_{k+1}}},\\
+\PT_{\sigma^R}(z)&=(-1)^n\PT_\sigma(z) .
+\end{aligned}
+\label{eq:PT}
+\end{equation}
+Here \(z=\{ z_{\sigma_1} \ldots z_{\sigma_n}\} \) denotes the celestial coordinates of the \(n\) gluon momenta, collectively.
+The MHV amplitude with negative-helicity gluons $a$ and $b$ is~\cite{Parke:1986gb}
+\begin{equation}
+\begin{aligned}
+A_\sigma&=i\,g_s^{n-2} \frac{\ang{ab}^4}{\ang{\sigma_1\sigma_2}\cdots\ang{\sigma_n\sigma_1}}\\
+&=(-1)^n\,i\,g_s^{n-2}\ang{ab}^4\Big(\prod_{i=1}^n t_i^{-2}\Big)\PT_\sigma(z).
+\end{aligned}
+\label{eq:mhvamp}
+\end{equation}
+The prefactor, including the coupling factor $g_s^{n-2}$, is common to all orderings and drops out of the numerator and the
+denominator of Eq.~\eqref{eq:r}, leaving
+\begin{equation}
+r_{\rm MHV}(z)=\frac{\PT(z)^\dagger C_N\PT(z)}{N^n\,\PT(z)^\dagger\PT(z)} .
+\label{eq:rMHV}
+\end{equation}
+Two features of this formula will matter. It depends only on the directions of the gluons, not on which two of them carry
+negative helicity. For real momenta the anti-MHV amplitudes give the same value, so $r_{\rm MHV}$ is blind to helicity. It is
+also Lorentz invariant, because under a M\"obius transformation every $\PT_\sigma$ picks up the same factor
+$\prod_{i=1}^n(\gamma z_i+\delta)^2$.
+
+\subsection{The $1/N^2$ expansion}
+\label{sec:expansion}
+
+We now organize the color sum in powers of $1/N^2$, as in 't~Hooft's large-$N$
+expansion~\cite{tHooft:1973alw,Coleman:1985rnk,Manohar:1998xv,Moshe:2003xn,Srednicki:2007qs,Schwartz:2014sze}. Gluing the trace of
+$\sigma$ to the conjugate trace of $\tau$ gives a closed orientable surface. It is made of two polygons, one for each trace,
+with one side for each gluon. Each side of one polygon is glued to the side of the same gluon in the other, and the corners
+join up into one vertex for each color loop. The surface has two faces, $n$ edges and $c(\hat\sigma\hat\tau^{-1})$
+vertices, so its Euler characteristic is $c(\hat\sigma\hat\tau^{-1})-n+2=2-2g$, where \(g\) is the genus of the closed 
+surface \cite{tHooft:1973alw}. The number of color loops therefore fixes
+the genus $g$, through $c(\hat\sigma\hat\tau^{-1})=n-2g$. This number always has the parity of $n$, since both $\hat\sigma$
+and $\hat\tau$ are $n$-cycles, and it is at least one, so the genus never exceeds $g_{\max}=\lfloor(n-1)/2\rfloor$. Every
+ordering reaches this bound with its reverse. Appendix~\ref{app:genus} draws the same count in 't~Hooft's double-line notation
+and works it out for six gluons. For any vector of partial amplitudes we collect the interference terms by genus and define
+their partial sums,
+\begin{equation}
+\begin{gathered}
+H_g=\sum_{\substack{\sigma,\tau\in\mathcal O_n\\ c(\hat\sigma\hat\tau^{-1})=n-2g}}\overline{A_\sigma}\,A_\tau,\qquad
+\Gamma_k=\sum_{g=0}^kH_g \,,
+\end{gathered}
+\label{eq:Hg}
+\end{equation}
+so that $A^\dagger C_NA=\sum_{g=0}^{g_{\max}}N^{n-2g}H_g$. The planar term ($g=0$) is
+$H_0= A^\dagger A \equiv L$, and the non-planar terms are given by 
+
+\begin{equation*}
+\begin{gathered}
+H_g=2\!\!\sum_{\substack{\{\sigma,\tau\}\subset\mathcal O_n\\ c(\hat\sigma\hat\tau^{-1})=n-2g}}\!\!{\rm Re}\big(\overline{A_\sigma}\,A_\tau\big)\qquad(g\ge1) \,.
+\end{gathered}
+\end{equation*}
+
+The summation runs over the
+${(n-1)!\,d_g(n)/2}$ unordered pairs at genus $g$: each of the $(n-1)!$ rows of the color matrix~\eqref{eq:CN} has $d_g(n)$
+entries equal to $N^{n-2g}$, one for each ordering $\tau$ that forms a genus-$g$ pair with the ordering $\sigma$ of that row,
+and each pair appears in two rows (App.~\ref{app:genus}). So $H_0$ collects the squared moduli of the partial amplitudes, and each $H_g$ with $g\ge1$ collects
+interference terms between different orderings: it is real, but for a general vector it can have either sign. The sum of all
+terms is $\Gamma_{g_{\max}}=A^\dagger C_1A=|\sum_{\sigma\in\mathcal O_n}A_\sigma|^2$.
+
+For amplitudes this last sum vanishes. Every ordering arises exactly once by inserting a given gluon $j$ into an ordering
+$\sigma'$ of the others, so $\sum_{\sigma\in\mathcal O_n}A_\sigma=\sum_{\sigma'\in\mathcal O_{n-1}}\sum_{\sigma\supset\sigma'}A_\sigma$,
+and each inner sum vanishes by the U(1) decoupling identity of Sec.~\ref{sec:colour}. Hence $\Gamma_{g_{\max}}=0$. Let us define
+$G=g_{\max}$. Since $H_g=\Gamma_g-\Gamma_{g-1}$ with $\Gamma_{-1}=0$, a summation by parts in
+$A^\dagger C_NA=\sum_{g=0}^{G}N^{n-2g}H_g$, with $g=k+1$ in the second sum, gives
+\begin{equation}
+\begin{aligned}
+A^\dagger C_NA&=\sum_{g=0}^{G}N^{n-2g}\Gamma_g-\sum_{k=0}^{G-1}N^{n-2k-2}\Gamma_k\\
+&=(N^2-1)\sum_{k=0}^{G-1}N^{n-2-2k}\Gamma_k+N^{n-2G}\Gamma_G .
+\end{aligned}
+\label{eq:sumparts}
+\end{equation}
+The last term is zero, since $\Gamma_G=0$. Dividing by $N^nL$ and using $\Gamma_0=H_0=L$ for the $k=0$ term gives
+\begin{equation}
+r=\Big(1-\frac1{N^2}\Big)\Big(1+\sum_{k=1}^{g_{\max}-1}N^{-2k}\,\frac{\Gamma_k}{L}\Big)
+\label{eq:partial}
+\end{equation}
+exactly, for every $N$. The leading-color value $1-N^{-2}$ is thus corrected by the partial genus sums $\Gamma_k$, and the
+question of a floor is whether these are non-negative. Without complex conjugation the answer is known: for MHV amplitudes
+every unconjugated partial sum with $k\ge1$ vanishes (Sec.~\ref{sec:holo}).
+
+The number of partial sums that enter depends on the parity of $n$. For even $n$ the sum in Eq.~\eqref{eq:partial} stops at
+$k=(n-4)/2$. For odd $n$ it formally runs to $k=(n-3)/2$, but the last term is $-H_{(n-1)/2}$, the top-genus form, built
+from pairs of orderings that form a single color loop. Appendix~\ref{app:interference} shows that this form vanishes on the KK
+subspace for every odd $n\ge5$, so that the sum then stops at $k=(n-5)/2$. At six points Eq.~\eqref{eq:partial} has a single correction,
+$r=(1-N^{-2})(1+N^{-2}\Gamma_1/L)$, and this is the form on which the six-point floor and ceiling of
+Secs.~\ref{sec:floor} and \ref{sec:ceiling} rest.
+

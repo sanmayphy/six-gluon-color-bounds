@@ -1,0 +1,512 @@
+{
+ "D4": {
+  "starts": 40,
+  "min_minus_floor": 1.0547118733938987e-14,
+  "max_minus_floor": 1.9206858326015208e-14,
+  "within_1e-13": 40,
+  "below_floor": 0,
+  "where": {
+   "collinear": 15,
+   "near-planar": 22,
+   "other": 3
+  },
+  "runs": [
+   {
+    "seed": 4020,
+    "value_minus_floor": 1.0547118733938987e-14,
+    "flatness": 0.1637968442342955,
+    "collinear": 1.2212453270876722e-15,
+    "where": "collinear",
+    "nfev": 3984
+   },
+   {
+    "seed": 4008,
+    "value_minus_floor": 1.0658141036401503e-14,
+    "flatness": 0.0002538741000773162,
+    "collinear": 0.011531984816029317,
+    "where": "near-planar",
+    "nfev": 5364
+   },
+   {
+    "seed": 4029,
+    "value_minus_floor": 1.099120794378905e-14,
+    "flatness": 0.10421866382352583,
+    "collinear": 1.3773704399255848e-15,
+    "where": "collinear",
+    "nfev": 4228
+   },
+   {
+    "seed": 4022,
+    "value_minus_floor": 1.099120794378905e-14,
+    "flatness": 0.11668157723965956,
+    "collinear": 9.0503993188662e-14,
+    "where": "collinear",
+    "nfev": 4355
+   },
+   {
+    "seed": 4021,
+    "value_minus_floor": 1.099120794378905e-14,
+    "flatness": 0.1755774072114878,
+    "collinear": 4.518954654919583e-15,
+    "where": "collinear",
+    "nfev": 4241
+   },
+   {
+    "seed": 4026,
+    "value_minus_floor": 1.1102230246251565e-14,
+    "flatness": 2.200049096022532e-05,
+    "collinear": 0.033492202929857356,
+    "where": "near-planar",
+    "nfev": 5617
+   },
+   {
+    "seed": 4001,
+    "value_minus_floor": 1.1102230246251565e-14,
+    "flatness": 0.15148189028554573,
+    "collinear": 2.0539125955565396e-14,
+    "where": "collinear",
+    "nfev": 4379
+   },
+   {
+    "seed": 4011,
+    "value_minus_floor": 1.1213252548714081e-14,
+    "flatness": 5.4117276868523805e-05,
+    "collinear": 4.6669061683851654e-05,
+    "where": "near-planar",
+    "nfev": 5750
+   },
+   {
+    "seed": 4023,
+    "value_minus_floor": 1.1213252548714081e-14,
+    "flatness": 7.074123282753119e-05,
+    "collinear": 0.0001315481269806365,
+    "where": "near-planar",
+    "nfev": 5607
+   },
+   {
+    "seed": 4013,
+    "value_minus_floor": 1.1324274851176597e-14,
+    "flatness": 0.00015927690213324213,
+    "collinear": 0.003875656921934146,
+    "where": "near-planar",
+    "nfev": 5879
+   },
+   {
+    "seed": 4039,
+    "value_minus_floor": 1.1324274851176597e-14,
+    "flatness": 0.0004343530581312301,
+    "collinear": 0.000791404703709713,
+    "where": "near-planar",
+    "nfev": 5848
+   },
+   {
+    "seed": 4003,
+    "value_minus_floor": 1.1324274851176597e-14,
+    "flatness": 0.1150403210030815,
+    "collinear": 9.187095528773169e-15,
+    "where": "collinear",
+    "nfev": 4205
+   },
+   {
+    "seed": 4034,
+    "value_minus_floor": 1.1324274851176597e-14,
+    "flatness": 0.19800534655181862,
+    "collinear": 6.016021014687567e-15,
+    "where": "collinear",
+    "nfev": 4005
+   },
+   {
+    "seed": 4035,
+    "value_minus_floor": 1.1435297153639112e-14,
+    "flatness": 0.04738772402610401,
+    "collinear": 2.1191381982532675e-14,
+    "where": "collinear",
+    "nfev": 4632
+   },
+   {
+    "seed": 4014,
+    "value_minus_floor": 1.1435297153639112e-14,
+    "flatness": 0.06727367231839355,
+    "collinear": 1.61602675685657e-12,
+    "where": "collinear",
+    "nfev": 5138
+   },
+   {
+    "seed": 4030,
+    "value_minus_floor": 1.1435297153639112e-14,
+    "flatness": 0.1428082180488249,
+    "collinear": 6.661338147750939e-16,
+    "where": "collinear",
+    "nfev": 4420
+   },
+   {
+    "seed": 4006,
+    "value_minus_floor": 1.1435297153639112e-14,
+    "flatness": 0.2768354289496016,
+    "collinear": 2.8171909249863347e-15,
+    "where": "collinear",
+    "nfev": 3758
+   },
+   {
+    "seed": 4005,
+    "value_minus_floor": 1.1546319456101628e-14,
+    "flatness": 0.0007013609052019401,
+    "collinear": 0.003617695332055013,
+    "where": "near-planar",
+    "nfev": 5973
+   },
+   {
+    "seed": 4028,
+    "value_minus_floor": 1.1546319456101628e-14,
+    "flatness": 0.0008040698822071408,
+    "collinear": 6.909280047076582e-05,
+    "where": "near-planar",
+    "nfev": 5506
+   },
+   {
+    "seed": 4036,
+    "value_minus_floor": 1.1546319456101628e-14,
+    "flatness": 0.23112270083514916,
+    "collinear": 3.677613769070831e-16,
+    "where": "collinear",
+    "nfev": 4007
+   },
+   {
+    "seed": 4012,
+    "value_minus_floor": 1.1657341758564144e-14,
+    "flatness": 1.148311186136698e-05,
+    "collinear": 0.0019555482576335548,
+    "where": "near-planar",
+    "nfev": 6401
+   },
+   {
+    "seed": 4017,
+    "value_minus_floor": 1.1657341758564144e-14,
+    "flatness": 0.000124649017427659,
+    "collinear": 0.00023647925785223736,
+    "where": "near-planar",
+    "nfev": 5648
+   },
+   {
+    "seed": 4016,
+    "value_minus_floor": 1.1657341758564144e-14,
+    "flatness": 0.00013816305885281182,
+    "collinear": 0.036151192146493275,
+    "where": "near-planar",
+    "nfev": 5533
+   },
+   {
+    "seed": 4027,
+    "value_minus_floor": 1.1657341758564144e-14,
+    "flatness": 0.0008422135235132401,
+    "collinear": 0.0013399755872660069,
+    "where": "near-planar",
+    "nfev": 5724
+   },
+   {
+    "seed": 4031,
+    "value_minus_floor": 1.176836406102666e-14,
+    "flatness": 0.000916186362149656,
+    "collinear": 0.0012731234240087668,
+    "where": "near-planar",
+    "nfev": 5545
+   },
+   {
+    "seed": 4033,
+    "value_minus_floor": 1.176836406102666e-14,
+    "flatness": 0.033576941493849335,
+    "collinear": 2.7994172258072325e-10,
+    "where": "other",
+    "nfev": 6385
+   },
+   {
+    "seed": 4018,
+    "value_minus_floor": 1.1879386363489175e-14,
+    "flatness": 0.0045961190528373665,
+    "collinear": 0.00017220661565030965,
+    "where": "near-planar",
+    "nfev": 5207
+   },
+   {
+    "seed": 4019,
+    "value_minus_floor": 1.1879386363489175e-14,
+    "flatness": 0.13301539040769012,
+    "collinear": 2.576411306520754e-14,
+    "where": "collinear",
+    "nfev": 4645
+   },
+   {
+    "seed": 4010,
+    "value_minus_floor": 1.2212453270876722e-14,
+    "flatness": 0.00020267183572125175,
+    "collinear": 0.02202322991042934,
+    "where": "near-planar",
+    "nfev": 5781
+   },
+   {
+    "seed": 4024,
+    "value_minus_floor": 1.2212453270876722e-14,
+    "flatness": 0.01754497197464909,
+    "collinear": 1.990171943910824e-09,
+    "where": "other",
+    "nfev": 5135
+   },
+   {
+    "seed": 4007,
+    "value_minus_floor": 1.2323475573339238e-14,
+    "flatness": 0.0001891575684824512,
+    "collinear": 0.0010911158501799602,
+    "where": "near-planar",
+    "nfev": 5633
+   },
+   {
+    "seed": 4000,
+    "value_minus_floor": 1.2323475573339238e-14,
+    "flatness": 0.0016122431836304103,
+    "collinear": 0.01462358758480508,
+    "where": "near-planar",
+    "nfev": 5679
+   },
+   {
+    "seed": 4037,
+    "value_minus_floor": 1.2434497875801753e-14,
+    "flatness": 0.00015536097614686435,
+    "collinear": 0.0003568046584288068,
+    "where": "near-planar",
+    "nfev": 5999
+   },
+   {
+    "seed": 4015,
+    "value_minus_floor": 1.2434497875801753e-14,
+    "flatness": 0.2503020506740725,
+    "collinear": 9.51322354225681e-15,
+    "where": "collinear",
+    "nfev": 4155
+   },
+   {
+    "seed": 4038,
+    "value_minus_floor": 1.2434497875801753e-14,
+    "flatness": 0.25506088848960873,
+    "collinear": 9.020562075079397e-17,
+    "where": "collinear",
+    "nfev": 4026
+   },
+   {
+    "seed": 4032,
+    "value_minus_floor": 1.2545520178264269e-14,
+    "flatness": 8.321948720725675e-05,
+    "collinear": 0.0010852618726349354,
+    "where": "near-planar",
+    "nfev": 5456
+   },
+   {
+    "seed": 4009,
+    "value_minus_floor": 1.27675647831893e-14,
+    "flatness": 0.00017608677277710838,
+    "collinear": 0.003966983579726251,
+    "where": "near-planar",
+    "nfev": 5832
+   },
+   {
+    "seed": 4004,
+    "value_minus_floor": 1.4876988529977098e-14,
+    "flatness": 0.0050383549140247,
+    "collinear": 0.00026954049874560604,
+    "where": "near-planar",
+    "nfev": 6416
+   },
+   {
+    "seed": 4002,
+    "value_minus_floor": 1.4876988529977098e-14,
+    "flatness": 0.010038304835235897,
+    "collinear": 3.576228922047564e-05,
+    "where": "other",
+    "nfev": 6306
+   },
+   {
+    "seed": 4025,
+    "value_minus_floor": 1.9206858326015208e-14,
+    "flatness": 0.005182241176718763,
+    "collinear": 0.006373274135309583,
+    "where": "near-planar",
+    "nfev": 7101
+   }
+  ],
+  "seconds": 377
+ },
+ "D10": {
+  "starts": 20,
+  "min_minus_floor": 1.099120794378905e-14,
+  "max_minus_floor": 2.2442525615673503e-09,
+  "within_1e-13": 12,
+  "below_floor": 0,
+  "where": {
+   "collinear": 11,
+   "near-planar": 2,
+   "other": 7
+  },
+  "runs": [
+   {
+    "seed": 10008,
+    "value_minus_floor": 1.099120794378905e-14,
+    "flatness": 0.22815945930124001,
+    "collinear": 1.900633513421402e-15,
+    "where": "collinear",
+    "nfev": 15006
+   },
+   {
+    "seed": 10012,
+    "value_minus_floor": 1.1213252548714081e-14,
+    "flatness": 0.02831448877087911,
+    "collinear": 2.617689322682165e-13,
+    "where": "collinear",
+    "nfev": 12270
+   },
+   {
+    "seed": 10018,
+    "value_minus_floor": 1.1435297153639112e-14,
+    "flatness": 0.12052485794107047,
+    "collinear": 3.137138986086807e-15,
+    "where": "collinear",
+    "nfev": 12861
+   },
+   {
+    "seed": 10001,
+    "value_minus_floor": 1.1546319456101628e-14,
+    "flatness": 0.056859262243479876,
+    "collinear": 3.006691101062505e-13,
+    "where": "collinear",
+    "nfev": 9773
+   },
+   {
+    "seed": 10017,
+    "value_minus_floor": 1.1657341758564144e-14,
+    "flatness": 0.0008101922541260181,
+    "collinear": 0.0010758225313485083,
+    "where": "near-planar",
+    "nfev": 11530
+   },
+   {
+    "seed": 10002,
+    "value_minus_floor": 1.1657341758564144e-14,
+    "flatness": 0.024122024850578298,
+    "collinear": 7.095712906135533e-14,
+    "where": "collinear",
+    "nfev": 9511
+   },
+   {
+    "seed": 10016,
+    "value_minus_floor": 1.1657341758564144e-14,
+    "flatness": 0.19712898364189532,
+    "collinear": 2.1174468428641902e-16,
+    "where": "collinear",
+    "nfev": 11906
+   },
+   {
+    "seed": 10013,
+    "value_minus_floor": 1.199040866595169e-14,
+    "flatness": 0.06168136259756821,
+    "collinear": 4.160799309260719e-14,
+    "where": "collinear",
+    "nfev": 9401
+   },
+   {
+    "seed": 10006,
+    "value_minus_floor": 1.2323475573339238e-14,
+    "flatness": 0.33782313601720165,
+    "collinear": 1.5699247457590104e-16,
+    "where": "collinear",
+    "nfev": 15640
+   },
+   {
+    "seed": 10015,
+    "value_minus_floor": 1.2545520178264269e-14,
+    "flatness": 0.1286867257659606,
+    "collinear": 3.0617869350990645e-16,
+    "where": "collinear",
+    "nfev": 13392
+   },
+   {
+    "seed": 10019,
+    "value_minus_floor": 1.27675647831893e-14,
+    "flatness": 0.06218525230886448,
+    "collinear": 2.361583151255786e-13,
+    "where": "collinear",
+    "nfev": 10318
+   },
+   {
+    "seed": 10011,
+    "value_minus_floor": 2.7755575615628914e-14,
+    "flatness": 0.11203207444874015,
+    "collinear": 2.0319280112646165e-12,
+    "where": "collinear",
+    "nfev": 8554
+   },
+   {
+    "seed": 10009,
+    "value_minus_floor": 9.419132140919828e-12,
+    "flatness": 0.009720715834521814,
+    "collinear": 0.008641308085045419,
+    "where": "near-planar",
+    "nfev": 7642
+   },
+   {
+    "seed": 10005,
+    "value_minus_floor": 1.9322032862589822e-10,
+    "flatness": 0.06247861715089835,
+    "collinear": 3.429628244339686e-07,
+    "where": "other",
+    "nfev": 7813
+   },
+   {
+    "seed": 10010,
+    "value_minus_floor": 3.2365121693800347e-10,
+    "flatness": 0.02228714762849665,
+    "collinear": 0.011051247973794325,
+    "where": "other",
+    "nfev": 7888
+   },
+   {
+    "seed": 10000,
+    "value_minus_floor": 5.114331180777754e-10,
+    "flatness": 0.029288905262724426,
+    "collinear": 0.005087427108726103,
+    "where": "other",
+    "nfev": 7748
+   },
+   {
+    "seed": 10003,
+    "value_minus_floor": 5.510846223799604e-10,
+    "flatness": 0.024758454088736212,
+    "collinear": 0.046367741508528834,
+    "where": "other",
+    "nfev": 7537
+   },
+   {
+    "seed": 10004,
+    "value_minus_floor": 1.026323137587326e-09,
+    "flatness": 0.0325786880690275,
+    "collinear": 0.024468888216587315,
+    "where": "other",
+    "nfev": 7606
+   },
+   {
+    "seed": 10014,
+    "value_minus_floor": 2.0260606525823732e-09,
+    "flatness": 0.03195469442742102,
+    "collinear": 0.05052703821535988,
+    "where": "other",
+    "nfev": 7520
+   },
+   {
+    "seed": 10007,
+    "value_minus_floor": 2.2442525615673503e-09,
+    "flatness": 0.026704391999804133,
+    "collinear": 0.001778113222153308,
+    "where": "other",
+    "nfev": 7653
+   }
+  ],
+  "seconds": 405
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "reference": "Badger, Henn, Plefka, Zoia, Lect. Notes Phys. 1021 (2024)",
+ "checks": {
+  "A (1.97)  p^{adot a} = lambda~ lambda, both energy signs": {
+   "max_deviation": 3.553385281367919e-16,
+   "pass": true
+  },
+  "A (1.101) s_ij = 2 p_i.p_j = <ij>[ji]": {
+   "max_deviation": 2.273862954861237e-16,
+   "pass": true
+  },
+  "A (1.113) |-p> = i|p>, |-p] = i|p]": {
+   "max_deviation": 0.0,
+   "pass": true
+  },
+  "A (1.119) <ij>* = [ji] (real outgoing momenta)": {
+   "max_deviation": 1.7763568394002505e-17,
+   "pass": true
+  },
+  "A (1.116) Schouten": {
+   "max_deviation": 6.703246762680666e-14,
+   "pass": true
+  },
+  "A (1.117) sum_i <ai>[ib] = 0": {
+   "max_deviation": 5.462195970108697e-16,
+   "pass": true
+  },
+  "B (1.123) eps+* = eps- (outgoing)": {
+   "max_deviation": 2.220446049250313e-16,
+   "pass": true
+  },
+  "B (1.123) p.eps = 0": {
+   "max_deviation": 6.355287432313019e-14,
+   "pass": true
+  },
+  "B (1.123) eps+.eps- = -1": {
+   "max_deviation": 1.7769105586149194e-15,
+   "pass": true
+  },
+  "B (1.123) eps+^2 = eps-^2 = 0": {
+   "max_deviation": 1.4210854715202004e-14,
+   "pass": true
+  },
+  "B (1.127) amplitudes independent of the reference spinors": {
+   "max_deviation": 1.817624993823985e-14,
+   "pass": true
+  },
+  "C (1.47)  Tr(T^a T^b) = delta^ab": {
+   "max_deviation": 2.220446049250313e-16,
+   "pass": true
+  },
+  "C (1.48)  f^abc real, totally antisymmetric": {
+   "max_deviation": 0.0,
+   "pass": true
+  },
+  "C (1.46)  [T^a, T^b] = i sqrt2 f^abc T^c": {
+   "max_deviation": 4.440892098500626e-16,
+   "pass": true
+  },
+  "C (1.51)  T^a_ij T^a_kl = d_il d_kj - d_ij d_kl / N": {
+   "max_deviation": 2.220446049250313e-16,
+   "pass": true
+  },
+  "C (1.60)  C_F = (N^2 - 1)/N": {
+   "max_deviation": 4.440892098500626e-16,
+   "pass": true
+  },
+  "C (1.60)  C_A = 2N": {
+   "max_deviation": 5.329070518200751e-15,
+   "pass": true
+  },
+  "D (1.170) A3(1-,2-,3+) = i <12>^3/(<23><31>)": {
+   "max_deviation": 2.531540978834428e-14,
+   "pass": true
+  },
+  "D (1.171) A3(1+,2+,3-) = -i [12]^3/([23][31])": {
+   "max_deviation": 9.167257583673212e-16,
+   "pass": true
+  },
+  "E (1.188) A4(1-,2-,3+,4+) = i <12>^4/(<12><23><34><41>)": {
+   "max_deviation": 6.6779421754159634e-15,
+   "pass": true
+  },
+  "E (1.190) A4(1-,2+,3-,4+) = i <31>^4/(<12><23><34><41>)": {
+   "max_deviation": 6.487494061380022e-15,
+   "pass": true
+  },
+  "E (1.192) MHV = i <ij>^4/PT, n = 4..7, all pairs, random orderings": {
+   "max_deviation": 1.5806890397965657e-10,
+   "pass": true
+  },
+  "E (1.193) anti-MHV = (-1)^n i [ij]^4/PT~, n = 4..7": {
+   "max_deviation": 1.5806890397965657e-10,
+   "pass": true
+  },
+  "F (2.67) A6(1+,2+,3+,4-,5-,6-)": {
+   "max_deviation": 3.647832755983253e-13,
+   "pass": true
+  },
+  "G (1.152) cyclicity": {
+   "max_deviation": 1.0422603794599975e-14,
+   "pass": true
+  },
+  "G (1.155) reflection A(1..n) = (-1)^n A(n..1)": {
+   "max_deviation": 9.340733048797438e-15,
+   "pass": true
+  },
+  "G (1.156) U(1) decoupling": {
+   "max_deviation": 5.377870890744383e-15,
+   "pass": true
+  },
+  "G (1.157) Kleiss-Kuijf": {
+   "max_deviation": 3.1663177483766644e-14,
+   "pass": true
+  },
+  "G (1.158) = (2.133) fundamental BCJ, n = 6": {
+   "max_deviation": 3.967679838861535e-14,
+   "pass": true
+  },
+  "G (2.132) s A(1234) = u A(1324)": {
+   "max_deviation": 5.590741489634207e-16,
+   "pass": true
+  },
+  "H (2.24) soft S+ = <ab>/(<aq><qb>)": {
+   "max_deviation": 4.533001307633696e-07,
+   "pass": true
+  },
+  "H (2.25) soft S- = -[ab]/([aq][qb])": {
+   "max_deviation": 4.533001283971818e-07,
+   "pass": true
+  }
+ }
+}

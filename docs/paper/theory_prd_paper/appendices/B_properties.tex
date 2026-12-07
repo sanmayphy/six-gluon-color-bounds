@@ -1,0 +1,66 @@
+%======================================================================================
+\section{Analytic properties of the generated amplitudes}
+\label{app:properties}
+%======================================================================================
+
+The numerical results of this paper rest on the amplitudes of the generator. We have therefore checked that they have the
+analytic properties expected of tree-level gluon amplitudes, separately for MHV and NMHV (Table~\ref{tab:properties}). Two
+independent engines enter: we compare the generator's closed forms, the Parke-Taylor formula for MHV and the RSV formula for
+NMHV, with Berends-Giele recursion. The recursion also runs at complex momenta, and we use it for every test that requires complex
+kinematics.
+
+The symmetry and gauge tests are direct. We check Lorentz invariance on the moduli of the amplitudes after a boost with
+$|\beta|=0.8$ and a rotation, since the phases change by little-group factors. We check little-group covariance by
+rescaling $\lambda_i\to t_i\lambda_i$, $\tilde\lambda_i\to\tilde\lambda_i/t_i$ with complex $t_i$, and the Ward identity
+by replacing the polarization vector of one gluon, Eq.~\eqref{eq:polarizations}, by its momentum, for every gluon in turn.
+
+We probe the analytic structure with the BCFW shift~\cite{Britto:2004ap,Britto:2005fq} $|\hat1\rangle=|1\rangle-z|n\rangle$,
+$|\hat n]=|n]+z|1]$, with gluons 1 and $n$ of negative helicity, a valid shift [Ref.~\cite{Badger:2023eqz}]. We measure
+the falloff of $A(z)$ at large $|z|$ and show that a contour integral of $A(z)/z$ over a large circle vanishes (no boundary
+term). We locate every pole and check that $A(0)$ equals minus the sum of the residues. We then compare each residue with
+the product of lower-point amplitudes, $-z_P\sum_{h=\pm}A_L\,(i/P^2)\,A_R$, summed over the helicity of the exchanged gluon,
+with both sub-amplitudes again computed by Berends-Giele recursion. For MHV there is a single two-particle pole, at
+$z=\ang{12}/\ang{n2}$. For NMHV we find two to four contributing two- and three-particle channels. We also check the absence
+of poles that the amplitude should not have. For MHV these are the zeros of shifted three-particle invariants, and for NMHV
+the spurious pole $\langle5|1+6|2]=0$ of the compact BCFW form of the split-helicity six-gluon amplitude. Finally, we approach
+collinear limits with an exactly momentum-conserving Catani-Seymour map~\cite{Catani:1996vz}, and soft limits with a
+recoiling spectator.
+
+\begin{table*}[t]
+\caption{Analytic properties of the generator's amplitudes: largest relative deviation over the tested points. Closed
+form: Parke-Taylor (MHV) and RSV (NMHV) at six points, against Berends-Giele recursion for all helicities and orderings.
+The large-$z$ falloff is the log-slope per decade, measured before double-precision round-off sets in near $|z|\sim10^7$.
+The collinear and soft limits are approached with $y=10^{-10}$ and $\delta=10^{-7}$. Ward identity, little group and
+helicity rules use $n=4$-7 (MHV) and $n=6,7$ (NMHV).}
+\label{tab:properties}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & MHV & NMHV\\
+\hline
+closed form $=$ Berends-Giele, all helicities $\times$ 120 orderings & $3.4\times10^{-14}$ & $1.2\times10^{-12}$\\
+Lorentz invariance of $|A|$ (boost and rotation) & $6.2\times10^{-11}$ & $3.8\times10^{-10}$\\
+little-group covariance, $A\to\prod_{i=1}^nt_i^{-2h_i}A$ & $2.4\times10^{-11}$ & $1.4\times10^{-11}$\\
+mass dimension $4-n$ & $9.5\times10^{-12}$ & $2.4\times10^{-11}$\\
+Bose symmetry & $1.6\times10^{-14}$ & $1.5\times10^{-11}$\\
+Ward identity, $\epsilon_i\to p_i$ & $6.1\times10^{-13}$ & $8.4\times10^{-14}$\\
+helicity selection rules [$A(\pm\,+\cdots+)=0$] & $2.1\times10^{-14}$ & -\\
+reference-spinor independence; cyclicity, reflection, U(1), KK, BCJ & \multicolumn{2}{c}{$\le4.0\times10^{-14}$ (all helicities)}\\
+BCFW: large-$z$ falloff $1/z$ (exponent) & $2.0\times10^{-4}$ & $1.6\times10^{-4}$\\
+BCFW: no boundary term & $5.9\times10^{-14}$ & $4.7\times10^{-13}$\\
+BCFW: $A(0)=-\sum_{\rm poles}$ residues & $2.1\times10^{-14}$ (1 pole) & $4.7\times10^{-10}$ (2-4 poles)\\
+BCFW: residues $=$ products of lower-point amplitudes & $1.6\times10^{-14}$ & $1.7\times10^{-10}$\\
+no multi-particle poles (MHV) / no spurious pole (NMHV) & finite & $2.7\times10^{-5}$\\
+collinear splitting, $\mathrm{Split}_-(x,a^+,b^+)$ & $9.9\times10^{-6}$ & $1.1\times10^{-5}$\\
+leading soft factor $S_+$ & $4.5\times10^{-7}$ & $1.8\times10^{-6}$\\
+parity (conjugate helicity sector) & \multicolumn{2}{c}{$4.8\times10^{-11}$}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The collinear and soft deviations decrease steadily as the limits are approached, from $10^{-3}$ at $y=10^{-6}$ to
+$10^{-5}$ at $y=10^{-10}$, as expected for corrections that vanish in the limit. The ``finite'' entry means that $|A|$ stays
+of order one at the zero of every shifted multi-particle invariant, where an NMHV amplitude would diverge. The spurious-pole
+entry is the change of $|A|$ as the zero of $\langle5|1+6|2]$ is approached from a distance $10^{-6}$ to $10^{-9}$, against
+the factor $10^3$ that a pole would produce. Together with the agreement with MadGraph5\_aMC@NLO (App.~\ref{app:generator}),
+these tests make us confident that the generator produces the correct tree amplitudes for all helicities.
+

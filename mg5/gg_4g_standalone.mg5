@@ -1,0 +1,4 @@
+set automatic_html_opening False
+import model sm
+generate g g > g g g g
+output standalone gg_4g_sa

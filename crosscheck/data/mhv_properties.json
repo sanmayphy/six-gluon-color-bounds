@@ -1,0 +1,62 @@
+{
+ "Ward identity: eps_i -> p_i gives 0 (n = 4..7, every leg)": {
+  "max_deviation": 6.056695578840462e-13,
+  "tol": 1e-12,
+  "pass_": true
+ },
+ "helicity selection: A(+...+) = A(-+...+) = 0 (n = 4..7)": {
+  "max_deviation": 2.052293564194039e-14,
+  "tol": 1e-12,
+  "pass_": true
+ },
+ "little-group covariance: A -> t^(-2h) A, complex t, all helicities (n = 4..6)": {
+  "max_deviation": 2.3648294518337345e-11,
+  "tol": 1e-10,
+  "pass_": true
+ },
+ "Lorentz invariance of |A| (boost with |beta| = 0.8 and rotation, n = 4..6)": {
+  "max_deviation": 6.20574702736576e-11,
+  "tol": 1e-10,
+  "pass_": true
+ },
+ "mass dimension 4 - n: |A(L p)| = L^(4-n) |A(p)| (n = 4..6)": {
+  "max_deviation": 9.45410416619552e-12,
+  "tol": 1e-10,
+  "pass_": true
+ },
+ "generator closed form i<ab>^4 PT = Berends-Giele, 15 MHV helicities x 120 orderings": {
+  "max_deviation": 3.420322667168396e-14,
+  "tol": 1e-10,
+  "pass_": true
+ },
+ "BCFW [n1> shift: large-z falloff A(z) ~ 1/z (exponent)": {
+  "max_deviation": 0.00019978672677156695,
+  "tol": 0.001,
+  "pass_": true
+ },
+ "BCFW: no boundary term, (1/2 pi i) \\oint A(z)/z dz over a large circle = 0": {
+  "max_deviation": 5.945428638835884e-14,
+  "tol": 1e-08,
+  "pass_": true
+ },
+ "BCFW: single pole, A(0) = -Res_{z_P} A(z)/z with z_P = <12>/<n2>": {
+  "max_deviation": 2.1043409142505015e-14,
+  "tol": 1e-08,
+  "pass_": true
+ },
+ "BCFW: |Res| = |z_P| |A_3(anti-MHV) A_(n-1)(MHV)| / |P^2| (BHPZ 2.59-2.61)": {
+  "max_deviation": 1.554312234475219e-14,
+  "tol": 1e-06,
+  "pass_": true
+ },
+ "no multi-particle poles: |A| at the zero of a shifted P_{1..k}^2 (k >= 3) stays O(1)": {
+  "max_deviation": 2.444653074913977,
+  "tol": 100.0,
+  "pass_": true
+ },
+ "collinear: |A_6(..,a+,b+)| -> |Split_-(x,a+,b+)| |A_5(..,P+)| (BHPZ 2.7), y = 1e-10": {
+  "max_deviation": 9.871398421901212e-06,
+  "tol": 0.0001,
+  "pass_": true
+ }
+}

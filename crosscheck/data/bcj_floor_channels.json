@@ -1,0 +1,122 @@
+{
+ "colour_matrix_check": 1.4682591564934966e-14,
+ "subspace": {
+  "D4 2->4": {
+   "points": 300,
+   "min_gamma": 1.1104915427369288e-08,
+   "min_r_su3": 0.8888888899856706,
+   "violated": 0,
+   "with_real_solution": 0,
+   "real_solutions": 0,
+   "alternating": 0,
+   "max_residual": 0.6615082316160725
+  },
+  "D4 3->3": {
+   "points": 300,
+   "min_gamma": -1.6897733659449927,
+   "min_r_su3": 0.7219976922523463,
+   "violated": 300,
+   "with_real_solution": 234,
+   "real_solutions": 514,
+   "alternating": 514,
+   "max_residual": 2.287483313194674e-05
+  },
+  "D5 2->4": {
+   "points": 300,
+   "min_gamma": 3.0703089465699965e-07,
+   "min_r_su3": 0.8888889192129278,
+   "violated": 0,
+   "with_real_solution": 0,
+   "real_solutions": 0,
+   "alternating": 0,
+   "max_residual": 0.9999835774127723
+  },
+  "D5 3->3": {
+   "points": 300,
+   "min_gamma": -1.9877300312205992,
+   "min_r_su3": 0.6925698734596938,
+   "violated": 275,
+   "with_real_solution": 181,
+   "real_solutions": 388,
+   "alternating": 388,
+   "max_residual": 9.384279405152711e-13
+  },
+  "D10 2->4": {
+   "points": 300,
+   "min_gamma": 0.00014218002263329313,
+   "min_r_su3": 0.88890293136026,
+   "violated": 0,
+   "with_real_solution": 0,
+   "real_solutions": 0,
+   "alternating": 0,
+   "max_residual": 0.7769075737605267
+  },
+  "D10 3->3": {
+   "points": 300,
+   "min_gamma": -1.7111308417833435,
+   "min_r_su3": 0.7198883119226327,
+   "violated": 227,
+   "with_real_solution": 125,
+   "real_solutions": 268,
+   "alternating": 268,
+   "max_residual": 4.040719345701253e-14
+  }
+ },
+ "amplitudes": {
+  "2->4": {
+   "anti-MHV": {
+    "amplitudes": 2998,
+    "below_floor": 0,
+    "min_gamma": 3.026862142387548e-07,
+    "min_r_su3": 0.8888889187838236
+   },
+   "NMHV": {
+    "amplitudes": 4000,
+    "below_floor": 0,
+    "min_gamma": 4.955774634458716e-07,
+    "min_r_su3": 0.8888889378348112
+   },
+   "MHV": {
+    "amplitudes": 2998,
+    "below_floor": 0,
+    "min_gamma": 3.026862142387548e-07,
+    "min_r_su3": 0.8888889187838236
+   }
+  },
+  "3->3": {
+   "anti-MHV": {
+    "amplitudes": 2996,
+    "below_floor": 0,
+    "min_gamma": 9.281473912142713e-07,
+    "min_r_su3": 0.888888980557767
+   },
+   "NMHV": {
+    "amplitudes": 4000,
+    "below_floor": 976,
+    "min_gamma": -0.7660426843297332,
+    "min_r_su3": 0.8132303521649646
+   },
+   "MHV": {
+    "amplitudes": 2996,
+    "below_floor": 0,
+    "min_gamma": 9.281473912142713e-07,
+    "min_r_su3": 0.888888980557767
+   }
+  }
+ },
+ "structure": {
+  "selection_rule": {
+   "4+4": 2.1116676896534265e-09,
+   "3+4": 8.151196920103707e-10,
+   "2+4": 0.015364223634895742,
+   "3+3": 0.02388304327688532,
+   "2+3": 8.151196920103707e-10,
+   "2+2": 2.1116676896534265e-09
+  },
+  "sector_coupling": 2.306572439160232e-12,
+  "nmhv_pair_ratio": 0.9990815725963196,
+  "d5_coupling_min": -0.9964809022836728,
+  "d5_points": 199,
+  "points": 200
+ }
+}

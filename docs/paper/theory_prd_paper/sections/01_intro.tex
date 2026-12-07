@@ -1,0 +1,95 @@
+%======================================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================================
+
+Multi-jet final states, produced mainly by gluons in the initial state, are among the most expensive processes to simulate for the Large Hadron Collider (LHC) program~\cite{HSFPhysicsEventGeneratorWG:2020gxw,Campbell:2022qmc,Bothmann:2023gew,vanBeekveld:2026uxl},
+and much of the cost comes from color factors. A full-color (FC) squared amplitude for $n$ gluons is a quadratic form in
+the $(n-1)!$ color-ordered amplitudes of the trace basis~\cite{Berends:1987cv,Mangano:1987xk,Mangano:1990by}, of which only $(n-2)!$ are
+independent~\cite{Kleiss:1988ne,DelDuca:1999rs}. The leading-color (LC) approximation keeps only the diagonal of this form.
+Frederix and Vitos compensated for this gap between LC and FC with an algorithm for the event weights~\cite{Frederix:2024uvy}. Events are generated and unweighted at leading color and
+then reweighted to full color with the factor $r=|\mathcal M_\FC|^2/|\mathcal M_\LC|^2$, the ratio of the full- and
+leading-color squared amplitudes. This gives the exact FC prediction at a cost close to that of LC. Their AmpliCol program
+extends the idea to general Standard Model processes, with run times that grow only exponentially with the
+multiplicity~\cite{Frederix:2026ejl}. The reweighting is exact only if its maximum weight is not exceeded, and its
+efficiency depends on how far $r$ spreads, so the values that $r$ can take matter in practice.
+
+The analytical properties of \(r\) are yet to be established rigorously. Every leading-color method starts from the classic formula of Mangano, Parke and
+Xu~\cite{Mangano:1987xk,Mangano:1990by},
+$\sum_{\rm colors}|\mathcal M_n|^2\simeq{N^{n-2}(N^2-1)}\sum_{\sigma\in\mathcal O_n}|A_\sigma|^2$, which drops the subleading
+terms and, in terms of $r$, states that $r\simeq1-1/N^2$. Mangano and Parke showed that it is exact for four and five gluons,
+and they wrote the six-gluon correction in closed form~\cite{Mangano:1990by}. Since then, most work on color has gone in other
+directions. One line of work builds good bases for color space and explicit color
+tensors~\cite{DelDuca:1999rs,Maltoni:2002mq,Keppeler:2012ih,Du:2015apa,Sjodahl:2018cca,Chargeishvili:2024pnq,Bourjaily:2024jbt,Bourjaily:2025hvq,Bourjaily:2026whq}. Another
+treats exact color efficiently, with color-dressed recursion, color sampling, multiplet bases and fast Fourier transforms
+on the symmetric group~\cite{Duhr:2006iq,Isaacson:2018zdi,Bolinder:2025gbj,Frederix:2026cay,Frederix:2026lml}. A third studies subleading color in
+fixed-order calculations and parton showers~\cite{Frederix:2021wdv,Czakon:2025wgs,Platzer:2018pmd,Hamilton:2020rcu,Hoche:2020pxj,DeAngelis:2020rvq}.
+Whether the six-gluon correction has a definite sign has not been settled. In this paper we ask a more basic question: which
+values can $r$ take, and which of them are fixed exactly by the Slavnov-Taylor identities~\cite{Taylor:1971ff,Slavnov:1972fg}, by the Kleiss-Kuijf (KK)~\cite{Kleiss:1988ne}
+and Bern-Carrasco-Johansson (BCJ)~\cite{Bern:2008qj} relations, or by the Parke-Taylor form of MHV
+amplitudes~\cite{Parke:1986gb}? We work with tree-level pure-gluon amplitudes throughout.
+
+For MHV amplitudes two exact identities, valid at every multiplicity, explain why the familiar formula works so well.
+Without complex conjugation, the color sum of an MHV amplitude is given exactly by the same formula, at any multiplicity
+and for every $N$, so all subleading color of MHV amplitudes comes from complex conjugation. A refinement of this result
+pairs two configurations that differ in the direction of one gluon. It fixes $r_{\rm MHV}=1-1/N^2$ whenever $n-1$ of the
+momenta span a three-dimensional subspace, that is, whenever $n-1$ of the gluon directions lie on one circle of the celestial
+sphere. For real momenta this means planar events. Both identities rest on an exact color-dressed eikonal current, the
+Ward identity of a Kac-Moody current algebra on the celestial sphere~\cite{Nair:1988bq}. What is new here are statements
+about the physical, conjugated color sum: where it equals the approximate value, and how far it can depart from it.
+
+Up to five gluons the KK relations leave no room for a correction. Six gluons are the first multiplicity at which the
+subleading-color term is not fixed, and there we bound it from both sides. The conventional estimate is a sharp lower bound,
+because the subleading-color term is an explicit sum of 60 squares of polynomials in the Mandelstam and parity-odd
+invariants. The squares are organized by the exceptional outer automorphism of $S_6$, and the same certificate gives all
+the cases of equality, which are the planar events. A second, larger sum-of-squares certificate shows that $r_{\rm MHV}$ never
+exceeds $(1-1/N^2)(1+3/(2N^2))$, which is $28/27$ for SU(3). An exact ideal-membership computation shows that this ceiling
+is reached only when the six gluon directions form a regular octahedron in some Lorentz frame. We also explain much of this
+structure. The color space of six gluons splits into three representations of the permutation group, and the
+subleading-color term is fixed by how the amplitude is shared among them. This gives a proof by hand of the Mangano-Parke
+form of the subleading term. The octahedron is a strict local maximum for reasons of symmetry, and the coherent radiation
+pattern of one gluon off the other five gives $r_{\rm MHV}$ in closed form along a family of configurations through it.
+
+For helicities other than MHV the bounds come from linear algebra. On the KK subspace the spectrum of the color matrix is
+rational up to seven gluons, and we derive it exactly. At six points the KK relations alone would allow $r$ as low as
+$40/81$. For two incoming gluons, however, our numerics strongly suggest that the BCJ relations raise the floor back to
+$8/9$ for all helicities. With three incoming gluons they do not. We trace part of this difference to real solutions of the
+scattering equations. For generic kinematics in five or more dimensions they cannot occur with two incoming gluons, and we
+found none at the four-dimensional points we sampled. In four dimensions we prove that the helicity sectors decouple,
+through an identity for Parke-Taylor factors whose celestial coordinates are related by a rational map of degree two. The
+floor then reduces to one inequality for NMHV amplitudes. Beyond six points the floor reduces to the positivity of a family
+of partial genus sums, which we test at seven and eight points. At seven points a semidefinite search finds no certificate
+of the six-point type.
+
+Our proofs for MHV amplitudes follow one plan. The hard part of $r_{\rm MHV}$ is complex conjugation. We therefore first
+prove identities for the color sum without conjugation, which is a rational function of the celestial coordinates. Adding a
+gluon then acts on the amplitude of the other gluons through the exact color-dressed eikonal current. An induction on the
+number of gluons, closed by Liouville's theorem, gives the holomorphic color sum and its pairing refinement. Conjugation
+enters only at the end. When all directions, or all but one, lie on a circle, a Lorentz transformation makes conjugation act
+on a single celestial coordinate, and this is why $r_{\rm MHV}$ is fixed exactly there. At six points the problem reduces to
+one interference term, and each bound to the positivity of one polynomial. We prove positivity with sum-of-squares
+certificates. They are found numerically but checked exactly: each is a polynomial identity, and Lorentz covariance and a
+degree count reduce it to finitely many exact evaluations. The cases of equality follow from the condition that every square
+vanishes.
+
+The results have a direct use in event generation. For six-gluon MHV events the largest reweighting factor is known in
+advance and need not be estimated from a sample, and the full-color reweighting accepts at least $6/7$ of them. For NMHV
+events only the Kleiss-Kuijf bound $104/81$ is proved. Exact properties of $r$ also constrain neural-network surrogates for
+it~\cite{Villadamigo:2025our}: a surrogate that violates them is certainly wrong, whatever its training data. We leave this
+application to separate work.
+
+The paper is organized as follows. Section~\ref{sec:setup} sets up our conventions and the color algebra, writes MHV
+amplitudes in celestial coordinates, and organizes the color sum in powers of $1/N^2$; its partial-sum formula reduces the
+question of a floor to the signs of partial genus sums. Section~\ref{sec:spectra} opens with a short roadmap of our bounds
+and of the physics behind them, the interference of different cubic diagrams. It then derives the range of $r$ that the KK
+relations allow, with the representations of the permutation group that organize it, and studies numerically how far the
+BCJ relations narrow it. Section~\ref{sec:identities} proves the exact identities for MHV amplitudes.
+Section~\ref{sec:floor} proves the six-point floor, and Sec.~\ref{sec:ceiling} the six-point ceiling, explains the
+structure of the two bounds and draws the consequences for event generation. Section~\ref{sec:beyond} collects what we know
+beyond six points, and Sec.~\ref{sec:conclusions} concludes. The appendices describe the amplitude generator and the event
+samples behind our numbers and test the amplitudes, derive the five-point truncation of the genus expansion from the pairing
+identity, give the computer-assisted parts of the six-point proofs, prove the Mangano-Parke form with Schur's lemma, discuss
+the real solutions of the scattering equations, prove that the helicity sectors decouple in four dimensions, draw the genus
+expansion in double-line notation, evaluate the color factors of interfering diagrams, and prove the color identities, the
+dressed eikonal insertion and the pairing identity of Sec.~\ref{sec:identities}.
+

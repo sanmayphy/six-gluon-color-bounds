@@ -1,0 +1,69 @@
+%======================================================================================
+\section{Verification of the certificates}
+\label{app:certificate}
+%======================================================================================
+
+The computer-assisted step in the proof of Eq.~\eqref{eq:sos} is the vanishing of a polynomial on a finite grid. We
+evaluated both sides of Eq.~\eqref{eq:soscomplex} on the gauge slice $z_{1,2,3}=w_{1,2,3}=(0,1,-1)$, for
+$(z_4,z_5,z_6,w_4,w_5,w_6)$ in the product of the six sets $\{2,\dots,6\}$, $\{7,\dots,11\}$, \dots, $\{27,\dots,31\}$. We chose these
+sets so that all celestial coordinates are distinct, and we computed the left side from the polynomials $V\PT_\tau$ and the
+right side from $4\times4$ integer determinants of the rows $(1,z_i,w_i,z_iw_i)$, all in exact rational arithmetic. The two
+sides agree at all 15\,625 points, which proves Eq.~\eqref{eq:soscomplex} by the argument given in the proof. As a separate
+check of the equality statement, independent of the pairing identity, we placed five celestial coordinates on $\mathbb R$,
+three of them at $0,\pm1$. Then $|V|^2X_h$ is a polynomial of degree at most $(6,6,3,3)$ in $(x_4,x_5,z_6,\bar z_6)$, and it
+vanishes on a $7\times7\times4\times4$ exact grid.
+
+Since the sum-of-squares identity rests on this computation, we repeated it independently, with SymPy~\cite{Meurer:2017yhf}. This
+code shares nothing with the grid evaluation and rebuilds the Parke-Taylor products, the Mangano-Parke pairs, the pairings
+and the determinants from their definitions. Expanded exactly as a polynomial with integer coefficients in
+$(z_4,z_5,z_6,w_4,w_5,w_6)$, the left side of Eq.~\eqref{eq:soscomplex} has 3452 monomials, of degree at most four in each
+variable. The difference of the two sides is the zero polynomial, so this check needs no interpolation argument at all. The
+real form, Eq.~\eqref{eq:sos} with its constants 192 and 16, also expands to an exact identity in the real coordinates of
+$z_{4,5,6}$ with $z_{1,2,3}=(0,1,-1)$. Finally, both sides agree exactly at random rational points without any gauge fixing,
+which tests the Lorentz-covariance step on its own. The momentum form, Eq.~\eqref{eq:sosmom}, follows from Eq.~\eqref{eq:sos}
+by the exact substitution~(\ref{eq:dict2}). We also evaluated it directly from spinor brackets, Mandelstam invariants and
+$\varepsilon$-invariants. It holds on 400 physical events (half of them from the LHC-like sample) to $3\times10^{-9}$, the
+precision of the double-precision arithmetic, and the dictionary itself holds to $10^{-12}$.
+
+\emph{The ceiling certificate.} For Eq.~\eqref{eq:ceilcert} the integer identity is
+\begin{equation}
+\begin{aligned}
+4\mathcal D\,P'_c={}&4\sum_{\beta\ \rm even}\sum_{\pi\in S_6}h'^{\beta\,T}_\pi(\mathcal DG^\beta)h'^\beta_\pi\\
+&-\sum_{\beta\ \rm odd}\sum_{\pi\in S_6}h'^{\beta\,T}_\pi(\mathcal DG^\beta)h'^\beta_\pi ,
+\end{aligned}
+\label{eq:ceilc}
+\end{equation}
+with $P'_c$ the complexified left side and $h'^\beta_\pi$ the vector of complexified seeds at $(z\circ\pi,w\circ\pi)$. With
+$\mathcal D\approx10^{82}$ the coefficients are large, so we did not expand Eq.~\eqref{eq:ceilc} symbolically. Instead we evaluated both
+sides on the slice $z_{1,2,3}=w_{1,2,3}=(0,1,-1)$ at the $5^6$ points with $z_{4,5,6},w_{4,5,6}\in\{-2,\dots,2\}$. The polynomial
+identity does not require distinct celestial coordinates. We assemble the right side as one Gram matrix on the generator
+space for each parity, $\mathcal G=\sum_{\beta\ \text{of that parity}}\sum_{\pi\in S_6}R^{\beta T}_\pi(\mathcal DG^\beta)R^\beta_\pi$, with
+$R^\beta_\pi$ the integer coefficient matrix of the permuted seeds, and reduce both sides modulo primes. At each grid point the
+difference of the two sides is an integer bounded a~priori by
+\begin{equation}
+\begin{aligned}
+\Lambda={}&\max|4\mathcal DP'_c|\\
+&+\sum_{\beta=1}^{13}c_\beta\,720\,m_\beta^2\max|\mathcal DG^\beta|\,(\max_a\|h^\beta_a\|_1)^2\max|\Xi'|^2\\
+<{}&10^{105.2},
+\end{aligned}
+\label{eq:bound}
+\end{equation}
+with $c_\beta=4$ for even and $1$ for odd blocks and $\Xi'$ the complexified generators. The difference vanishes modulo each of
+15 primes below $2^{25}$ whose product exceeds $2\Lambda$. By the Chinese remainder theorem it therefore vanishes at every grid
+point, and the interpolation argument used for Eq.~\eqref{eq:sos} proves the identity. We check the positive definiteness of the
+thirteen $G^\beta$, the signs of the odd generators under permutations, and the vanishing of every seed at all 720 labeled
+octahedra in exact rational arithmetic, and we cross-check Eq.~\eqref{eq:Pc} against the color matrix at
+random points.
+
+\emph{The equality case of the ceiling.} We produced the lists $\mathcal F^{(0)},\mathcal F^{(1)},\mathcal F^{(2)}$ with
+\texttt{Groebner.jl}~\cite{demin2023groebner} over $\mathbb Q$. $\mathcal F^{(0)}$ and $M^{(0)}$ are a Gr\"obner basis with its change matrix.
+$\mathcal F^{(1)}$ and $\mathcal F^{(2)}$ come from saturation with an auxiliary variable $t$ and the generator $1-t\Delta$, eliminated
+afterward, and the quotients from multivariate division~\cite{Cox:2015ode}. None of these steps needs to be trusted. The
+verification script multiplies out $M^{(0)}F$ and the two sums $\sum_{j=1}^{131}q_{ij}\mathcal F^{(0)}_j$ and
+$\sum_{j=1}^{57}q'_{ij}\mathcal F^{(1)}_j$, and compares them exactly with $\mathcal F^{(0)}$, $\Delta_z\mathcal F^{(1)}$ and $\Delta_w\mathcal F^{(2)}$. It then
+counts the standard monomials of the leading monomials of $\mathcal F^{(2)}$. It reports $|\mathcal F^{(0)}|=131$, $|\mathcal F^{(1)}|=57$ and
+$|\mathcal F^{(2)}|=29$, finds all identities exact, and counts 30 standard monomials, in about 30 minutes on one core. The same chain
+modulo $2^{31}-1$ takes two minutes and gives the same numbers. We did not use the built-in certification of the software,
+which checks the opposite inclusion $\ang{F}\subseteq\ang{\mathcal F^{(0)}}$. We also verify in exact arithmetic that the 30 octahedral points, with coordinates in
+$\mathbb Q(i)$, are distinct common zeros of all 95 $F_k$.
+

@@ -1,0 +1,239 @@
+%======================================================================================
+\section{Proofs of the color identities}
+\label{app:coloridentities}
+%======================================================================================
+
+Here we prove Eq.~\eqref{eq:bilinear} and the dressed eikonal insertion~\eqref{eq:insert} of Sec.~\ref{sec:colourops}
+and the pairing identity~\eqref{eq:polarized} of Sec.~\ref{sec:pairing}, and we recall how the four relations of
+Eq.~\eqref{eq:colourops} follow in our normalization.
+
+\subsection{Color matrix and dressed factors}
+\label{app:colormatrix}
+
+The proof of Eq.~\eqref{eq:bilinear} has three steps.
+
+\emph{Step 1 (color matrix).} The reversed ordering $\sigma^R$ corresponds to $\hat\sigma^{-1}$, so the contraction rule
+$\ang{t_\sigma,t_\rho}=N^{c(\hat\sigma\hat\rho)}$ gives
+\begin{equation*}
+\begin{aligned}
+\ang{t_{\sigma^R},t_\tau}&=N^{c(\hat\sigma^{-1}\hat\tau)}=N^{c(\hat\tau\hat\sigma^{-1})}\\
+&=N^{c(\hat\sigma\hat\tau^{-1})}=C_N[\sigma,\tau].
+\end{aligned}
+\end{equation*}
+The second equality holds because $\hat\tau\hat\sigma^{-1}=\hat\sigma(\hat\sigma^{-1}\hat\tau)\hat\sigma^{-1}$ is conjugate to
+$\hat\sigma^{-1}\hat\tau$, the third because $\hat\sigma\hat\tau^{-1}$ is the inverse of $\hat\tau\hat\sigma^{-1}$. Conjugation
+and inversion do not change the number of cycles. The last equality is Eq.~\eqref{eq:CN}.
+
+\emph{Step 2 (bilinearity).} The color sum $\ang{\cdot,\cdot}$ is bilinear, since it contains no complex conjugation. Hence
+\begin{equation*}
+\begin{aligned}
+&\sum_{\sigma,\tau\in\mathcal O_n}\PT_\sigma(w)\,\ang{t_{\sigma^R},t_\tau}\,\PT_\tau(z)\\
+&\quad=\Big\langle\sum_{\sigma\in\mathcal O_n}\PT_\sigma(w)\,t_{\sigma^R},\,\sum_{\tau\in\mathcal O_n}\PT_\tau(z)\,t_\tau\Big\rangle\\
+&\quad=\Big\langle\sum_{\sigma\in\mathcal O_n}\PT_\sigma(w)\,t_{\sigma^R},\,\mathcal P_n(z)\Big\rangle .
+\end{aligned}
+\end{equation*}
+
+\emph{Step 3 (relabeling).} The map $\sigma\mapsto\sigma^R$ is a bijection of $\mathcal O_n$. Substituting $\sigma=\rho^R$ and
+using $\PT_{\rho^R}=(-1)^n\PT_\rho$ from Eq.~\eqref{eq:PT}, we obtain
+\begin{equation*}
+\begin{aligned}
+&\sum_{\sigma\in\mathcal O_n}\PT_\sigma(w)\,t_{\sigma^R}=\sum_{\rho\in\mathcal O_n}\PT_{\rho^R}(w)\,t_\rho\\
+&\quad=(-1)^n\sum_{\rho\in\mathcal O_n}\PT_\rho(w)\,t_\rho=(-1)^n\mathcal P_n(w).
+\end{aligned}
+\end{equation*}
+Inserting the results of Steps 1 and 3 into that of Step 2 gives Eq.~\eqref{eq:bilinear}.
+
+\subsection{Standard relations for color operators}
+\label{app:standard}
+
+The four relations of Eq.~\eqref{eq:colourops} are standard~\cite{Catani:1996vz,vanRitbergen:1998pn}, and we only indicate
+how they follow in our normalization. Since $T^0$ commutes with every matrix, the structure constants vanish when one of
+their indices is 0, and the commutator of Sec.~\ref{sec:colour} gives $\sum_{b=0}^{N^2-1}(\mathbf T^c)_{be}\,T^b=[T^c,T^e]$.
+The map $\Theta(x)=\sum_{b=0}^{N^2-1}x_bT^b$ from adjoint vectors to $N\times N$ matrices therefore turns $\mathbf T^c$ into
+the commutator with $T^c$,
+\begin{equation}
+\Theta(\mathbf T^cx)=[T^c,\Theta(x)] .
+\label{eq:adjmap}
+\end{equation}
+Since the $T^b$ form a basis of the $N\times N$ matrices, $\Theta$ is invertible, so identities among nested commutators are
+identities among the $\mathbf T$'s, and the Fierz identity sums them in the form $\sum_{c=0}^{N^2-1}T^cXT^c=\Tr(X)\mathbf 1$. The
+first relation is the antisymmetry of $(\mathbf T^c)_{be}=-i\sqrt2f^{cbe}$ in $b$ and $e$, applied to the summed index of
+gluon $k$. For the second, $\mathbf T^c_k$ replaces $T^{a_k}$ in the trace $t_\sigma$ by $-[T^c,T^{a_k}]$, and the sum of these
+replacements over $k$ is minus the trace of the commutator of $T^c$ with the product of all the generators, which vanishes.
+For the third, the Fierz identity gives $\sum_{c=0}^{N^2-1}[T^c,[T^c,X]]=2NX-2\Tr(X)\mathbf 1$, and for $X=\Theta(x)$ the right
+side is $2N\,\Theta(x-P_0x)$, because $\Tr(X)\mathbf 1=Nx_0T^0$. For the last, it gives
+$\sum_{c=0}^{N^2-1}[T^c,[T^d,[T^c,X]]]=N[T^d,X]$: of the eight products in the expansion, six cancel in pairs and the two with
+$T^cT^c$ remain. Since $\mathbf T^0=0$, the sums over $c$ may be restricted to $c=1,\dots,N^2-1$, and Eq.~\eqref{eq:adjmap}
+turns the last two results into the Casimir relation with $C_A=2N$ and the triple product with $\frac12C_A=N$.
+
+\subsection{The dressed eikonal insertion}
+\label{app:insertion}
+
+Here we prove Eq.~\eqref{eq:insert} for every $m\ge3$, distinct $x\in\mathbb C^m$ and every gluon $p$. The proof has four steps.
+
+\emph{Step 1 (bijection).} Every ordering $\sigma\in\mathcal O_m$ arises exactly once from a pair $(\sigma',j)$, where
+$\sigma'\in\mathcal O_{m-1}$ is an ordering of the other gluons and $j$ is the right-hand neighbor of $p$ in $\sigma$. Deleting
+$p$ from $\sigma$ gives $\sigma'=\sigma\setminus p$, and inserting $p$ immediately before $j$ gives $\sigma$ back, as the count
+$(m-2)!\,(m-1)=(m-1)!$ confirms. Let $i$ be the left-hand neighbor of $j$ in $\sigma'$, so that $\sigma=(\dots,i,p,j,\dots)$.
+
+\emph{Step 2 (eikonal identity).} Equation~\eqref{eq:insertPT} with $a=i$ and $b=j$ gives
+$\PT_\sigma(x)=\PT_{\sigma'}(\hat x)\,[e_j(x_p)-e_i(x_p)]$. Summing over $\sigma'$ and $j$, we obtain
+\begin{equation}
+\begin{aligned}
+\mathcal P_m(x)&=\sum_{\sigma'\in\mathcal O_{m-1}}\PT_{\sigma'}(\hat x)\\
+&\quad\times\sum_{j=1,\,j\ne p}^{m}\big[e_j(x_p)-e_i(x_p)\big]\,t_{(\dots,i,p,j,\dots)} .
+\end{aligned}
+\label{eq:insertsorted}
+\end{equation}
+
+\emph{Step 3 (eikonal factors).} We fix $\sigma'$ and a gluon $j$ with left-hand neighbor $i$ and right-hand neighbor $k$, so that
+$\sigma'=(\dots,i,j,k,\dots)$. The factor $e_j(x_p)$ occurs in exactly two terms of the inner sum. It comes with a plus sign
+from the insertion immediately before $j$, which gives $(\dots,i,p,j,k,\dots)$, and with a minus sign from the insertion
+immediately after $j$, which gives $(\dots,i,j,p,k,\dots)$. Its coefficient is
+\begin{equation}
+\begin{aligned}
+&\Tr\big(\cdots T^{a_i}\,T^{a_p}T^{a_j}\,T^{a_k}\cdots\big)\\
+&\qquad-\Tr\big(\cdots T^{a_i}\,T^{a_j}T^{a_p}\,T^{a_k}\cdots\big)\\
+&\quad=\Tr\big(\cdots T^{a_i}\,[T^{a_p},T^{a_j}]\,T^{a_k}\cdots\big),
+\end{aligned}
+\label{eq:tracediff}
+\end{equation}
+that is, $t_{\sigma'}$ with $T^{a_j}$ replaced by $[T^{a_p},T^{a_j}]$. For $m\ge3$ the gluons $j$ and $k$ differ, so the two
+insertions are in different gaps of $\sigma'$. Running over all $j$ uses each of the $m-1$ gaps exactly twice, once for each of
+its ends, so this accounts for every term. Grouped in this way, Eq.~\eqref{eq:insertsorted} becomes
+\begin{equation}
+\begin{aligned}
+\mathcal P_m(x)&=\sum_{\sigma'\in\mathcal O_{m-1}}\PT_{\sigma'}(\hat x)\sum_{j=1,\,j\ne p}^{m}e_j(x_p)\\
+&\quad\times\big[t_{(\dots,i,p,j,k,\dots)}-t_{(\dots,i,j,p,k,\dots)}\big],
+\end{aligned}
+\label{eq:insertgrouped}
+\end{equation}
+with $i$ and $k$ the neighbors of $j$ in $\sigma'$.
+
+\emph{Step 4 (color operator).} The commutator of Sec.~\ref{sec:colour} and the adjoint generators
+$(\mathbf T^{a_p})_{a_je}=-i\sqrt2f^{a_pa_je}$ give
+\begin{equation}
+\begin{aligned}
+[T^{a_p},T^{a_j}]&=i\sqrt2\sum_{e=1}^{N^2-1}f^{a_pa_je}\,T^e\\
+&=-\sum_{e=1}^{N^2-1}(\mathbf T^{a_p})_{a_je}\,T^e .
+\end{aligned}
+\label{eq:commutator}
+\end{equation}
+The replacement in Step 3 is therefore $-\mathbf T^{a_p}_j$ acting on $t_{\sigma'}$, where the label $a_p$ of the operator becomes
+the index of gluon $p$. With this, Eq.~\eqref{eq:insertgrouped} reads
+\begin{equation}
+\mathcal P_m(x)=-\!\!\sum_{\sigma'\in\mathcal O_{m-1}}\!\!\PT_{\sigma'}(\hat x)\sum_{j=1,\,j\ne p}^{m}\!e_j(x_p)\,\mathbf T^{a_p}_j\,t_{\sigma'} .
+\label{eq:insertacted}
+\end{equation}
+Neither $e_j(x_p)$ nor $\mathbf T^{a_p}_j$ depends on $\sigma'$. We can take both out of the sum over $\sigma'$, which is then
+$\sum_{\sigma'\in\mathcal O_{m-1}}\PT_{\sigma'}(\hat x)\,t_{\sigma'}=\mathcal P_{m-1}(\hat x)$, so
+\begin{equation}
+\mathcal P_m(x)=-\sum_{j=1,\,j\ne p}^{m}e_j(x_p)\,\mathbf T^{a_p}_j\,\mathcal P_{m-1}(\hat x),
+\label{eq:insertsummed}
+\end{equation}
+and $-e_j(x_p)=-1/(x_p-x_j)=1/(x_j-x_p)$. This is Eq.~\eqref{eq:insert}.
+
+\subsection{The pairing identity}
+\label{app:pairingproof}
+
+Here we prove Eq.~\eqref{eq:polarized} for two configurations $w$ and $z$ of $n\ge3$ gluons, each with distinct entries, that
+differ in at most one entry. If $w=z$, it is the holomorphic color sum~\eqref{eq:holo}. Otherwise we may assume that they
+differ in gluon $n$. A relabeling $\pi$ of the gluons in both configurations only permutes the orderings. With
+$(z\circ\pi)_i=z_{\pi(i)}$ and $\pi\sigma=(\pi(\sigma_1),\dots,\pi(\sigma_n))$ it gives $\PT_\sigma(z\circ\pi)=\PT_{\pi\sigma}(z)$
+and $C_N[\sigma,\tau]=C_N[\pi\sigma,\pi\tau]$, so neither side of Eq.~\eqref{eq:polarized} changes. We write $w=(x,u)$ and
+$z=(x,v)$ with $x\in\mathbb C^m$, $m=n-1$ and $u\ne v$.
+
+\emph{Three gluons.} Let $n=3$. Since $\PT_{(132)}(y)=-\PT_{(123)}(y)$ for every $y$, both sides are multiples of
+$P=\PT_{(123)}(w)\,\PT_{(123)}(z)$. With
+$C_N=\big(\begin{smallmatrix}N^3&N\\N&N^3\end{smallmatrix}\big)$ as in Sec.~\ref{sec:holo},
+\begin{equation}
+\begin{aligned}
+&\sum_{\sigma,\tau\in\mathcal O_3}\PT_\sigma(w)\,C_N[\sigma,\tau]\,\PT_\tau(z)\\
+&\quad=(N^3-N-N+N^3)\,P=\mathcal N_3\cdot2P\\
+&\quad=\mathcal N_3\sum_{\sigma\in\mathcal O_3}\PT_\sigma(w)\,\PT_\sigma(z) .
+\end{aligned}
+\label{eq:pairbase}
+\end{equation}
+For $n\ge4$ the proof has three steps.
+
+\emph{Step 1 (left side).} By Eq.~\eqref{eq:bilinear} the left side of Eq.~\eqref{eq:polarized} is
+$(-1)^n\ang{\mathcal P_n(w),\mathcal P_n(z)}$. Equation~\eqref{eq:insert} for gluon $n$ expresses both factors through the same
+$\mathcal P_m=\mathcal P_m(x)$,
+\begin{equation}
+\begin{aligned}
+\mathcal P_n(w)&=-\sum_{k=1}^{m}e_k(u)\,\mathbf T^{a_n}_k\mathcal P_m,\\
+\mathcal P_n(z)&=-\sum_{l=1}^{m}e_l(v)\,\mathbf T^{a_n}_l\mathcal P_m .
+\end{aligned}
+\label{eq:pairinsert}
+\end{equation}
+We insert both and sum over the color index of gluon $n$, where $\mathbf T^0=0$ leaves only $c=1,\dots,N^2-1$. The first relation
+in Eq.~\eqref{eq:colourops} then moves $\mathbf T^c_k$ to the right,
+\begin{equation}
+\begin{aligned}
+&(-1)^n\ang{\mathcal P_n(w),\mathcal P_n(z)}\\
+&\quad=(-1)^n\sum_{k,l=1}^{m}e_k(u)\,e_l(v)\sum_{c=1}^{N^2-1}\ang{\mathbf T^c_k\mathcal P_m,\mathbf T^c_l\mathcal P_m}\\
+&\quad=(-1)^{n+1}\sum_{k,l=1}^{m}e_k(u)\,e_l(v)\,\ang{\mathcal P_m,\mathbf T_k\cdot\mathbf T_l\,\mathcal P_m} ,
+\end{aligned}
+\label{eq:pairleft}
+\end{equation}
+which is Eq.~\eqref{eq:pairLHS}.
+
+\emph{Step 2 (right side).} In $w$ and in $z$ gluon $n$ has the same neighbors in $\sigma$ and leaves the same
+$\sigma\setminus n$. Equation~\eqref{eq:insertPT}, applied to both, therefore gives
+\begin{equation}
+\begin{aligned}
+\PT_\sigma(w)\,\PT_\sigma(z)&=\PT_{\sigma\setminus n}(x)^2\sum_{k=1}^{m}c_k[\sigma]\,e_k(u)\\
+&\quad\times\sum_{l=1}^{m}c_l[\sigma]\,e_l(v),
+\end{aligned}
+\label{eq:pairproduct}
+\end{equation}
+with the coefficients of Sec.~\ref{sec:holo}: $c_k[\sigma]=+1$ ($-1$) if gluon $n$ immediately precedes (follows) gluon $k$ in
+$\sigma$, and $c_k[\sigma]=0$ otherwise. Summing over $\sigma$, we write the right side of Eq.~\eqref{eq:polarized} as
+\begin{equation}
+\begin{aligned}
+&\mathcal N_n\sum_{\sigma\in\mathcal O_n}\PT_\sigma(w)\,\PT_\sigma(z)\\
+&\quad=\mathcal N_n\sum_{k,l=1}^{m}e_k(u)\,e_l(v)\,\Pi_{kl},\\
+&\Pi_{kl}=\sum_{\sigma\in\mathcal O_n}c_k[\sigma]\,c_l[\sigma]\,\PT_{\sigma\setminus n}(x)^2 .
+\end{aligned}
+\label{eq:pairright}
+\end{equation}
+For $k=l$, each ordering $\sigma'\in\mathcal O_m$ of the other gluons has exactly two insertions of gluon $n$ next to gluon
+$k$, one on each side, and $c_k[\sigma]^2=1$ for both. For $k\ne l$ the product $c_k[\sigma]\,c_l[\sigma]$ differs from zero only if
+gluon $n$ is adjacent to both, that is, for $\sigma=(\dots,k,n,l,\dots)$ or $\sigma=(\dots,l,n,k,\dots)$. Then $k$ and $l$ are adjacent in
+$\sigma\setminus n$, and gluon $n$ stands in the gap between them. It precedes one of them and follows the other, so
+$c_k[\sigma]\,c_l[\sigma]=(+1)(-1)=-1$. Since $m\ge3$, each $\sigma'$ in which $k$ and $l$ are adjacent has exactly one such gap. Hence
+\begin{equation}
+\begin{aligned}
+\Pi_{kk}&=2\sum_{\sigma'\in\mathcal O_m}\PT_{\sigma'}(x)^2=2\,\Pi_m(x,x),\\
+\Pi_{kl}&=-\!\!\sum_{\sigma'\in\mathcal O_m:\,k,l\ \text{adjacent}}\!\!\PT_{\sigma'}(x)^2=-A_{kl},
+\end{aligned}
+\label{eq:pairPi}
+\end{equation}
+the second for $k\ne l$.
+
+\emph{Step 3 (comparison).} Since $n=m+1$, we have $(-1)^{n+1+m}=(-1)^{2m+2}=1$ and $\mathcal N_n=N\mathcal N_m$. For $k=l$ we
+use the Casimir relation in Eq.~\eqref{eq:colourops} with the U(1) decoupling $P_0^{(k)}\mathcal P_m=0$, which give
+$\mathbf T_k\cdot\mathbf T_k\,\mathcal P_m=C_A\mathcal P_m=2N\mathcal P_m$, and Eq.~\eqref{eq:holo} in the form
+$\ang{\mathcal P_m,\mathcal P_m}=(-1)^m\mathcal N_m\,\Pi_m$ with $\Pi_m=\Pi_m(x,x)$:
+\begingroup\allowdisplaybreaks
+\begin{align}
+&(-1)^{n+1}\ang{\mathcal P_m,\mathbf T_k\cdot\mathbf T_k\,\mathcal P_m}\nonumber\\
+&\quad=(-1)^{n+1}\,2N\ang{\mathcal P_m,\mathcal P_m}\nonumber\\
+&\quad=(-1)^{n+1}\,2N\,(-1)^m\mathcal N_m\,\Pi_m=2N\mathcal N_m\,\Pi_m\nonumber\\
+&\quad=\mathcal N_n\cdot2\,\Pi_m=\mathcal N_n\,\Pi_{kk} .
+\label{eq:pairdiagonal}
+\end{align}
+\endgroup
+For $k\ne l$ the color-correlated square~\eqref{eq:correlated} gives
+\begingroup\allowdisplaybreaks
+\begin{align}
+&(-1)^{n+1}\ang{\mathcal P_m,\mathbf T_k\cdot\mathbf T_l\,\mathcal P_m}\nonumber\\
+&\quad=(-1)^{n+1}\big[-(-1)^mN\mathcal N_m\,A_{kl}\big]\nonumber\\
+&\quad=-(-1)^{n+1+m}\,\mathcal N_n\,A_{kl}=-\mathcal N_n\,A_{kl}\nonumber\\
+&\quad=\mathcal N_n\,\Pi_{kl} .
+\label{eq:pairoffdiagonal}
+\end{align}
+\endgroup
+These are the two lines of Eq.~\eqref{eq:paircompare}. The coefficients of $e_k(u)\,e_l(v)$ on the two sides of
+Eq.~\eqref{eq:polarized} agree for all $k$ and $l$, and so do the two sides.
+

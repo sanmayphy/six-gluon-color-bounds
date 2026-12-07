@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# the event samples and their checksums from Zenodo, and the PDF grid (see README.md)
+SHA256SUMS
+crosscheck/data/events.npz
+crosscheck/data/lhc/lhc_events.npz
+crosscheck/data/lhc/lhc_meta.json
+crosscheck/data/pdf/

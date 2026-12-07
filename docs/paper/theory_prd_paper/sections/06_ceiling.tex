@@ -1,0 +1,459 @@
+%======================================================================================
+\section{The six-point MHV ceiling}
+\label{sec:ceiling}
+%======================================================================================
+
+We now turn to the opposite question, namely how large the subleading-color correction can become. Since $X_h/L$ does not
+depend on $N$, any bound on it gives an $N$-independent ceiling for $r_{\rm MHV}$ through Eq.~\eqref{eq:rXh}. The numerical
+answer is clear. Maximizing $r_{\rm MHV}$ over the real and imaginary parts of six celestial coordinates from 60 random starts
+gives a largest value of $X_h/L=3/4$, to within $10^{-8}$. None of $2\times10^4$ random configurations exceeds it. In this
+section we prove the bound and find exactly where it is attained.
+
+\subsection{Statement}
+
+For every six-gluon MHV and anti-MHV amplitude with distinct directions, real or complex momenta, $X_h\le\frac34L$. Hence,
+for every $N$,
+\begin{equation}
+1-\frac1{N^2}\ \le\ r_{\rm MHV}\ \le\ \Big(1-\frac1{N^2}\Big)\Big(1+\frac{3}{2N^2}\Big),
+\label{eq:band}
+\end{equation}
+that is $8/9\le r_{\rm MHV}\le28/27$ for SU(3). The upper bound is attained if and only if a Lorentz transformation maps the
+six gluon directions to $\pm\hat x,\pm\hat y,\pm\hat z$. Equivalently, the celestial coordinates are a M\"obius image of the
+vertices $0,\infty,\pm1,\pm i$ of a regular octahedron, in some order.
+
+The full-color sum of a six-gluon MHV amplitude therefore exceeds the value
+$N^4(N^2-1)\sum_{\sigma\in\mathcal O_6}|A_\sigma|^2$ of Mangano, Parke and Xu~\cite{Mangano:1987xk,Mangano:1990by} by a factor of at most
+$1+3/(2N^2)$, which is $7/6$ for SU(3). We recall that the celestial coordinate of a massless momentum gives its direction of
+motion, for incoming and outgoing particles alike [Eq.~\eqref{eq:dict}]. The ceiling is therefore reached by exactly those
+events that, in some Lorentz frame, have the six particles moving along the three coordinate axes, two in opposite
+directions along each. For a $2\to4$ collision, momentum conservation fixes what such an event looks like. The beams cannot
+move along two different axes, because the momentum of either beam along its own axis would then have no outgoing gluon to
+balance it. They therefore move along $\pm\hat z$, say, with equal energies, so the frame is the center-of-mass frame. The
+four gluons are emitted at rapidity zero, along $\pm\hat x$ and $\pm\hat y$. They form two back-to-back pairs at right angles
+to each other, and the two pairs may carry different energies. Any Lorentz transformation of such an event is again on the
+ceiling. Together with the floor~\eqref{eq:floor}, the two extremes of $r_{\rm MHV}$ have a simple geometry. The floor is
+reached when the directions are as degenerate as they can be (five on one circle, that is, planar), and the ceiling when
+they are as symmetric as they can be.
+
+The proof follows the same pattern as that of the floor, with two differences. The certificate is larger, with no closed
+form comparable to Eq.~\eqref{eq:sos}. The equality case also needs a second computer-assisted step, because the squares no
+longer have the product structure that made the analysis of $T_M=0$ elementary.
+
+\subsection{The certificate}
+
+By Eq.~\eqref{eq:rXh} the upper bound is equivalent to $3L-4X_h\ge0$. Since $|V|^2>0$ and $\hat W>0$ for distinct celestial
+coordinates, it is also equivalent to
+\begin{equation}
+P_c\equiv|V|^2\,(3L-4X_h)\,\hat W\ \ge\ 0 ,
+\label{eq:Pc}
+\end{equation}
+with $V$ and $\hat W$ as in Eq.~\eqref{eq:sos}. Both $|V|^2L=\sum_{\sigma\in\mathcal O_6}|V\PT_\sigma|^2$ and
+$|V|^2X_h=\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^{3}\overline{V\PT_\sigma}\,V\PT_{\sigma\pi_i}$ are polynomials in the real and
+imaginary parts of the celestial coordinates. $P_c$ is therefore a polynomial of the same M\"obius weight as the left side of
+Eq.~\eqref{eq:sos}. For anti-MHV amplitudes the celestial coordinates are replaced by their complex conjugates. This leaves
+$X_h/L$ unchanged, since $X_h$ is real, and maps octahedra to octahedra.
+
+The building blocks are again the celestial invariants $d_{ij}=|z_i-z_j|^2$ and $\hat B_{ij}$ of Sec.~\ref{sec:floor}. We now
+combine them into polynomials of M\"obius weight $-2$ in every gluon, half the weight of $P_c$. The \emph{even generators} are
+the products $\prod_{1\le i<j\le6}d_{ij}^{\,m_{ij}}$ over the loopless multigraphs $m$ on the six gluons in which every gluon has
+degree two, that is, unions of cycles with double edges allowed. There are 130 of them. The \emph{odd generators} are the
+products $\hat B_e\prod_{1\le i<j\le6}d_{ij}^{\,m_{ij}}$, where $e=(e_1e_2)$ is a pair of gluons and $m$ is a multigraph in which $e_1$
+and $e_2$ have degree two and the other four gluons degree one. Since $\hat B_e$ has weight $-1$ in each of the four gluons
+outside $e$, every gluon again has weight $-2$. There are $15\times21=315$ such generators. As functions the generators obey
+linear relations: the even ones span 120 dimensions and the odd ones 105.
+
+The permutation group acts by $(\pi f)(z)=f(z\circ\pi)$, with $(z\circ\pi)_q=z_{\pi(q)}$. It permutes the even generators and
+maps each odd generator to plus or minus another one, because relabeling the rows of a minor changes it at most by a sign.
+We call an integer combination of generators of one parity a \emph{seed}. For real momenta every seed is real.
+
+The ceiling certificate has thirteen blocks $\beta$. Each block consists of $m_\beta\le3$ seeds
+$h^\beta_1,\dots,h^\beta_{m_\beta}$ of one parity and a positive-definite rational symmetric $m_\beta\times m_\beta$ matrix
+$G^\beta$. For all distinct celestial coordinates,
+\begin{equation}
+P_c(z)=\sum_{\beta=1}^{13}\sum_{\pi\in S_6}\sum_{a,b=1}^{m_\beta}G^\beta_{ab}\,h^\beta_a(z\circ\pi)\,h^\beta_b(z\circ\pi).
+\label{eq:ceilcert}
+\end{equation}
+The blocks are labeled by irreducible representations of $S_6$: even $(6)$, $(5,1)$, $(4,2)$, $(3,2,1)$, $(3,1^3)$,
+$(2^3)$, $(2,1^4)$ with $m_\beta=1,1,3,2,1,3,1$, and odd $(4,2)$, $(4,1^2)$, $(3,2,1)$, $(3,1^3)$, $(2^3)$, $(2,1^4)$ with
+$m_\beta=2,1,2,2,1,1$.
+
+The certificate implies the inequality at once. By Cholesky factorization we can write $G^\beta=L_\beta L_\beta^T$ with
+$L_\beta$ real. Block $\beta$ then contributes
+$\sum_{\pi\in S_6}\sum_{c=1}^{m_\beta}\big(\sum_{a=1}^{m_\beta}(L_\beta)_{ac}h^\beta_a(z\circ\pi)\big)^2$, a sum of squares of real
+polynomials, and so $P_c\ge0$. The seeds and Gram matrices are part of the data accompanying this paper. The certificate has
+$\sum_{\beta=1}^{13}m_\beta=21$ seeds, and with the $720$ permutations it is a sum of at most $21\times720$ squares of
+weight-two polynomials. We have not been able to compress it into a form as transparent as Eq.~\eqref{eq:sos}.
+
+The proof of Eq.~\eqref{eq:ceilcert} follows that of Eq.~\eqref{eq:sos}. Positive definiteness of every $G^\beta$ is checked by
+an exact $LDL^T$ factorization over $\mathbb Q$, in which every pivot is a positive rational. For the identity, we substitute
+$x_i=(z_i+w_i)/2$ and $y_i=(z_i-w_i)/(2i)$ with independent $z_i$ and $w_i$. Then $d_{ij}\to z_{ij}w_{ij}$ and
+$\hat B_e\to(-2i)^{-1}\hat B'_e$, with $\hat B'_e$ the integer minor of the rows $(1,z_q,w_q,z_qw_q)$. Even generators thus
+become integer polynomials, while odd ones acquire a factor $(-2i)^{-1}$, so an odd square acquires $(-2i)^{-2}=-\frac14$. On
+the left, $|V|^2L\to V(z)V(w)\sum_{\sigma\in\mathcal O_6}\PT_\sigma(z)\PT_\sigma(w)$, and $|V|^2X_h\to V(z)V(w)X'$ with
+$X'=\frac12\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^{3}[\PT_\sigma(w)\PT_{\sigma\pi_i}(z)+\PT_\sigma(z)\PT_{\sigma\pi_i}(w)]$. By the
+Mangano-Parke form, $X'$ equals ${\rm Re}\,X_h=X_h$ on $w=\bar z$. Multiplying by $4\mathcal D$, with $\mathcal D$ the common denominator of
+the $G^\beta$, turns Eq.~\eqref{eq:ceilcert} into an identity between polynomials with integer coefficients in
+$(z,w)\in\mathbb C^{12}$. Every generator has weight $-2$ per gluon in $z$ and in $w$. Every term therefore has weight $-4$, the
+weight of the left side, and permuting the arguments does not change a uniform weight. As in the proof of Eq.~\eqref{eq:sos},
+it therefore suffices to prove the identity on the slice $z_{1,2,3}=w_{1,2,3}=(0,1,-1)$. There the left side has degree at
+most $3+1=4$ in each of $z_4,z_5,z_6,w_4,w_5,w_6$. Each generator has degree at most two, because a factor $z_{ij}w_{ij}$ and
+a row of a minor are both linear in each variable, so each square has degree at most four. Exact evaluation on a product of
+six five-point sets proves the identity (App.~\ref{app:certificate}).
+
+\subsection{Attainment and the equality case}
+\label{sec:attainment}
+
+
+A M\"obius map multiplies every $\PT_\sigma$ by the same factor, and relabeling the gluons permutes the $\PT_\sigma$ and the
+pairs $(\sigma,\sigma\pi_i)$ among themselves. $X_h/L$ is therefore invariant under both, and it is enough to evaluate it at
+one octahedron. We do this by hand. Let gluons 1 and 6 move along $\pm\hat z$, gluons 2 and 4 along $\pm\hat x$ and gluons 3
+and 5 along $\pm\hat y$, so that $z=(0,1,i,-1,-i,\infty)$. Since one direction lies at $z=\infty$, we use homogeneous
+coordinates $\zeta_q=(\zeta^1_q,\zeta^2_q)$, with $z_q=\zeta^1_q/\zeta^2_q$ (upper indices label components) and
+$\ang{\zeta_i\zeta_j}=\zeta^1_i\zeta^2_j-\zeta^2_i\zeta^1_j$. When all $z_q$ are finite,
+$z_i-z_j=\ang{\zeta_i\zeta_j}/(\zeta^2_i\zeta^2_j)$ gives
+$\PT_\sigma=\prod_{q=1}^{6}(\zeta^2_q)^2\big/\prod_{m=1}^{6}\ang{\zeta_{\sigma_m}\zeta_{\sigma_{m+1}}}$, with $\sigma_7=\sigma_1$. The first
+factor is the same for every $\sigma$ and cancels in $X_h/L$. In this subsection we therefore write $\PT_\sigma$ for
+$1/\prod_{m=1}^{6}\ang{\zeta_{\sigma_m}\zeta_{\sigma_{m+1}}}$. With it $X_h/L$ does not change when a $\zeta_q$ is rescaled or when all
+of them are transformed by the same matrix of ${\rm SL}(2,\mathbb C)$, so it depends only on the six directions, also when one of
+them lies at $z=\infty$. We take $\zeta_q=(z_q,1)$ for $q=1,\dots,5$ and $\zeta_6=(1,0)$, so that $\ang{\zeta_i\zeta_j}=z_i-z_j$ for
+$i,j\le5$ and $\ang{\zeta_i\zeta_6}=-1$.
+
+The brackets of gluon 1 or 6 have modulus 1, those of two neighbors on the equator, such as $\ang{\zeta_2\zeta_3}=1-i$, modulus
+$\sqrt2$, and those of two opposite gluons on the equator, $\ang{\zeta_2\zeta_4}=2$ and $\ang{\zeta_3\zeta_5}=2i$, modulus 2. Let
+$\ell(\sigma)$ be the number of back-to-back pairs, $(1,6)$, $(2,4)$ and $(3,5)$, that are adjacent in $\sigma$. If gluons 1
+and 6 are adjacent in $\sigma$, they take part in three of its six adjacencies, and the other three join gluons on the equator,
+$\ell(\sigma)-1$ of them are opposite ones. Otherwise they take part in four, and the other two join gluons on the equator,
+$\ell(\sigma)$ of them opposite ones. In both cases $|\PT_\sigma|^2=2^{-2-\ell(\sigma)}$. A given set of $j$ back-to-back pairs is
+adjacent in $2^j(5-j)!$ of the 120 orderings, and inclusion and exclusion give 32, 48, 24 and 16 orderings with $\ell=0$, 1, 2
+and 3. Hence $L=\frac14\big(32+\frac{48}2+\frac{24}4+\frac{16}8\big)=16$.
+
+For $X_h$ we use the 48 symmetries of the octahedron, which relabel the gluons while keeping the back-to-back pairs $(1,6)$,
+$(2,4)$ and $(3,5)$ together. A rotation acts on the $\zeta_q$ by a matrix
+of ${\rm SU}(2)$ and maps each $\zeta_q$ to a multiple $c_q\zeta_{q'}$, where $q'$ is the gluon that moves along the rotated direction of
+gluon $q$. It therefore multiplies every $\PT_\sigma$ by the same factor $\prod_{q=1}^{6}c_q^2$, which has modulus 1 because
+$|c_q|=|\zeta_q|/|\zeta_{q'}|$. The reflection $y\to-y$ maps $z$ to $\bar z$. Since $\bar\zeta_3=\zeta_5$, $\bar\zeta_5=\zeta_3$ and the other
+$\zeta_q$ are real, it maps $\PT_\sigma$ to $\overline{\PT_\sigma}$, and every other reflection is this one followed by a rotation. Each
+term $\overline{\PT_\sigma}\PT_{\sigma\pi_i}$ of Eq.~\eqref{eq:Xh} is therefore unchanged by the rotations and conjugated by the
+reflections. A symmetry maps the octahedron to itself with the gluons relabeled, which replaces $\sigma$ by the relabeled
+ordering, so the real part of $\sum_{i=1}^{3}\overline{\PT_\sigma}\PT_{\sigma\pi_i}$ is the same for all orderings that a symmetry
+relates. The symmetries split the 120 orderings into five classes, with 8, 24, 48, 24 and 16 orderings. There is one class for
+each of $\ell=1$, 2 and 3, and two for $\ell=0$: the eight orderings in which any three consecutive gluons move along perpendicular
+directions, and the 24 others. Table~\ref{tab:octahedron} lists one ordering of each class with its three partners. Summing over
+the classes, $16X_h=8\cdot6+24\cdot6-48\cdot1+24\cdot0+16\cdot3=192$, so $X_h=12$ and $X_h/L=\frac34$. For SU(3) this means
+$r_{\rm MHV}=\frac89\big(1+\frac29\cdot\frac34\big)=\frac{28}{27}$. As expected, every seed of the certificate vanishes at all 720
+labelings of the octahedron.
+
+The table also shows where the value $\frac34$ comes from. An ordering $\sigma$ and its partner $\sigma\pi_i$ leave one pairing $M$
+of the six gluons whose pairs are adjacent in neither (Sec.~\ref{sec:reduction}). Every back-to-back pair is adjacent in
+$\sigma$, adjacent in $\sigma\pi_i$, or in $M$, so that $|16\,\overline{\PT_\sigma}\PT_{\sigma\pi_i}|=2^{(\ell_M+1)/2}$ with $\ell_M$
+back-to-back pairs in $M$. The terms of modulus 4, whose pairing consists of the three back-to-back pairs, give half of
+$16X_h$. The terms of modulus 2, from the six pairings that contain one back-to-back pair, give the other half, and the terms
+of modulus $\sqrt2$, from the eight pairings that contain none, cancel.
+
+\begin{table}[t]
+\caption{The five classes of orderings at the octahedron $z=(0,1,i,-1,-i,\infty)$, with
+$\PT_\sigma=1/\prod_{m=1}^{6}\ang{\zeta_{\sigma_m}\zeta_{\sigma_{m+1}}}$, $\zeta_q=(z_q,1)$ for $q=1,\dots,5$ and $\zeta_6=(1,0)$. For one ordering $\sigma$ of each class the table lists the
+number of orderings in the class, the number $\ell$ of back-to-back pairs adjacent in $\sigma$, the values $4\PT_\sigma$ and
+$4\PT_{\sigma\pi_i}$, $i=1,2,3$, with $\pi_i$ as in Eq.~\eqref{eq:Xh}, and the real part of
+$S_\sigma=16\sum_{i=1}^{3}\overline{\PT_\sigma}\PT_{\sigma\pi_i}$.}
+\label{tab:octahedron}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$\sigma$ & orderings & $\ell$ & $4\PT_\sigma$ & $4\PT_{\sigma\pi_i}$, $i=1,2,3$ & ${\rm Re}\,S_\sigma$\\
+\hline
+$(1,2,3,6,4,5)$ & 8 & 0 & $2$ & $1$, $1$, $1$ & $6$\\
+$(1,2,3,4,6,5)$ & 24 & 0 & $2i$ & $2i$, $\frac{1+i}2$, $\frac{1+i}2$ & $6$\\
+$(1,2,3,4,5,6)$ & 48 & 1 & $-1-i$ & $-1+i$, $1$, $-1+i$ & $-1$\\
+$(1,2,3,5,4,6)$ & 24 & 2 & $1$ & $-1+i$, $2$, $-1-i$ & $0$\\
+$(1,2,4,3,5,6)$ & 16 & 3 & $\frac{1+i}2$ & $2i$, $2i$, $2i$ & $3$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The converse needs more work. If $X_h=\frac34L$, then $P_c=0$ and every block of Eq.~\eqref{eq:ceilcert} vanishes. Since the
+$G^\beta$ are positive definite, $h^\beta_a(z\circ\pi)=0$ for every $\beta$, $a$ and $\pi$. We use only the even seeds and their
+permutations, which span 95 dimensions. We fix the frame by a M\"obius map that sends $(z_1,z_2,z_3)$ to $(0,1,\infty)$, so
+that the other three celestial coordinates are finite and distinct. In the homogeneous coordinates introduced above, an even
+generator takes the form
+$\prod_{1\le i<j\le6}\ang{\zeta_i\zeta_j}^{m_{ij}}\overline{\ang{\zeta_i\zeta_j}}^{\,m_{ij}}/\prod_{q=1}^6|\zeta^2_q|^4$. Its numerator is
+${\rm SL}(2,\mathbb C)$ invariant and of degree two in each $\zeta_q$, so whether it vanishes depends only on the points of the
+sphere. With $\zeta_q=(z_q,1)$ for $q\ne3$ and $\zeta_3=(1,0)$, every factor involving gluon 3 becomes $1$. The 95 even
+polynomials thus become polynomials $F_1,\dots,F_{95}$ in $x=(z_4,z_5,z_6,w_4,w_5,w_6)$. An equality configuration then gives
+a point, with $w=\bar z$, of
+\begin{equation}
+\mathcal V=\{x\in\mathbb C^6:\ F_k(x)=0\ \text{for all }k,\ \Delta_z(x)\Delta_w(x)\ne0\},
+\end{equation}
+where $\Delta_z=\prod(z_i-z_j)$ over the pairs $i<j$ of finite celestial coordinates with $j\ge4$, and $\Delta_w$ is its
+analog in $w$.
+
+The 24 rotations of the octahedron are the only M\"obius maps that preserve it, and only the identity fixes three of its
+vertices. The $720$ labelings of the octahedron therefore fall into $720/24=30$ M\"obius classes. Each class has exactly one
+representative with $(z_1,z_2,z_3)=(0,1,\infty)$, and these 30 points lie in $\mathcal V$. The equality statement follows once
+we show that $\mathcal V$ has no other points. We do this with a certificate that consists only of exact polynomial
+identities and a count of monomials, so that it does not rely on the correctness of any Gr\"obner-basis software:
+\begin{enumerate}
+\item a list $\mathcal F^{(0)}$ of 131 polynomials and a polynomial matrix $M^{(0)}$ with $\mathcal F^{(0)}=M^{(0)}F$, so every
+$\mathcal F^{(0)}_i$ lies in the ideal generated by the $F_k$;
+\item a list $\mathcal F^{(1)}$ of 57 polynomials with explicit quotients $q_{ij}$ such that
+$\Delta_z\,\mathcal F^{(1)}_i=\sum_{j=1}^{131}q_{ij}\mathcal F^{(0)}_j$, so each $\mathcal F^{(1)}_i$ vanishes wherever all $F_k$ vanish and $\Delta_z\ne0$;
+\item a list $\mathcal F^{(2)}$ of 29 polynomials with $\Delta_w\,\mathcal F^{(2)}_i=\sum_{j=1}^{57}q'_{ij}\mathcal F^{(1)}_j$, so each $\mathcal F^{(2)}_i$ vanishes
+on $\mathcal V$;
+\item in degree-reverse-lexicographic order, exactly 30 monomials are divisible by none of the leading monomials of
+$\mathcal F^{(2)}$.
+\end{enumerate}
+By the division algorithm~\cite{Cox:2015ode}, the 30 monomials of the last item span the quotient ring $\mathbb C[x]/\ang{\mathcal F^{(2)}}$,
+whether or not $\mathcal F^{(2)}$ is a Gr\"obner basis. Moreover, $k$ distinct common zeros of $\mathcal F^{(2)}$ define $k$ linearly
+independent evaluation functionals on that quotient. Hence $\mathcal F^{(2)}$ has at most 30 common zeros, $\mathcal V$ has at most 30
+points, and these are the 30 octahedral classes. Every configuration on the ceiling is therefore a M\"obius image of a
+labeled octahedron, as stated after Eq.~\eqref{eq:band}. Both saturation steps are needed. The common zeros of the $F_k$
+alone, or after only one of the two steps, include positive-dimensional components inside $\{\Delta_z\Delta_w=0\}$.
+
+\subsection{How the certificate was found}
+
+None of the following is needed for the proof, but it explains why the certificate has its shape. Each square in
+Eq.~\eqref{eq:ceilcert} must vanish wherever $P_c$ does. Numerically, $P_c$ vanishes at the octahedra. Every seed must
+therefore lie in the space of generator combinations that vanish at the 15 octahedral labelings that are distinct up to
+symmetry. This space has dimension 105 for the even and 90 for the odd generators, and under $S_6$ it decomposes as
+\begin{equation}
+\begin{gathered}
+(6)^2\oplus(5,1)\oplus(4,2)^4\oplus(3,2,1)^2\\
+\oplus\,(3,1^3)\oplus(2^3)^3\oplus(2,1^4)\quad\text{(even)},\\
+(4,2)^2\oplus(4,1^2)\oplus(3,2,1)^2\\
+\oplus\,(3,1^3)^2\oplus(2^3)\oplus(2,1^4)\quad\text{(odd)}.
+\end{gathered}
+\label{eq:isotypic}
+\end{equation}
+By Schur's lemma an $S_6$-invariant quadratic form on an isotypic component, made of $m$ copies of one irreducible representation, is an $m\times m$
+symmetric matrix, provided the copies are aligned~\cite{gatermann2004symmetry}. Choosing all seeds in the images of one Young symmetrizer
+per representation~\cite{Fulton:2004uyc} achieves this. The ansatz then has $25+12=37$ unknowns. $P_c$ also vanishes whenever
+three celestial coordinates coincide, because no cyclic ordering makes all three pairs of a triple adjacent, so every
+$V\PT_\sigma$ retains a vanishing factor. Imposing this condition on the squares removes one copy of $(6)$ and one of
+$(4,2)$. This leaves 95 even functions and 31 unknowns, subject to 12 independent linear conditions from matching $P_c$. We solve
+these conditions exactly, which leaves 19 free parameters, and the resulting semidefinite program~\cite{parrilo2003semidefinite} in them is
+strictly feasible. An interior point rounded to six significant digits in the free parameters, with the other 12 unknowns
+then fixed exactly by the linear conditions, gives exactly positive-definite rational
+blocks~\cite{peyrl2008computing,kaltofen2008exact,magron2021exact}, with a common denominator of about $10^{82}$. For the floor,
+the Gram matrices had rank five and Schur's lemma fixed the certificate up to normalization. The ceiling certificate, by
+contrast, has full rank on its face. The value $3/4$ and the octahedron nevertheless have a structure, to which we now turn.
+
+\subsection{The structure of the bounds}
+\label{sec:structure}
+
+The certificates prove the two bounds, but they do not say where the values $0$ and $\frac34$ of $X_h/L$ come from, or why
+the octahedron is special. Three exact observations go some way toward an answer. None of them is needed for the proofs.
+
+The first concerns the color space. The KK subspace at six points is the sum of the representations $(4,2)$, $(2^3)$ and
+$(3,1^3)$ of $S_6$, which are orthogonal to each other, and $\Gamma_1/L$ takes the values $12/7$, $4$ and $-4$ on them
+(Table~\ref{tab:spectra}). Let $\alpha$, $\beta$ and $\gamma$ be the fractions of $L$ that the components of a KK vector in
+these three representations carry, so that $\alpha+\beta+\gamma=1$. By the Mangano-Parke form,
+\begin{equation}
+\frac{X_h}{L}=\frac67\,\alpha+2\beta-2\gamma .
+\label{eq:weights}
+\end{equation}
+The floor and the ceiling are therefore linear inequalities among the weights, $7\gamma\le3\alpha+7\beta$ and
+$77\gamma\ge3\alpha+35\beta$. The representation $(3,1^3)$ is carried by the KK vectors whose SU(2) color factor $\mathcal E$
+vanishes, the most destructive interference of Sec.~\ref{sec:kkderivation}, and the floor limits its share. By
+Eq.~\eqref{eq:su2}, $|\mathcal E|^2=3L+\frac32X_h$, so the two bounds also read
+\begin{equation}
+3L\le|\mathcal E|^2\le\tfrac{33}{8}L .
+\label{eq:su2band}
+\end{equation}
+The SU(2) color sum of a six-gluon MHV amplitude thus lies between its baseline value $3L$ and $11/8$ times this value. At the regular
+octahedron, exact arithmetic gives $(\alpha,\beta,\gamma)=(105,101,50)/256$, and Eq.~\eqref{eq:weights} gives
+$X_h/L=192/256=\frac34$, the value found by hand in Sec.~\ref{sec:attainment}.
+
+The second observation concerns symmetry. A deformation of the octahedron moves each of its six directions by a small
+tangent vector, and these vectors form a twelve-dimensional space, in which we measure lengths by the angles through which the
+directions move. Rotations and boosts of the whole event span six of these dimensions and leave $r_{\rm MHV}$ unchanged. The
+other six consist of three shears and three bendings. In a shear two axes turn toward each other in their common plane, for
+example $\pm\hat x$ toward $\pm\hat y$ and $\pm\hat y$ toward $\pm\hat x$, so that every axis stays a line but two of them stop
+being perpendicular. In a bending the two gluons of each of two axes move the same way, for example $\pm\hat x$ toward $+\hat z$
+and $\pm\hat y$ toward $-\hat z$, so that they stop being back to back, in a way that no boost undoes. These four kinds of
+deformation are orthogonal to each other. The 24 rotations of the octahedron are Lorentz transformations that permute its six
+directions, and $r_{\rm MHV}$ is invariant under both, so each of them maps a deformation to another one with the same
+$r_{\rm MHV}$. The shears and the bendings each carry the three-dimensional representation of these rotations in which a
+rotation by $90^\circ$ has trace $-1$, and neither contains an invariant direction. The gradient of $r_{\rm MHV}$, which is
+invariant, therefore vanishes at the octahedron, as it does for every Lorentz- and relabeling-invariant function. This is an
+instance of the principle of symmetric criticality~\cite{Palais:1979rca}. The second derivatives are restricted as well.
+Since $r_{\rm MHV}$ is constant along rotations and boosts, its first derivative along a rotation or a boost vanishes at every
+configuration. Differentiating this once more at the octahedron, where all first derivatives vanish, shows that the Hessian of
+$X_h/L$ there vanishes whenever one of its two arguments is a rotation or a boost. Parity, which reverses every direction and also leaves $r_{\rm MHV}$ unchanged, maps each shear to itself
+and each bending to its negative, so the Hessian does not couple the two kinds. By Schur's lemma it is therefore a multiple
+$\lambda_s$ of the identity on the shears and a multiple $\lambda_b$ on the bendings, with respect to the angles. We find the
+two numbers at the end of this section.
+
+The third observation concerns the radiation of one gluon off the others. We fix the directions of gluons $1,\dots,5$ and
+let gluon 6 move. By the eikonal insertion~\eqref{eq:insert} with $p=6$, the color-dressed Parke-Taylor factor is that of
+the other five gluons, dressed with the color-coherent eikonal current of gluon 6, for any momentum of gluon 6 and not only
+in the soft limit. Summing over colors with complex conjugation, as in Eq.~\eqref{eq:collinear}, and using color
+conservation~\eqref{eq:colourops}, we find
+\begin{equation}
+r_{\rm MHV}=\frac{-\sum_{1\le j<l\le5}\ang{\mathbf T_j\cdot\mathbf T_l}\,w_{jl}}{N^6\sum_{1\le j<l\le5}L_{jl}\,w_{jl}},\qquad
+w_{jl}=\frac{|s_{jl}|}{|s_{j6}|\,|s_{l6}|},
+\label{eq:antenna}
+\end{equation}
+where $\ang{\mathbf T_j\cdot\mathbf T_l}=\sum_{c=1}^{N^2-1}\ang{\overline{\mathbf T^c_j\mathcal P_5},\mathbf T^c_l\mathcal P_5}$
+are the color correlators of the dressed Parke-Taylor factor $\mathcal P_5$ of gluons $1,\dots,5$, the conjugated analogs of
+Eq.~\eqref{eq:correlated}, and $L_{jl}=\sum_{\sigma\in\mathcal O_5:\,j,l\ \text{adjacent}}|\PT_\sigma|^2$. The correlators are
+real and symmetric in $j$ and $l$: they are the expectation values
+$\sum_{a_1,\dots,a_5=0}^{N^2-1}\overline{\mathcal P_5^{a}}\,(\mathbf T_j\cdot\mathbf T_l\,\mathcal P_5)^{a}$ of the operator
+$\mathbf T_j\cdot\mathbf T_l$, which is real and symmetric because the adjoint generators are imaginary and antisymmetric. Color
+conservation gives $\sum_{l=1}^{5}\ang{\mathbf T_j\cdot\mathbf T_l}=0$ for every $j$, and the same holds for the planar
+coefficients, with $-L_{jl}$ for $j\ne l$ and $\sum_{l=1,\,l\ne j}^{5}L_{jl}$ on the diagonal. These two properties turn the double
+sums over $j$ and $l$ into the sums over pairs in Eq.~\eqref{eq:antenna}. The numerator is the
+coherent radiation pattern of a gluon off a five-gluon antenna, a sum of eikonal dipole factors $w_{jl}$ weighted with color
+correlators, as in soft-gluon emission~\cite{Bassetto:1983mvz,Catani:1996vz}. The denominator is its leading-color part, in
+which only adjacent gluons radiate coherently. For MHV amplitudes Eq.~\eqref{eq:antenna} is exact at any energy of gluon 6,
+and the floor says that the full-color radiation pattern never falls below $1-1/N^2$ times its leading-color part.
+
+Equation~\eqref{eq:antenna} also shows why the bounds cannot be proved by adding one gluon at a time. The two color sums
+are Hermitian forms in the eikonal factors $e_j(z_6)$, $j=1,\dots,5$, with coefficients from five-point data, and only the
+differences $e_j-e_l$ enter. When gluon 6 becomes collinear with gluon $k$, $e_k(z_6)$ dominates, and by the collinear
+limit~\eqref{eq:collinear} the subleading part $\Gamma_1$ of the forms vanishes on the unit vector of $k$. A semidefinite
+Hermitian form that vanishes on vectors that span its space is zero. This part is not zero, so it is indefinite, and the
+bounds hold only on the curve that the eikonal factors trace as gluon 6 moves, not for five-point forms in general. For random
+five-point configurations and general vectors in place of $e_j(z_6)$, $\Gamma_1/L$ indeed takes negative values in every case we sampled, and values above
+$\frac32$ in about one in twenty.
+Positivity can thus not come from a sum of squared moduli of holomorphic functions of $z_6$, which a semidefinite five-point
+form would provide. It needs functions of both $z_6$ and $\bar z_6$, such as the parity-odd invariants of the
+certificate~\eqref{eq:sos}.
+
+The same formula gives $r_{\rm MHV}$ in closed form on a family of configurations through the octahedron. Let gluon 1 move
+along $+\hat z$ and gluons $2,\dots,5$ along $\hat x$, $\hat y$, $-\hat x$ and $-\hat y$, five vertices of the octahedron, so
+that $z_1,\dots,z_5=0,1,i,-1,-i$, and let gluon 6 have polar angle $\theta$ with respect to $\hat z$. Then, for every azimuth of
+gluon 6 and every $N$,
+\begin{equation}
+\begin{aligned}
+\frac{X_h}{L}&=\frac{24\cos^2\theta\,(1-\cos\theta)}{28-21\cos\theta+11\cos^2\theta-4\cos^3\theta},\\
+\frac34-\frac{X_h}{L}&=\frac{21\,(1+\cos\theta)(4-7\cos\theta+4\cos^2\theta)}{4\,(28-21\cos\theta+11\cos^2\theta-4\cos^3\theta)}.
+\end{aligned}
+\label{eq:slice}
+\end{equation}
+On this family the floor is reached only at $\theta=\pi/2$ and $\theta=0$, the five-concyclic and the collinear
+configurations. Since $\cos\theta=\varepsilon(p_2,p_3,p_4,p_6)/(2E_2E_3E_4E_6)$, with $E_i$ the energies, $X_h$ vanishes at
+$\theta=\pi/2$ as the square of a parity-odd invariant, like the squares of Eq.~\eqref{eq:sosmom}, and at $\theta=0$ like the
+invariant $s_{16}$. The ceiling is reached only at $\theta=\pi$, the octahedron.
+
+Equation~\eqref{eq:slice} follows from Eq.~\eqref{eq:antenna}, symmetry and the collinear limit, up to one number. We write
+the eikonal factors of gluon 6 as $e_j=(z_6-z_j)^{-1}$, so that $|e_j-e_l|^2=|t_6|^4w_{jl}$ by Eq.~\eqref{eq:dict2}, and express
+$\Gamma_1$ through $r_{\rm MHV}$ with Eq.~\eqref{eq:partial}. Both six-point forms then become sums over the pairs of gluons
+$1,\dots,5$, $\Gamma_1=\sum_{1\le j<l\le5}g_{jl}|e_j-e_l|^2$ and $L=\sum_{1\le j<l\le5}L_{jl}|e_j-e_l|^2$, with the real coefficients
+$g_{jl}=-N^2[\ang{\mathbf T_j\cdot\mathbf T_l}/(N^6-N^4)+L_{jl}]$, which depend only on gluons $1,\dots,5$. The same sums give
+both forms on the six-point vector $\PT_{\sigma\setminus6}\,(e_b-e_a)$ of Eq.~\eqref{eq:insertPT} for every vector $e\in\mathbb C^5$,
+because Eq.~\eqref{eq:insert} and its proof in App.~\ref{app:insertion} use only that the coefficient of each ordering has this
+form, and both forms are unchanged when the same constant is added to every $e_j$. Three facts fix the coefficients. First,
+symmetry. Relabeling gluons $1,\dots,5$ in both the five-point factor and $e$ only permutes the pairs. The rotation $z\mapsto iz$
+by $90^\circ$ about $\hat z$ maps the five directions onto themselves, with gluons $2,\dots,5$ permuted cyclically, and as a
+M\"obius map it multiplies every $\PT_\sigma(z_1,\dots,z_5)$ by the same phase, which drops out of both forms. Complex conjugation
+maps the six-point vector of $(z_1,\dots,z_5)$ and $e$ to that of $(\bar z_1,\dots,\bar z_5)$ and $\bar e$, which leaves both forms
+unchanged, since their matrices are real, and $\bar z_1,\dots,\bar z_5$ are $z_1,\dots,z_5$ with gluons 3 and 5 exchanged. A form
+$\sum_{1\le j<l\le5}c_{jl}|e_j-e_l|^2$ determines its coefficients, since its matrix has the entry $-c_{jl}$ in row $j$ and column
+$l$. The coefficients $g_{jl}$ and $L_{jl}$ are therefore invariant under the cyclic permutation of gluons $2,\dots,5$ and under the
+exchange of gluons 3 and 5, that is, under the eight symmetries of the square. Each takes one value on each of the three kinds of
+pair: gluon 1 with a gluon of the square, two neighbors on the square, and two opposite gluons of the square. Second, the
+collinear limits. As gluon 6 becomes collinear with gluon $k$, $(z_6-z_k)e_j\to\delta_{jk}$, and $\Gamma_1/L$, which does not change
+when $e$ is multiplied by a number, tends to $\Gamma_1/L$ at the unit vector of gluon $k$, where
+$\Gamma_1=\sum_{l=1,\,l\ne k}^{5}g_{kl}$ and $L=\sum_{l=1,\,l\ne k}^{5}L_{kl}>0$. By Eq.~\eqref{eq:collinear} the limit is zero,
+because $r_{\rm MHV}=1-N^{-2}$ at five points. Hence $\sum_{l=1,\,l\ne k}^{5}g_{kl}=0$ for every $k$. At $k=1$ this gives $g_{1j}=0$ for $j=2,\dots,5$, and at $k=2$ it gives
+$2g_{23}+g_{24}=0$. With $b\equiv g_{23}$, every pair of neighbors on the square has $g_{jl}=b$ and every pair of opposite gluons $g_{jl}=-2b$. Third, the planar
+coefficients. With gluon 1 at $z=0$ and the others on the unit circle, $|\PT_\sigma|^2$ is the inverse product of
+$|z_j-z_l|^2$ along the path that $\sigma$ traces through gluons $2,\dots,5$, and $|z_j-z_l|^2$ is 2 for neighbors and 4 for
+opposite gluons. Of the 24 orderings, eight paths go around the square, with $|\PT_\sigma|^2=1/8$, eight cross it once, with
+$1/16$, and eight cross it twice, with $1/32$. Each gluon of the square ends four paths of each kind, so the pairs of gluon 1
+have $L_{jl}=4(\frac18+\frac1{16}+\frac1{32})=\frac78$. A pair of neighbors lies on six paths of the first kind, four of the
+second and two of the third, so $L_{jl}=\frac68+\frac4{16}+\frac2{32}=\frac{17}{16}$, and a pair of opposite gluons lies on four
+paths of the second kind and eight of the third, so $L_{jl}=\frac4{16}+\frac8{32}=\frac12$. With $\sum_\square$ over the four pairs
+of neighbors and $\sum_\times$ over the two pairs of opposite gluons,
+\begin{equation}
+\begin{aligned}
+\Gamma_1&=b\Big(\sum_\square|e_j-e_l|^2-2\sum_\times|e_j-e_l|^2\Big),\\
+L&=\frac78\sum_{j=2}^{5}|e_1-e_j|^2+\frac{17}{16}\sum_\square|e_j-e_l|^2\\
+&\quad+\frac12\sum_\times|e_j-e_l|^2 .
+\end{aligned}
+\label{eq:pyramidforms}
+\end{equation}
+The vector of eikonal factors is simple in the discrete Fourier modes of the square,
+$\psi_m=(0,1,i^m,i^{2m},i^{3m})$ with angular momentum $m=1,2,3$ about $\hat z$, and the unit vector $\delta_1=(1,0,0,0,0)$ of gluon
+1. With $w=z_6$, the gluons of the square have $z_j^4=1$, so $e_j=(w^3+w^2z_j+wz_j^2+z_j^3)/(w^4-1)$, while $e_1=1/w$. After
+subtracting $w^3/(w^4-1)$ from every $e_j$ and multiplying by $w(w^4-1)$, neither of which changes $\Gamma_1/L$, the vector is
+$w^3\psi_1+w^2\psi_2+w\psi_3-\delta_1$. Both forms in Eq.~\eqref{eq:pyramidforms} are unchanged when gluons $2,\dots,5$ are
+permuted cyclically, so modes with different angular momentum are orthogonal with respect to them. For the mode $\psi_m$,
+$|e_j-e_l|^2$ is 2, 4 and 2 for neighbors and 4, 0 and 4 for opposite gluons, for $m=1$, 2 and 3, and 1 for the pairs of gluon 1,
+while $\delta_1$ contributes only through the pairs of gluon 1. Eq.~\eqref{eq:pyramidforms} therefore gives
+$\Gamma_1(\psi_1)=\Gamma_1(\psi_3)=-8b$, $\Gamma_1(\psi_2)=16b$, $\Gamma_1(\delta_1)=0$, $L(\psi_1)=L(\psi_3)=16$, $L(\psi_2)=\frac{41}2$
+and $L(\delta_1)=\frac72$, and with $\rho=|w|=\tan(\theta/2)$,
+$\Gamma_1\propto-8b\rho^6+16b\rho^4-8b\rho^2=-8b\rho^2(\rho^2-1)^2$ and $L\propto16\rho^6+\frac{41}2\rho^4+16\rho^2+\frac72$, with the
+same factor. The azimuth of gluon 6 has dropped out, and with $\rho^2=(1-\cos\theta)/(1+\cos\theta)$ the ratio is Eq.~\eqref{eq:slice} for $b=-3$. At
+the octahedron, $\rho\to\infty$, it gives $X_h/L=\Gamma_1/(2L)=-b/4$, so the octahedral value $\frac34$ of
+Eq.~\eqref{eq:band}, which Sec.~\ref{sec:attainment} obtains by hand, fixes $b=-3$. In fact the six-point vector of $\psi_1$ is the
+Parke-Taylor vector used there, with $L=16$, as found here, and $X_h=12$, so that $\Gamma_1(\psi_1)=24$ directly. The zero at $\rho=1$, where gluons $2,\dots,6$ are concyclic, then comes out automatically, as the equality
+locus of Sec.~\ref{sec:pairing} requires, and $\frac34$ is the value of $X_h/L$ on the modes with $m=\pm1$, the vector of the
+antipode of gluon 1.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_equality_locus.pdf}
+\caption{The MHV floor near its equality locus. (a) Controlled approach: $n-1$ real celestial coordinates receive
+imaginary parts $\epsilon\,\xi_i$, with Gaussian $\xi_i$ and $10^{-6}\le\epsilon\le10^{-1/2}$. For each of six random base
+configurations at $n=6,7,8$, $\Gamma_1/L\propto\epsilon^2$ (double precision). (b) The first 4000 events of the fixed-energy
+sample of App.~\ref{app:generator}: two-dimensional histogram of the excess above the floor against the Lorentz-invariant distance
+$\nu=\min_i\max_k|{\rm Im}\,\chi_{ik}|/|\chi_{ik}|$ from the five-concyclic locus. For each gluon $i$ the $\chi_{ik}$ are the
+cross ratios of three of the other five directions with each of the remaining two, so $\nu=0$ exactly when five directions
+are concyclic.}
+\label{fig:locus}
+\end{figure}
+A second family moves two gluons. Let gluons 1 and 2 move along $\pm\hat x$, gluons 3 and 4 along $\pm\hat y$ and gluons 5
+and 6 along $\pm(\sin t,0,\cos t)$, so that one axis of the octahedron is tilted by an angle $t$ toward another and stays a line.
+Then
+\begin{equation}
+\begin{aligned}
+\frac{X_h}{L}&=\frac{24\cos^4t}{\cos^4t+7\cos^2t+24},\\
+\frac34-\frac{X_h}{L}&=\frac{3\sin^2t\,(24+31\cos^2t)}{4\,(\cos^4t+7\cos^2t+24)} .
+\end{aligned}
+\label{eq:tilt}
+\end{equation}
+In celestial coordinates the family is $z=(1,-1,i,-i,u,-1/u)$ with $u=\tan(t/2)$ real. Up to sign, every $V\PT_\sigma$, with
+$V=\prod_{1\le i<j\le6}(z_i-z_j)$ as in Eq.~\eqref{eq:sos}, is the product of the nine differences $z_j-z_l$ of gluons that are not adjacent in $\sigma$. Three of them contain gluon 6 and have the
+form $-(1+z_ju)/u$, or $(1+u^2)/u$ for the pair of gluons 5 and 6, and the others that contain gluon 5 are linear in $u$. Hence
+$u^3V\PT_\sigma$ is a polynomial in $u$ of degree at most six, and $u^6|V|^2X_h$ and $u^6|V|^2L$ are polynomials of degree at most twelve. Exact
+evaluation at thirteen rational values of $u$ determines them: $u^6|V|^2X_h=3072\,(1-u^2)^4(1+u^2)^2$ and
+$u^6|V|^2L=512\,(1+u^2)^2(8u^8+23u^6+34u^4+23u^2+8)$, whose ratio is Eq.~\eqref{eq:tilt}. The floor is reached only at
+$t=\pi/2$, where the tilted axis meets the axis of gluons 1 and 2, two collinear limits at once, and the ceiling only at
+$t=0$ and $t=\pi$, where the six directions form the octahedron.
+
+The two families give the second derivatives at the octahedron. Let us consider a displacement of a single gluon by a unit angle. The 24
+rotations preserve lengths and map each kind of deformation to itself, so the squared length of the component of a displacement
+on each kind does not change when the displacement is rotated. They act transitively on the six directions, so this squared
+length is the same for all gluons. On the tangent plane of one gluon it is a quadratic form that is invariant under the rotation
+by $90^\circ$ about the axis of that gluon, and hence a multiple of the squared length of the displacement. It is therefore the
+same for every gluon and every direction of motion. The twelve displacements of single gluons, two perpendicular ones for each
+gluon, form an orthonormal basis, and summing the squared components over them gives three, the dimension, for each kind. Each component therefore has
+squared length $\frac14$, and the Hessian of $X_h/L$ on the displacement is $\frac14(\lambda_s+\lambda_b)$. In
+Eq.~\eqref{eq:slice}, gluon 6 moves away from the octahedron by the angle $\pi-\theta$, and
+$X_h/L=\frac34-\frac{315}{512}(\pi-\theta)^2+O((\pi-\theta)^4)$, so that $\frac14(\lambda_s+\lambda_b)=-\frac{315}{256}$. In Eq.~\eqref{eq:tilt}, gluons 5 and 6 move by the angle $t$ in opposite
+directions. This displacement has squared length 2, of which 1 belongs to the rotation about $\hat y$ and 1 to a shear, and
+$X_h/L=\frac34-\frac{165}{128}t^2+O(t^4)$, so that $\lambda_s=-\frac{165}{64}$. Hence $\lambda_b=-\frac{75}{32}$. Both are
+negative, and the octahedron is a strict local maximum, up to Lorentz transformations. None of this proves the ceiling away from
+the two families, which rests on the certificate~\eqref{eq:ceilcert}, but it shows where the value $\frac34$ and the octahedron
+come from.
+
+\subsection{Consequences for event generation}
+\label{sec:efficiency}
+
+In leading-color event generation with full-color reweighting~\cite{Frederix:2024uvy,Frederix:2026ejl}, each event unweighted at leading
+color is accepted with probability $r/r_{\max}$. The procedure is correct only if $r_{\max}\ge\sup r$. In current practice
+$r_{\max}$ is taken to be the largest reweighting factor found in a sample~\cite{Frederix:2024uvy,Frederix:2026ejl}. The results of this paper
+can provide a safe $r_{\max}$ in advance. For any six-gluon amplitude, the largest eigenvalue of $C_N/N^6$ on the KK subspace,
+$104/81$ for SU(3) (Table~\ref{tab:spectra}), is an upper bound. For MHV events unweighted
+separately, the ceiling~\eqref{eq:band} gives $r_{\max}=28/27$, which is both safe and attained. Together with the floor, the acceptance rate
+$r/r_{\max}$ of these events is then at least $(8/9)/(104/81)=9/13$ with the KK bound alone, and at least
+$(8/9)/(28/27)=6/7$ with the ceiling. Our two event samples (App.~\ref{app:generator}) show what this means in practice. In
+the LHC-like sample 68\% of the events are MHV, and their reweighting factors lie in $[0.8889,1.0313]$. With the safe
+$r_{\max}=28/27=1.0370$ they are accepted at an average rate of $0.861$, against $0.866$ with the largest value found in the
+sample, so the guarantee costs about half a percent of the events. In the fixed-energy sample the two rates are $0.867$ and
+$0.871$. The ceiling is not approached closely in either sample, since the octahedral events, with all four outgoing gluons at rapidity
+zero and at right angles to each other, form a set of measure zero. For NMHV amplitudes no ceiling below $104/81$ is known,
+so a safe $r_{\max}$ for all helicities unweighted together is still $104/81$. Over all helicities $r$ reaches $1.0313$ and $1.0324$
+in the two samples, and using $104/81$ instead lowers the acceptance rate by about 20\%, from $0.865$ to $0.695$ in the
+LHC-like sample.
+

@@ -1,0 +1,323 @@
+%======================================================================================
+\section{Exact identities for MHV amplitudes}
+\label{sec:identities}
+%======================================================================================
+
+We now turn to MHV amplitudes. By Eq.~\eqref{eq:rMHV} the problem concerns the color algebra of Parke-Taylor factors,
+and the tools we need are familiar ones. They are color operators acting on individual legs, as in the Catani-Seymour
+formalism~\cite{Catani:1996vz}, the eikonal (soft-gluon) factorization of MHV amplitudes, and a Cauchy argument of the kind
+used to establish on-shell recursion. Throughout this section the celestial coordinates are pairwise distinct and we define
+$\mathcal N_n\equiv N^n-N^{n-2}=N^n(1-N^{-2})$. For given celestial coordinates $x_1,\dots,x_m$ we write
+$e_j(u)\equiv(u-x_j)^{-1}$.
+
+\subsection{Color operators and the eikonal insertion}
+\label{sec:colourops}
+
+The central object is the color-dressed Parke-Taylor factor,
+\begin{equation}
+\begin{aligned}
+\mathcal P_n(z)&=\sum_{\sigma\in\mathcal O_n}\PT_\sigma(z)\,t_\sigma,\\
+\Pi_n(w,z)&=\sum_{\sigma\in\mathcal O_n}\PT_\sigma(w)\,\PT_\sigma(z).
+\end{aligned}
+\label{eq:dressed}
+\end{equation}
+Up to the common factor $(-1)^ni\,g_s^{n-2}\,\ang{ab}^4\prod_{i=1}^nt_i^{-2}$, $\mathcal P_n$ is the full color-dressed MHV amplitude
+$\mathcal M$, and $\Pi_n(z,z)$ is its planar color sum without complex conjugation. The contraction rule
+$\ang{t_\sigma,t_\rho}=N^{c(\hat\sigma\hat\rho)}$ and Eq.~\eqref{eq:PT} relate the color matrix to the unconjugated color
+sum of dressed factors. For all $w$ and $z$,
+\begin{equation}
+\sum_{\sigma,\tau\in\mathcal O_n}\PT_\sigma(w)\,C_N[\sigma,\tau]\,\PT_\tau(z)=(-1)^n\ang{\mathcal P_n(w),\mathcal P_n(z)} .
+\label{eq:bilinear}
+\end{equation}
+Appendix~\ref{app:colormatrix} proves this in three steps: the color matrix is a contraction of two traces,
+$C_N[\sigma,\tau]=\ang{t_{\sigma^R},t_\tau}$, the color sum is bilinear, and reversing all orderings gives the factor $(-1)^n$.
+
+The color operator $\mathbf T^c_k$ acts on the adjoint index of gluon $k$ with the adjoint generator
+$(\mathbf T^c)_{be}=-i\sqrt2f^{cbe}$. The color correlator of gluons $k$ and $l$ is
+$\mathbf T_k\cdot\mathbf T_l\equiv\sum_{c=1}^{N^2-1}\mathbf T^c_k\mathbf T^c_l$. We use four standard properties of these
+operators. With $P_0$, the projector onto the U(1) component, and $C_A=2N$ the adjoint Casimir in our normalization,
+\begin{equation}
+\begin{gathered}
+\ang{\mathbf T^c_kX,Y}=-\ang{X,\mathbf T^c_kY},\qquad \sum_{k=1}^{n}\mathbf T^c_k\,t_\sigma=0,\\
+\sum_{c=1}^{N^2-1}\mathbf T^c\mathbf T^c=C_A(\mathbf 1-P_0),\\
+\sum_{c=1}^{N^2-1}\mathbf T^c\mathbf T^d\mathbf T^c=\tfrac12C_A\,\mathbf T^d .
+\end{gathered}
+\label{eq:colourops}
+\end{equation}
+The first relation is the antisymmetry of $(\mathbf T^c)_{be}$ in $b$ and $e$, the second is color conservation, the third
+is the quadratic Casimir, and the last contracts two generators around a third. They are
+standard~\cite{Catani:1996vz,vanRitbergen:1998pn}, and App.~\ref{app:standard} recalls how they follow from the commutators
+and the Fierz identity of Sec.~\ref{sec:colour}.
+
+Parke-Taylor factors obey an exact eikonal identity. Removing gluon $p$ from an ordering in which it sits between $a$ and
+$b$ leaves the Parke-Taylor factor of the other $n-1$ gluons times the eikonal factor,
+\begin{equation}
+\PT_\sigma(x)=\PT_{\sigma\setminus p}(\hat x)\,\big[e_b(x_p)-e_a(x_p)\big],
+\label{eq:insertPT}
+\end{equation}
+where $\hat x$ is $x$ with $x_p$ removed and $\sigma\setminus p$ is the ordering $\sigma$ with $p$ removed. This is the
+partial-fraction decomposition $(x_a-x_b)/[(x_a-x_p)(x_p-x_b)]=1/(x_p-x_b)-1/(x_p-x_a)$. It is the celestial form of the
+soft factor $\ang{ab}/(\ang{ap}\ang{pb})$, but here it holds for any $x_p$, not only in the soft limit. Summing over
+orderings with their color factors turns it into a statement about the color-dressed factor,
+\begin{equation}
+\mathcal P_m(x)=\sum_{j=1,\,j\ne p}^{m}\frac{\mathbf T^{a_p}_j}{x_j-x_p}\,\mathcal P_{m-1}(\hat x),
+\label{eq:insert}
+\end{equation}
+in which the adjoint index $a_p$ of the new gluon acts through the color operator of gluon $j$. This is exactly the form of
+the color-dressed eikonal current $\sum_{j=1,\,j\ne p}^{m}\mathbf T_j\,\ang{\xi j}/(\ang{\xi p}\ang{pj})$, with the reference
+spinor $\xi$ at $z=\infty$ and up to the factor $t_p^{-2}$. For MHV amplitudes it holds exactly.
+
+Equation~\eqref{eq:insert} holds for every $m\ge3$, and Appendix~\ref{app:insertion} proves it in four steps.
+Equation~\eqref{eq:insertPT} sorts the terms of $\mathcal P_m$ by the position of gluon $p$. Each eikonal factor $e_j(x_p)$ then
+multiplies two traces that differ only in whether $T^{a_p}$ stands immediately before or immediately after $T^{a_j}$, and their
+difference is $-\mathbf T^{a_p}_j$ acting on $t_{\sigma\setminus p}$. Since $\mathbf T^0=0$, Eq.~\eqref{eq:insert} also shows that
+$P_0^{(p)}\mathcal P_m=0$ for every $p$, which is U(1) decoupling.
+
+Equation~\eqref{eq:insert} also has a second interpretation. It is the single-trace Ward identity of a Kac-Moody current
+algebra on the celestial sphere. Nair observed that MHV amplitudes are correlators of such currents~\cite{Nair:1988bq}, and this
+observation has been developed further in celestial holography~\cite{Banerjee:2020vnt,Melton:2024akx,Seet:2025mes,Zhu:2026ofh}. In this language the
+holomorphic color sum below is a statement about the color-contracted square of a current correlator, in which two
+correlators are contracted index by index. It should not be confused with the color sums of the celestial Sugawara
+construction~\cite{Fan:2020xjj}, which contract a pair of currents inside a single correlator.
+
+\subsection{The holomorphic color sum}
+\label{sec:holo}
+
+Our first result is that, without complex conjugation, the color sum of an MHV amplitude is exactly $1-1/N^2$ times its
+leading-color value, for every multiplicity, every $N$ and all kinematics. For all $n\ge3$, all $N$ and all distinct
+celestial coordinates,
+\begin{equation}
+\sum_{\sigma,\tau\in\mathcal O_n}\PT_\sigma\,C_N[\sigma,\tau]\,\PT_\tau=\mathcal N_n\sum_{\sigma\in\mathcal O_n}\PT_\sigma^2,
+\label{eq:holo}
+\end{equation}
+equivalently $\ang{\mathcal P_n,\mathcal P_n}=(-1)^n\mathcal N_n\,\Pi_n(z,z)$. For MHV amplitudes this reads
+$A^TC_NA=N^n(1-N^{-2})\,A^TA$, with $A^T$ the transpose. All of the subleading-color structure of $r_{\rm MHV}$ therefore
+comes from complex conjugation.
+
+The two forms of Eq.~\eqref{eq:holo} are equivalent by Eq.~\eqref{eq:bilinear}. We prove the identity by induction on $n$.
+For $n=3$ there are two orderings, with $\PT_{(132)}=-\PT_{(123)}$, and Eq.~\eqref{eq:CN} gives
+$C_N=\big(\begin{smallmatrix}N^3&N\\N&N^3\end{smallmatrix}\big)$. Both sides then equal $2(N^3-N)\PT_{(123)}^2$.
+
+For $n\ge4$ let $\Phi=\ang{\mathcal P_n,\mathcal P_n}-(-1)^n\mathcal N_n\Pi_n(z,z)$. We fix the directions of gluons
+$1,\dots,n-1$ and regard $\Phi$ as a function of the celestial coordinate $z_n$ of the last gluon. We show that this function
+has no poles. Let $\mathcal P'=\mathcal P_{n-1}(z_1,\dots,z_{n-1})$ and $e_j=e_j(z_n)$. Equation~\eqref{eq:insert} with $p=n$
+reads $\mathcal P_n=-\sum_{j=1}^{n-1}e_j\mathbf T^{a_n}_j\mathcal P'$. With the color index of gluon $n$ summed, this gives
+\begin{equation}
+\ang{\mathcal P_n,\mathcal P_n}=\sum_{j,l=1}^{n-1}e_je_l\,\ang{\mathbf T_j\mathcal P',\mathbf T_l\mathcal P'}.
+\label{eq:PPexp}
+\end{equation}
+On the planar side, Eq.~\eqref{eq:insertPT} gives $\PT_\sigma=\PT_{\sigma\setminus n}\sum_{j=1}^{n-1}c_j[\sigma]e_j$. Here
+$c_j[\sigma]=+1$ ($-1$) if $n$ immediately precedes (follows) $j$ in $\sigma$, and $c_j[\sigma]=0$ otherwise. Hence
+$\Pi_n(z,z)=\sum_{j,l=1}^{n-1}e_je_l\Pi_{jl}$ with $\Pi_{jl}=\sum_{\sigma\in\mathcal O_n}c_j[\sigma]c_l[\sigma]\,\PT_{\sigma\setminus n}^2$.
+Subtracting,
+\begin{equation}
+\Phi=\sum_{j,l=1}^{n-1}e_j(z_n)e_l(z_n)\Big[\ang{\mathbf T_j\mathcal P',\mathbf T_l\mathcal P'}
+-(-1)^n\mathcal N_n\,\Pi_{jl}\Big],
+\label{eq:Phiexp}
+\end{equation}
+and we call the bracket $B_{jl}$. It does not depend on $z_n$ and is symmetric in $j$ and $l$. Using
+$e_je_l=(e_j-e_l)/(z_j-z_l)$ for $j\ne l$ separates the double and the simple poles,
+\begin{equation}
+\begin{gathered}
+\Phi=\sum_{j=1}^{n-1}B_{jj}\,e_j^2+\sum_{j=1}^{n-1}R_j\,e_j,\\
+R_j=2\sum_{l=1,\,l\ne j}^{n-1}\frac{B_{jl}}{z_j-z_l}.
+\end{gathered}
+\label{eq:Philaurent}
+\end{equation}
+Hence $\Phi$ is a rational function of $z_n$ that vanishes as $z_n\to\infty$. Its only poles are at $z_n=z_j$, where gluon
+$n$ becomes collinear with gluon $j$, and they are at most double poles.
+
+\emph{Double poles: the Casimir.} The coefficient of $e_j^2$ is
+$B_{jj}=\ang{\mathbf T_j\mathcal P',\mathbf T_j\mathcal P'}-(-1)^n\mathcal N_n\Pi_{jj}$. We use the first and third relations in
+Eq.~\eqref{eq:colourops} and the U(1) decoupling of $\mathcal P'$, which holds since $n-1\ge3$:
+\begin{equation}
+\begin{aligned}
+\ang{\mathbf T_j\mathcal P',\mathbf T_j\mathcal P'}&=-\ang{\mathcal P',\textstyle\sum_{c=1}^{N^2-1}\mathbf T^c_j\mathbf T^c_j\,\mathcal P'}\\
+&=-C_A\ang{\mathcal P',(\mathbf 1-P_0^{(j)})\mathcal P'}\\
+&=-2N\ang{\mathcal P',\mathcal P'}.
+\end{aligned}
+\label{eq:casimirP}
+\end{equation}
+Each ordering of $n-1$ gluons has exactly two insertions of $n$ next to $j$, one on each side, with $c_j=\pm1$. Hence
+$\Pi_{jj}=2\Pi_{n-1}$. With $\mathcal N_n=N\mathcal N_{n-1}$ and $(-1)^n=-(-1)^{n-1}$ the coefficient becomes
+\begin{equation}
+B_{jj}=-2N\big[\ang{\mathcal P',\mathcal P'}-(-1)^{n-1}\mathcal N_{n-1}\Pi_{n-1}\big],
+\label{eq:Bjj}
+\end{equation}
+which is $-2N$ times the same function at $n-1$ points. It vanishes by the induction hypothesis.
+
+\emph{Simple poles: Bose symmetry.} $\Phi$ is invariant under any relabeling of the gluons, which permutes the orderings
+and the color indices together. Let us consider $\Phi$ near $z_n=z_j$, with the other celestial coordinates distinct. Since
+$B_{jj}=0$, there is at most a simple pole, so the function $\tilde{\Phi}\equiv(z_n-z_j)\Phi$ is regular there. It is also odd under
+the exchange of $z_n$ and $z_j$, because $\Phi$ is even and $z_n-z_j$ is odd. It therefore vanishes at $z_n=z_j$. Its value
+there is the residue $R_j$, so $R_j=0$, and $\Phi$ has no pole at $z_n=z_j$ either.
+
+Hence we deduce that $\Phi$ has no poles at all and vanishes as $z_n\to\infty$. By Liouville's theorem, $\Phi\equiv0$. The identity therefore
+holds for every positive integer $N$, and since both sides are polynomials in $N$, it holds for all $N$.
+
+In the language of Sec.~\ref{sec:expansion}, Eq.~\eqref{eq:holo} constrains every genus at once. Let $H_g^{\rm hol}$ be the
+genus forms of Eq.~\eqref{eq:Hg} with $\PT_\sigma\PT_\tau$ in place of $\overline{A_\sigma}A_\tau$. The superscript stands for
+holomorphic: like the color sum in Eq.~\eqref{eq:holo}, these forms contain no complex conjugation. The right-hand side of
+Eq.~\eqref{eq:holo} contains only the powers $N^n$ and $N^{n-2}$, so comparing powers of $N$ gives
+$H_0^{\rm hol}=-H_1^{\rm hol}=\Pi_n$ and $H_{g\ge2}^{\rm hol}=0$. Every unconjugated partial sum $\Gamma_k^{\rm hol}=\sum_{g=0}^{k}H_g^{\rm hol}$ with $k\ge1$
+therefore vanishes, and the physical partial sums of Eq.~\eqref{eq:partial} differ from these only by complex conjugation.
+
+When the Parke-Taylor vector is real, complex conjugation has no effect, and Eq.~\eqref{eq:holo} fixes $r$ completely.
+This is the case for planar events, the kinematics of planar radiation zeros~\cite{Harland-Lang:2015faa,MedranoJimenez:2016mjd,MedranoJimenez:2017scx}. If the
+directions of all $n$ gluons lie on one circle of the celestial sphere, then
+$r_{\rm MHV}=1-N^{-2}$. For real momenta this condition means that all $n$ momenta span only a three-dimensional subspace.
+It includes all $(2+1)$-dimensional kinematics and, since the spinors are then real, all kinematics in split signature. To
+see it, choose three points $k_1,k_2,k_3$ on the circle, with $k_3$ different from every celestial coordinate, and let
+$\mu(z)=(z-k_1)(k_2-k_3)/[(z-k_3)(k_2-k_1)]$. This M\"obius map sends $k_1,k_2,k_3$ to $0,1,\infty$. It therefore maps the
+circle to the real axis and every celestial coordinate to a finite real number. It is a Lorentz transformation, so
+$r_{\rm MHV}(z)=r_{\rm MHV}(\mu(z))$, and $\PT(\mu(z))$ is real. For a real vector Eq.~\eqref{eq:holo} reads
+$\PT^\dagger C_N\PT=\mathcal N_n\PT^\dagger\PT$, and inserting this in Eq.~\eqref{eq:rMHV} gives
+$r_{\rm MHV}=\mathcal N_n/N^n=1-N^{-2}$.
+
+For generic kinematics Eq.~\eqref{eq:holo} still does much of the work. Let us write $\PT=u+iv$ with real $u$ and $v$, and let
+$D_N=C_N/N^n-(1-N^{-2})\mathbf 1$. The real and imaginary parts of Eq.~\eqref{eq:holo} give $u^TD_Nu=v^TD_Nv$ and
+$u^TD_Nv=0$. The deviation from the floor, $r_{\rm MHV}-(1-N^{-2})=2u^TD_Nu/(|u|^2+|v|^2)$, is therefore governed by a
+single real quadratic form.
+
+The holomorphic color sum does not extend to other helicities, and the scattering equations~\cite{Cachazo:2013hca} show why. Since
+Eq.~\eqref{eq:holo} holds for arbitrary complex $z_i$, it holds on every solution of these equations. A non-MHV tree
+amplitude, however, is a weighted sum of Parke-Taylor vectors evaluated on different solutions, and the interference
+between solutions spoils the identity. For six-gluon NMHV amplitudes we find that $A^TC_NA/(\mathcal N_6A^TA)$ deviates from one
+by as much as $33\%$. MHV amplitudes are supported on a single solution~\cite{Roiban:2004yf,Geyer:2014fka}, on which the Parke-Taylor factor
+carries the whole color structure. Part of the identity nevertheless survives at six points. Without conjugation, the
+genus-one form still vanishes between Parke-Taylor vectors whose celestial coordinates are related by a rational map of
+degree two, and in four dimensions every NMHV solution is related in this way to the MHV and anti-MHV solutions.
+Appendix~\ref{app:sectors} proves this degree-two pairing identity and shows that it decouples the helicity sectors in the
+color sum.
+
+\subsection{Pairing two configurations}
+\label{sec:pairing}
+
+The holomorphic color sum pairs an amplitude with itself. A stronger statement pairs the amplitudes of two configurations
+that differ in the direction of a single gluon. It is this statement that controls the physical, conjugated color sum.
+Complex conjugation acts on the celestial coordinates as $z\mapsto\bar z$. If all but one of them are real, $z$ and
+$\bar z$ therefore differ in a single entry. The proof needs the unconjugated color-correlated square
+$\ang{\mathcal P,\mathbf T_k\cdot\mathbf T_l\,\mathcal P}$, the MHV analog of the color-correlated Born amplitudes of
+dipole subtraction~\cite{Catani:1996vz}. For $m\ge3$, $x\in\mathbb C^m$ with distinct entries, and $k\ne l$,
+\begin{equation}
+\ang{\mathcal P_m,\mathbf T_k\cdot\mathbf T_l\,\mathcal P_m}=-(-1)^mN\mathcal N_m\,A_{kl},
+\label{eq:correlated}
+\end{equation}
+where $A_{kl}=\sum_{\sigma\in\mathcal O_m:\,k,l\ \text{adjacent}}\PT_\sigma(x)^2$ is summed over the orderings in which gluons
+$k$ and $l$ are adjacent.
+
+To prove Eq.~\eqref{eq:correlated}, let $G_{kl}$ be the left side minus the right side. For $m=3$, color conservation gives
+$2\,\mathbf T_1\cdot\mathbf T_2=\mathbf T_3^2-\mathbf T_1^2-\mathbf T_2^2$, which equals $-C_A=-2N$ on $\mathcal P_3$ by
+Eq.~\eqref{eq:colourops} and U(1) decoupling. Hence
+$\ang{\mathcal P_3,\mathbf T_1\cdot\mathbf T_2\mathcal P_3}=-N\ang{\mathcal P_3,\mathcal P_3}=N\mathcal N_3\Pi_3$ by
+Eq.~\eqref{eq:holo}. All pairs are adjacent at $m=3$, so $A_{12}=\Pi_3$ and $G_{12}=0$. The other pairs follow by symmetry.
+
+For $m\ge4$ we assume the statement at $m-1$. We choose a gluon $p\notin\{k,l\}$ and regard $G_{kl}$ as a function of its
+celestial coordinate $x_p$. By Eq.~\eqref{eq:insert}, $G_{kl}$ is rational in $x_p$. Its poles are at most double, and they
+lie where gluon $p$ becomes collinear with another gluon, $x_p=x_q$. Moreover $G_{kl}=O(x_p^{-4})$ as $x_p\to\infty$,
+because every $\PT_\sigma(x)$ is $O(x_p^{-2})$. Explicitly, Eq.~\eqref{eq:insert} gives
+$\mathcal P_m=-\sum_{q=1,\,q\ne p}^{m}e_q(x_p)\mathbf T^{a_p}_q\mathcal P'$ with $\mathcal P'=\mathcal P_{m-1}(\hat x)$. With
+the first relation in Eq.~\eqref{eq:colourops},
+\begin{equation}
+\begin{aligned}
+G_{kl}&=\sum_{\substack{q,q'=1\\ q,q'\ne p}}^{m}e_q(x_p)\,e_{q'}(x_p)\,g_{qq'},\\
+g_{qq'}&=-\sum_{c=1}^{N^2-1}\ang{\mathcal P',\mathbf T^c_q(\mathbf T_k\cdot\mathbf T_l)\mathbf T^c_{q'}\mathcal P'}\\
+&\quad+(-1)^mN\mathcal N_m\!\!\sum_{\sigma\in\mathcal O_m:\,k,l\ \text{adjacent}}\!\!c_q[\sigma]c_{q'}[\sigma]\,\PT_{\sigma\setminus p}^2,
+\end{aligned}
+\label{eq:Gkl}
+\end{equation}
+with symmetric coefficients $g_{qq'}$ that do not depend on $x_p$. As in the proof of Eq.~\eqref{eq:holo}, this is
+$\sum_{q=1,\,q\ne p}^{m}g_{qq}e_q^2+\sum_{q=1,\,q\ne p}^{m}R_qe_q$.
+
+\emph{Double poles.} The first term of $g_{qq}$ is
+$-\sum_{c=1}^{N^2-1}\ang{\mathcal P',\mathbf T^c_q\,(\mathbf T_k\cdot\mathbf T_l)\,\mathbf T^c_q\mathcal P'}$. If
+$q\notin\{k,l\}$, $\mathbf T^c_q$ commutes with $\mathbf T_k\cdot\mathbf T_l$. The Casimir relation and U(1) decoupling then
+turn the coefficient into $-C_A\ang{\mathcal P',\mathbf T_k\cdot\mathbf T_l\mathcal P'}$. In $A_{kl}$, inserting $p$ on
+either side of $q$ preserves the adjacency of $k$ and $l$, so the coefficient of $e_q^2$ there is $2A'_{kl}$. If instead
+$q=k$ (the case $q=l$ is the same), the last relation in Eq.~\eqref{eq:colourops} gives
+$-\sum_{c,d=1}^{N^2-1}\ang{\mathcal P',\mathbf T^c_k\mathbf T^d_k\mathbf T^c_k\mathbf T^d_l\mathcal P'}=-\tfrac12C_A\ang{\mathcal P',\mathbf T_k\cdot\mathbf T_l\mathcal P'}$.
+In $A_{kl}$, exactly one of the two insertions of $p$ next to $k$ separates $k$ from $l$ when they are adjacent, and neither
+insertion creates an adjacency. The coefficient of $e_k^2$ is therefore $A'_{kl}$. Since $\mathcal N_m=N\mathcal N_{m-1}$, the
+double-pole coefficient is $-2N\,G'_{kl}$ in the first case and $-N\,G'_{kl}$ in the second, with $G'_{kl}$ the
+$(m-1)$-gluon quantity. It vanishes by the induction hypothesis.
+
+\emph{Simple poles at $x_q$, $q\notin\{k,l\}$.} $G_{kl}$ is symmetric under the exchange of gluons $p$ and $q$, since this
+relabeling leaves $k$ and $l$ alone. The argument in the proof of Eq.~\eqref{eq:holo} then shows that $G_{kl}$ is regular
+at $x_p=x_q$.
+
+\emph{Conclusion.} The only remaining singularities are simple poles at $x_k$ and $x_l$, so
+$G_{kl}=R_k/(x_p-x_k)+R_l/(x_p-x_l)$. There is no further entire part, because $G_{kl}\to0$ at infinity. Expanding at
+large $x_p$ gives $G_{kl}=(R_k+R_l)x_p^{-1}+(R_kx_k+R_lx_l)x_p^{-2}+\dots$. Since $G_{kl}=O(x_p^{-4})$ and
+$x_k\ne x_l$, we conclude that $R_k=R_l=0$ and $G_{kl}\equiv0$.
+
+With Eq.~\eqref{eq:correlated} in hand we can pair two configurations. Let $n\ge3$, and let two configurations of $n$ gluons,
+with distinct celestial coordinates $w$ and $z$, differ in the direction of at most one gluon. Then, for every $N$,
+\begin{equation}
+\begin{aligned}
+&\sum_{\sigma,\tau\in\mathcal O_n}\PT_\sigma(w)\,C_N[\sigma,\tau]\,\PT_\tau(z)\\
+&\qquad=\mathcal N_n\sum_{\sigma\in\mathcal O_n}\PT_\sigma(w)\,\PT_\sigma(z).
+\end{aligned}
+\label{eq:polarized}
+\end{equation}
+We call this the pairing identity, and Appendix~\ref{app:pairingproof} proves it step by step. A relabeling of the gluons
+changes neither side, so we may take gluon $n$ to be the one whose direction can differ. We write $w=(x,u)$ and $z=(x,v)$,
+where $x\in\mathbb C^{m}$, $m=n-1\ge3$, holds the celestial coordinates of gluons $1,\dots,m$, which the two configurations
+share, and $u$ and $v$ are the celestial coordinates of gluon $n$ in $w$ and in $z$. With $\mathcal P_m=\mathcal P_m(x)$,
+Eqs.~\eqref{eq:bilinear} and \eqref{eq:insert} and the antisymmetry of the color operators turn the left side into
+\begin{equation}
+\begin{aligned}
+&\sum_{\sigma,\tau\in\mathcal O_n}\PT_\sigma(w)\,C_N[\sigma,\tau]\,\PT_\tau(z)\\
+&\qquad=(-1)^{n+1}\sum_{k,l=1}^{m}e_k(u)e_l(v)\,\ang{\mathcal P_m,\mathbf T_k\cdot\mathbf T_l\,\mathcal P_m}.
+\end{aligned}
+\label{eq:pairLHS}
+\end{equation}
+The right side of Eq.~\eqref{eq:polarized} equals $\mathcal N_n\sum_{k,l=1}^{m}e_k(u)e_l(v)\Pi_{kl}$ by
+Eq.~\eqref{eq:insertPT}, with $\Pi_{kk}=2\Pi_m(x,x)$ and, for $k\ne l$, $\Pi_{kl}=-A_{kl}$. The two sides
+agree term by term. The Casimir relation with Eqs.~\eqref{eq:holo} and \eqref{eq:correlated} gives, for $k=l$ and for $k\ne l$
+respectively,
+\begin{equation}
+\begin{aligned}
+(-1)^{n+1}C_A\ang{\mathcal P_m,\mathcal P_m}&=2N\mathcal N_m\Pi_m=\mathcal N_n\Pi_{kk},\\
+(-1)^{n+1}\big[-(-1)^mN\mathcal N_mA_{kl}\big]&=-\mathcal N_nA_{kl}=\mathcal N_n\Pi_{kl}.
+\end{aligned}
+\label{eq:paircompare}
+\end{equation}
+
+As a consequence, the physical, conjugated color sum is fixed on a much larger set of configurations than the planar
+events of Sec.~\ref{sec:holo}. If the directions of $n-1$ of the $n$ gluons lie on one circle of the celestial sphere, then
+$r_{\rm MHV}=1-N^{-2}$, for every $n$ and $N$. For real momenta this condition means that $n-1$ of the momenta span only a
+three-dimensional subspace. To see it, map the $n-1$ celestial coordinates to finite real values by a Lorentz
+transformation. Then $\overline{\PT_\sigma(z)}=\PT_\sigma(\bar z)$, and $\bar z$ differs from $z$ in one entry. The pairing
+identity~\eqref{eq:polarized} with $w=\bar z$ then gives $\PT^\dagger C_N\PT=\mathcal N_n\PT^\dagger\PT$.
+
+For complex momenta the locus is much larger than the planar one. For real scattering it is not, because momentum conservation intervenes. Let us consider real momenta of a
+$2\to n-2$ process, $n\ge5$, with pairwise distinct directions of motion. If $n-1$ of the $n$ momenta span only a
+three-dimensional subspace, then the event is planar: all momenta lie in one plane through the collision axis.
+
+To see this, let us note that the condition is Lorentz invariant. We may therefore work in the center-of-mass frame with the beams
+along $\pm\hat e_3$, where their celestial coordinates are $z=0$ and $z=\infty$. The $n-1$ concyclic directions include at
+least one beam. Two facts about circles in the $z$-plane are useful here. A circle through $0$ that is not a line, with
+center $c$, satisfies ${\rm Re}(z\bar c)=|z|^2/2>0$ at its points $z\ne0$. A line not through $0$ satisfies
+${\rm Re}(z\bar u)=d>0$ for a unit normal $u$. The transverse momentum of an outgoing gluon points in the direction of its celestial coordinate $z$.
+In both cases, therefore, all outgoing gluons on the circle have transverse momenta with a positive component along a fixed direction,
+and so does their sum. If the other beam is off the circle, all $n-2$ outgoing gluons lie on it, and transverse momentum is not
+conserved. Hence the circle is a line through $0$, that is, a plane containing the collision axis, and it contains both
+beams and $n-3$ outgoing gluons. Conservation of transverse momentum perpendicular to this plane then forces the last outgoing gluon into the
+plane as well.
+
+The condition cannot be weakened: for every $n\ge6$, $n-2$ concyclic directions do not suffice. At six points this follows
+from the equality case of the floor in Sec.~\ref{sec:floor}, which requires five concyclic directions, so that every
+configuration with four concyclic directions and no five has $r_{\rm MHV}\ne1-N^{-2}$. The collinear limit proved at the end
+of Sec.~\ref{sec:floor}, Eq.~\eqref{eq:collinear}, carries this to every $n$ by induction. Let us suppose that $n$ gluons have $n-2$
+directions on a circle $\mathcal C$ of the celestial sphere, among them $z_1$, and that $r^{(n)}_{\rm MHV}\ne1-N^{-2}$. We add a
+gluon whose direction $z_{n+1}$ lies on $\mathcal C$. As $z_{n+1}\to z_1$, $r^{(n+1)}_{\rm MHV}\to r^{(n)}_{\rm MHV}$. For
+$z_{n+1}$ close enough to $z_1$, the $n+1$ gluons therefore have $n-1$ directions on $\mathcal C$ and
+$r^{(n+1)}_{\rm MHV}\ne1-N^{-2}$, and by continuity so do all nearby configurations with $n-1$ concyclic directions. No $n$ of
+their directions are concyclic, since the pairing identity~\eqref{eq:polarized} would then give
+$r^{(n+1)}_{\rm MHV}=1-N^{-2}$. Whether $n-1$
+concyclic directions are also necessary for $r_{\rm MHV}=1-N^{-2}$ at $n\ge7$ is the equality case of the all-$n$ floor
+conjectured in Sec.~\ref{sec:beyond}.
+
+We have also checked every statement in this section numerically, with explicit U(2) and U(3) generators for up to five
+gluons and, where only the color matrix $C_N$ enters, for up to seven.
+

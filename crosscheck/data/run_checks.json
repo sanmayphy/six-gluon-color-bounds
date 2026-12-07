@@ -1,0 +1,22 @@
+{
+ "T7 spinor representation, n = 6": {
+  "reference-spinor (gauge) independence": 2.1767346776968966e-14,
+  "MHV sector: G = 1": 4.860995602923899e-11,
+  "little-group invariance of G": 6.235834389631727e-11,
+  "parity: A(x,-h)/conj(A(x,h)) common to all orderings": 4.7510662168608496e-11
+ },
+ "T1 exact symmetries of r(x,h), n = 5": {
+  "helicity flip h->-h": 0.0,
+  "parity x->Px": 0.0,
+  "boost": 1.4210854715202004e-14,
+  "Bose (all legs, incl. crossing)": 3.552713678800501e-15,
+  "Bose (final-state legs)": 2.4424906541753444e-15
+ },
+ "T1 exact symmetries of r(x,h), n = 6": {
+  "helicity flip h->-h": 0.0,
+  "parity x->Px": 0.0,
+  "boost": 6.272760089132134e-14,
+  "Bose (all legs, incl. crossing)": 1.3433698597964394e-14,
+  "Bose (final-state legs)": 1.5765166949677223e-14
+ }
+}

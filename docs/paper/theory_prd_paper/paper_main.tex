@@ -1,0 +1,88 @@
+% Paper I (Phys. Rev. D), theory only (split from docs/paper/prd_paper on 2026-12-05).
+% Build:  cd docs/paper/theory_prd_paper && latexmk -pdf paper_main.tex
+% One file per section in sections/, per appendix in appendices/; references in references.bib (BibTeX); figures in figures/.
+\documentclass[prd,twocolumn,superscriptaddress,nofootinbib,amsmath,amssymb,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{orcidlink}
+
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\FC}{\mathrm{FC}}
+\newcommand{\LC}{\mathrm{LC}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{Exact bounds on the full-color to leading-color ratio\\ of squared six-gluon MHV tree amplitudes}
+
+\author{Sanmay Ganguly\,\orcidlink{0000-0003-1285-9261}}
+\email{sanmay@iitk.ac.in}
+\affiliation{Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India}
+
+\date{\today}
+
+\begin{abstract}
+Leading-color event generation starts from the standard approximation
+$\sum_{\rm colors}|\mathcal M_n|^2\simeq N^{n-2}(N^2-1)\sum_{\sigma\in\mathcal O_n}|A_\sigma|^2$ for $n$ gluons in SU($N$) gauge
+theory and reweights events to full color with the ratio $r$ of the full-color to the leading-color squared amplitude, for
+which this approximation gives $r=1-1/N^2$. We ask which values $r$ can take. For tree-level MHV amplitudes of any
+multiplicity and every $N$, the formula is exact for the color sum taken without complex conjugation, and for the physical
+color sum whenever all but one of the gluon directions lie on one circle of the celestial sphere, which for real momenta
+means planar events. Six gluons are the first multiplicity at which the subleading-color term is not fixed. There we prove
+that MHV amplitudes obey $1-1/N^2\le r_{\rm MHV}\le(1-1/N^2)(1+3/(2N^2))$, that is $8/9\le r_{\rm MHV}\le28/27$ for SU(3). The floor holds
+because the subleading term is an explicit sum of squares of Mandelstam and parity-odd invariants, and it is reached only by
+planar events. The ceiling is reached only when the six gluons move along the coordinate axes of some Lorentz frame.
+Representation theory of the color space and the coherent radiation pattern of one gluon off the other five explain much of
+this structure. For other helicities the Kleiss-Kuijf relations confine $r$ between exact rational eigenvalues of the color
+matrix, and in four dimensions the helicity sectors decouple. As a possible use, full-color reweighting of six-gluon
+MHV events that are unweighted separately from the other helicities would have a safe maximum weight known in advance
+and would accept at least $6/7$ of them.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_intro}
+\input{sections/02_setup}
+\input{sections/03_spectra}
+\input{sections/04_identities}
+\input{sections/05_floor}
+\input{sections/06_ceiling}
+\input{sections/07_beyond}
+\input{sections/08_conclusions}
+
+\begin{acknowledgments}
+The author is supported by the IIT Kanpur faculty initiation grant (IITK/PHY/2023499), by an Advanced Research Grant of the Anusandhan
+National Research Foundation (ANRF/ARG/2025/005801/PS), and by the ANRF MISSION AI for Science and Engineering Grant
+(ANRF/AISE/2025/000373/AISSAI).
+\end{acknowledgments}
+
+\paragraph*{Data and code availability.} The exact generator, the verification scripts (including the exact-arithmetic proofs
+of Eqs.~\eqref{eq:sos} and \eqref{eq:band}, with the seeds and Gram matrices of the ceiling certificate~\eqref{eq:ceilcert}
+and the polynomial lists of its equality case, the evaluations behind Eq.~\eqref{eq:tilt} and the check of Eq.~\eqref{eq:degtwo}) and the event samples of App.~\ref{app:generator} are openly available on Zenodo~\cite{Ganguly:2026zenodo}. The code is also on
+GitHub~\cite{Ganguly:2026github}, together with instructions for repeating the checks and an overview of the proofs.
+
+\appendix
+
+\input{appendices/A_generator}
+\input{appendices/B_properties}
+\input{appendices/C_fivepoint}
+\input{appendices/D_certificate}
+\input{appendices/E_schur}
+\input{appendices/F_real}
+\input{appendices/G_sectors}
+\input{appendices/H_genus}
+\input{appendices/I_interference}
+\input{appendices/J_identities}
+
+\clearpage
+\bibliography{references}
+
+\end{document}

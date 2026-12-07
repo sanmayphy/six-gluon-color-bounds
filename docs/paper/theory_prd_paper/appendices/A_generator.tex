@@ -1,0 +1,78 @@
+%======================================================================================
+\section{Exact six-gluon generator and event samples}
+\label{app:generator}
+%======================================================================================
+
+All six-gluon amplitudes in this paper come from an exact generator for tree amplitudes in all 64 helicity
+configurations, in the conventions of Ref.~\cite{Badger:2023eqz}. For the seven-point NMHV and N$^2$MHV amplitudes of
+Sec.~\ref{sec:spectra} we use Berends-Giele recursion~\cite{Berends:1987me} instead, at 24 random $2\to5$ points. MHV and anti-MHV amplitudes are given by the Parke-Taylor formula and its conjugate
+[Ref.~\cite{Badger:2023eqz}]. We compute NMHV amplitudes from the Roiban-Spradlin-Volovich form of the
+connected twistor-string formula~\cite{Witten:2003nn,Roiban:2004yf}, which is equivalent to the four-dimensional CHY
+formulation~\cite{Cachazo:2013gna,Cachazo:2013hca,Cachazo:2013iea}, with parity relating conjugate sectors. Close to the boundary of phase space the
+scattering-equation solutions degenerate and this evaluation loses precision. For $\min|s_{ijk}|/\hat s<10^{-5}$ or
+$\min|s_{ij}|/\hat s<10^{-6}$ (with $\hat s=\max|s_{ij}|$) we therefore take the NMHV amplitudes from Berends-Giele
+recursion~\cite{Berends:1987me} instead. In practice this fallback never triggers on our event samples.
+
+For the recursion we use the polarizations and the color-ordered Feynman rules of Ref.~\cite{Badger:2023eqz}. Written as
+bispinors, the polarizations are
+\begin{equation}
+\epsilon_{+,i}^{\dot\alpha\alpha}=-\sqrt2\,\frac{\tilde\lambda_i^{\dot\alpha}\mu_i^\alpha}{\ang{\lambda_i\mu_i}},\qquad
+\epsilon_{-,i}^{\dot\alpha\alpha}=\sqrt2\,\frac{\tilde\mu_i^{\dot\alpha}\lambda_i^\alpha}{[\tilde\lambda_i\tilde\mu_i]},
+\label{eq:polarizations}
+\end{equation}
+where $\mu_i$ and $\tilde\mu_i$ are reference spinors not parallel to $\lambda_i$ and $\tilde\lambda_i$. A bispinor
+$v^{\dot\alpha\alpha}$ stands for the four-vector
+\begin{equation}
+\begin{aligned}
+v^\nu=\tfrac12\big(&v^{\dot11}+v^{\dot22},\;v^{\dot21}+v^{\dot12},\\
+&i(v^{\dot21}-v^{\dot12}),\;v^{\dot11}-v^{\dot22}\big).
+\end{aligned}
+\label{eq:bispinormap}
+\end{equation}
+For $v^{\dot\alpha\alpha}=\tilde\lambda_i^{\dot\alpha}\lambda_i^\alpha$ this is the momentum of Eq.~\eqref{eq:dict}. In Feynman
+gauge a gluon of momentum $k$ has the propagator ${-i\eta_{\nu_1\nu_2}/(k^2+i0)}$. With all momenta outgoing and
+the gluons in cyclic order, the three- and four-gluon vertices are
+\begin{equation}
+\begin{aligned}
+V_3^{\nu_1\nu_2\nu_3}&=\frac{i g_s}{\sqrt2}\big[(p_1-p_2)^{\nu_3}\eta^{\nu_1\nu_2}\\
+&\quad+(p_2-p_3)^{\nu_1}\eta^{\nu_2\nu_3}\\
+&\quad+(p_3-p_1)^{\nu_2}\eta^{\nu_3\nu_1}\big],\\
+V_4^{\nu_1\nu_2\nu_3\nu_4}&=\frac{i g_s^2}{2}\big[2\eta^{\nu_1\nu_3}\eta^{\nu_2\nu_4}\\
+&\quad-\eta^{\nu_1\nu_2}\eta^{\nu_3\nu_4}-\eta^{\nu_2\nu_3}\eta^{\nu_4\nu_1}\big].
+\end{aligned}
+\label{eq:feynrules}
+\end{equation}
+In our code we set $g_s=1$.
+
+The generator agrees with Berends-Giele recursion in all the collinear, soft and pole limits we scanned. On 20\,000 events
+it reproduces MadGraph5\_aMC@NLO~\cite{Alwall:2014hca} over 999\,868 non-vanishing (event, helicity) pairs, with a median relative
+deviation of $1.9\times10^{-14}$ and a maximum of $5.1\times10^{-9}$. At the drawn helicity of each event it reproduces the ratio $r$ to $1.4\times10^{-13}$. In a separate test we check the conventions of Ref.~\cite{Badger:2023eqz} one equation at a time: spinor identities, polarizations, color algebra, the three-gluon
+amplitudes on complex kinematics, the MHV and anti-MHV formulas for $n=4,\dots,7$, the split-helicity six-gluon NMHV
+amplitude, cyclicity, reflection, U(1) decoupling, the KK and BCJ relations, and the leading soft factors. All 32 checks
+pass, the exact ones with deviations below $2\times10^{-10}$. We test the analytic properties of the MHV and NMHV
+amplitudes themselves in App.~\ref{app:properties}.
+
+Two samples of $gg\to gggg$ events enter our numbers. The fixed-energy sample has 300\,000 events, flat in phase
+space~\cite{Kleiss:1985gy} at $\sqrt s=1$\,TeV with $p_T>20$\,GeV and $|s_{ij}|>10^3$\,GeV$^2$. Each event carries one
+helicity, drawn in proportion to its LC weight. This sample is clean but unrealistic. It has no longitudinal boosts, no parton
+luminosities and no color-flow selection, all of which shape a collider sample. We build the LHC-like sample the way the
+training data of FASTColor are built~\cite{Villadamigo:2025our,Frederix:2026ejl}. It consists of $pp$ collisions at
+$\sqrt S=14$\,TeV with the $gg$ luminosity of NNPDF2.3 NLO~\cite{Ball:2012cx} at $\mu_F=m_Z$. The outgoing gluons satisfy
+$p_T>30$\,GeV, $|\eta|<6$ and $\Delta R>0.4$ (the cuts of Ref.~\cite{Frederix:2026ejl}). We unweight the events against
+the helicity-summed leading-color weight of the single flow $\sigma=(1\,2\,3\,4\,5\,6)$, with the beams as legs 1 and 2, and
+draw one helicity per event in proportion to its LC weight. The sample has $10^6$ events. Its median partonic energy is
+480\,GeV, and $r$ sits closer to the floor than in the fixed-energy sample (mean 0.8925 against 0.8996).
+
+For the LHC-like sample we generate the transverse momenta, rapidities and azimuths of the outgoing gluons on an
+adaptive (VEGAS-type~\cite{Lepage:1977sw}) grid, with $x_{1,2}$ fixed by momentum conservation. Unweighting against the single-flow
+LC weight would be slow if every trial point required the NMHV amplitudes, so we unweight in two stages. The first stage uses
+only the analytic MHV and anti-MHV part of the weight, $2N^6|\hat A_\sigma|^2\sum_{1\le a<b\le6}|\ang{ab}|^8$ with $\hat A_\sigma$
+as in Eq.~\eqref{eq:sosmom}. The second stage accepts with probability $\vartheta/\vartheta_{\max}$. Here $\vartheta\ge1$ is the ratio of the
+full weight to this part (the NMHV contributions are non-negative), and $\vartheta_{\max}=2.903$ is its largest value in a large
+sample. The product of the two acceptance probabilities is proportional to the full weight, and we evaluate the expensive amplitudes
+only for events that pass the first stage. The procedure is exact as long as neither maximum is exceeded. We
+estimated both from large samples. The production run recorded 74 events above the maximum of the first stage and 26 above
+$\vartheta_{\max}$, among about $10^6$ accepted events, so the unweighting is exact up to a fraction of order $10^{-4}$ of the
+events. This is a small instance of the problem discussed in Sec.~\ref{sec:efficiency}: a maximum estimated from a sample
+can be exceeded.
+

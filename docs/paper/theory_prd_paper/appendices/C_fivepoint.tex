@@ -1,0 +1,46 @@
+%======================================================================================
+\section{The five-point truncation}
+\label{app:fivepoint}
+%======================================================================================
+
+Here we derive the truncation of the genus expansion at five points, which App.~\ref{app:interference} proves for every odd
+$n\ge5$, from the pairing identity~\eqref{eq:polarized}.
+
+At five points $g_{\max}=2$, and $\Gamma_2=|\sum_{\sigma\in\mathcal O_5}A_\sigma|^2$ vanishes by U(1) decoupling. Hence
+$\Gamma_1=-H_2$, and the partial-sum formula~\eqref{eq:partial} reads
+\begin{equation}
+r=\Big(1-\frac1{N^2}\Big)\Big(1-\frac{H_2}{N^2L}\Big),\qquad
+H_2=\sum_{\substack{\sigma,\tau\in\mathcal O_5\\ c(\hat\sigma\hat\tau^{-1})=1}}\overline{A_\sigma}\,A_\tau .
+\label{eq:fiver}
+\end{equation}
+We show that the top-genus form $H_2$ vanishes on the KK subspace, so that $r\equiv1-N^{-2}$ for every five-gluon amplitude,
+of any helicity. This is the result of Mangano and Parke~\cite{Mangano:1990by}. Here it follows from the pairing
+identity~\eqref{eq:polarized} and from the rank of fifteen explicit vectors.
+
+Let $w,z\in\mathbb C^5$ have distinct entries and differ in at most one entry. Both sides of Eq.~\eqref{eq:polarized} are
+polynomials in $N$, and the identity holds for every positive integer $N$, so their coefficients agree. With the bilinear
+forms $H_g(w,z)=\sum_{\sigma,\tau\in\mathcal O_5:\,c(\hat\sigma\hat\tau^{-1})=5-2g}\PT_\sigma(w)\,\PT_\tau(z)$ the identity reads
+\begin{equation}
+\sum_{g=0}^{2}N^{5-2g}H_g(w,z)=(N^5-N^3)\sum_{\sigma\in\mathcal O_5}\PT_\sigma(w)\,\PT_\sigma(z),
+\label{eq:fivegenus}
+\end{equation}
+and the coefficient of $N$ gives $H_2(w,z)=0$.
+
+For fixed $w$, $H_2(w,z)$ is linear in the vector $\PT(z)$. It therefore vanishes on the span of the vectors $\PT(z)$ of all
+configurations $z$ that differ from $w$ in one entry. This span is the whole KK subspace, of dimension $(5-2)!=6$. To see
+this, let us take $w=(0,1,3,7,12)$ and replace one entry at a time by $20$, $-5$ or $1/2$. The fifteen vectors $\PT(z)$ obtained in
+this way lie in the KK subspace~\cite{Kol:2014yua}, and an exact computation over $\mathbb Q$ shows that they have rank six. The
+same construction at any other $w$ gives vectors that are rational functions of $w$. A $6\times6$ minor that is nonzero at
+one point is nonzero outside a proper algebraic subset. For $w$ outside this subset, therefore, $\PT(w)^TM_{H_2}v=0$ for every
+vector $v$ of the KK subspace, where $M_{H_2}$ is the 0/1 matrix of $H_2$. By continuity this holds for every $w$ with
+distinct entries. The vectors $\PT(w)$ themselves span the KK subspace, as the fifteen above show, so $u^TM_{H_2}v=0$ for all
+$u$ and $v$ in it. A KK vector is $A=Ka$ with a real matrix $K$, as in Sec.~\ref{sec:kkspace}. Hence
+$H_2(A)=a^\dagger K^TM_{H_2}Ka=0$, and Eq.~\eqref{eq:fiver} gives $r=1-N^{-2}$. As a check, we verified that the integer matrix $K^TM_{H_2}K$
+vanishes, and the result also follows from the five-point spectrum in Table~\ref{tab:spectra}.
+
+At six points the same route does not reach the Mangano-Parke form $\Gamma_1=2X_h$ of Sec.~\ref{sec:floor}. The pairing
+identity again gives $\Gamma_1(w,z)=0$ when $w$ and $z$ differ in one entry. But an identity between bilinear forms that is
+known only for such pairs extends at most to the span of the neighboring vectors $\PT(z)$. At random points this span has
+dimension 15 rather than the 24 of the KK subspace. This is why we prove the Mangano-Parke form with the representations
+of the KK subspace instead (App.~\ref{app:schur}).
+

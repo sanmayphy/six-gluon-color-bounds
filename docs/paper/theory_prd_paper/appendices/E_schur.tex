@@ -1,0 +1,82 @@
+%======================================================================================
+\section{The Mangano-Parke form from Schur's lemma}
+\label{app:schur}
+%======================================================================================
+
+Here we carry out the three evaluations behind the proof of the Mangano-Parke form in Sec.~\ref{sec:floor}. Let
+$Q=\Gamma_1-2X_h$ on the KK subspace. It is invariant under relabelings of the gluons, and the KK subspace carries the
+representations $(4,2)$, $(2^3)$ and $(3,1^3)$, each once. By Schur's lemma
+\begin{equation}
+Q(A)=\sum_{\lambda\in\{(4,2),(2^3),(3,1^3)\}}q_\lambda\,L(A_\lambda)
+\label{eq:schurQ}
+\end{equation}
+for every KK vector $A$, with three constants $q_\lambda$, where $A_\lambda$ is the component of $A$ in the representation
+$\lambda$. We show that all three constants vanish.
+
+We read every ordering from gluon 1, $\sigma=(1,\sigma_2,\dots,\sigma_6)$. The permutations $\pi_i$ of Eq.~\eqref{eq:Xh} act on
+positions and fix the first one, so $\sigma\pi_i$ again starts with gluon 1, and gluon 6, at position $q$ in $\sigma$, stands at
+position $\pi_i^{-1}(q)$ in $\sigma\pi_i$. For $q=2,\dots,6$ these positions are
+\begin{equation}
+\begin{gathered}
+\big(\pi_1^{-1}(q),\pi_2^{-1}(q),\pi_3^{-1}(q)\big)\\
+=(4,5,5),\,(2,3,2),\,(6,6,4),\,(3,2,6),\,(5,4,3).
+\end{gathered}
+\label{eq:positions}
+\end{equation}
+
+\emph{The representation $(4,2)$.} The vector $v$ of Sec.~\ref{sec:kkderivation} belongs to $(4,2)$, and
+$\Gamma_1(v)=\frac{12}{7}L(v)=2880$ by Table~\ref{tab:spectra}. Its entry depends only on the position $q$ of gluon 6: by
+Sec.~\ref{sec:kkderivation} it is $v_q=(-1)^{6-q}\binom{4}{6-q}$, that is $1,-4,6,-4,1$ for $q=2,\dots,6$. Each position
+occurs for $4!=24$ orderings, so Eq.~\eqref{eq:positions} gives
+\begin{equation}
+\begin{aligned}
+X_h(v)&=24\sum_{q=2}^{6}v_q\sum_{i=1}^{3}v_{\pi_i^{-1}(q)}\\
+&=24\,\big[1\cdot(-2)+(-4)(-2)+6\cdot8\\
+&\qquad+(-4)(-2)+1\cdot(-2)\big]\\
+&=1440=\tfrac12\Gamma_1(v).
+\end{aligned}
+\label{eq:Xhv}
+\end{equation}
+Hence $q_{(4,2)}=0$.
+
+\emph{The representation $(3,1^3)$.} Let $a$ be the sum of the 24 half-ladders of Eq.~\eqref{eq:halfladder}, each weighted
+with the sign of its permutation $\omega$ of the gluons $2,\dots,5$. Its SU(2) function $\mathcal E$ is linear in the four
+vectors $x_2,\dots,x_5$ and antisymmetric in them, and such a function of four vectors in three dimensions vanishes. Hence $a$
+lies in the subspace $\mathcal E=0$, which carries $(3,1^3)$ (Table~\ref{tab:spectra}), and $\Gamma_1(a)=-4L(a)$ by
+Eq.~\eqref{eq:su2}. For the ordering $\sigma=(1,\alpha,6,\beta)$ with $|\beta|=k$, the KK matrix gives the entry
+$(-1)^k\sum_{\omega\in\mathcal S(\alpha,\beta^R)}{\rm sgn}(\omega)$, where $\mathcal S(\alpha,\beta^R)$ is the set of
+shuffles of $\alpha$ and $\beta^R$. A shuffle differs from the
+word $\alpha\beta^R$ by as many transpositions as it has crossings, pairs of letters of $\beta^R$ and $\alpha$ in the
+reverse order. For $k=1$ and $k=3$ the single letter of the shorter word crosses the other three one at a time, and the four
+signs cancel. For $k=2$ the six shuffles have 0, 1, 2, 2, 3 and 4 crossings, and the signs add up to 2. Hence
+\begin{equation}
+a_\sigma=c_q\,{\rm sgn}(\alpha\beta^R),\qquad c_q=1,0,2,0,1\quad\text{for }q=2,\dots,6,
+\label{eq:aentries}
+\end{equation}
+where $q=6-k$ is the position of gluon 6 and ${\rm sgn}(\alpha\beta^R)$ is the sign of the word $\alpha\beta^R$ as a
+permutation of $(2,3,4,5)$. The factor $(-1)^k$ is 1 wherever the sum does not vanish. In particular $L(a)=24\,(1+4+1)=144$. The word $\alpha\beta^R$ is $\sigma$
+read at the positions $P_2=(6,5,4,3)$, $P_4=(2,3,6,5)$ and $P_6=(2,3,4,5)$ for $q=2,4,6$, and that of $\sigma\pi_i$ is $\sigma$
+read at the positions $\pi_i(P_{q'})$, with $q'=\pi_i^{-1}(q)$. By Eq.~\eqref{eq:positions} the pairs with $c_q\,c_{q'}\ne0$ are
+$(q,i)=(2,1)$, $(4,1)$, $(4,2)$, $(4,3)$ and $(6,2)$, with $\pi_i(P_{q'})=(3,5,4,6)$, $(3,5,2,6)$, $(5,3,6,2)$, $(3,6,5,2)$ and
+$(5,3,4,2)$. Each differs from $P_q$ by a transposition or a cycle of four positions, an odd permutation, so every term is
+negative, and
+\begin{equation}
+X_h(a)=-24\,(2+2+2+4+2)=-288=\tfrac12\Gamma_1(a).
+\label{eq:Xha}
+\end{equation}
+Hence $q_{(3,1^3)}=0$.
+
+\emph{The representation $(2^3)$.} Let $S$ be one of the nine cubic diagrams of the vector $u$ of Eq.~\eqref{eq:udef}. It
+contributes only to orderings in which its three pairs of gluons are adjacent, and an ordering that shares no adjacent pair
+with such an ordering has none of them adjacent. Hence $X_h(S)=0$, and $\Gamma_1(S)=0$ by Eq.~\eqref{eq:onediagram}, so
+$Q(S)=0$. With $q_{(4,2)}=q_{(3,1^3)}=0$, Eq.~\eqref{eq:schurQ} leaves $Q(S)=q_{(2^3)}L(S_{(2^3)})$. The component
+$S_{(2^3)}$ does not vanish, because $S$ is not orthogonal to $u$, which belongs to $(2^3)$. By the counts of
+App.~\ref{app:interference}, $S$ overlaps with itself in 16 orderings and with each of the four diagrams of $u$ that differ
+from it in both $i$ and $j$ in two, all with the same sign, so $\sum_{\sigma\in\mathcal O_6}S_\sigma u_\sigma=24$. Hence
+$q_{(2^3)}=0$, and $\Gamma_1=2X_h$ on the KK subspace.
+
+\emph{A check without representation theory.} With the KK matrix $K$ of Sec.~\ref{sec:kkspace}, both forms agree on all KK
+vectors if and only if the $24\times24$ integer matrix $K^T(M_{\Gamma_1}-2M_X)K$ vanishes. We evaluated it in exact integer
+arithmetic, and it vanishes identically. Evaluated directly from their entries, the vectors $v$, $a$, $S$ and $u$ give
+$X_h=1440$, $-288$, $0$ and $432$, and $\Gamma_1=2880$, $-576$, $0$ and $864$.
+

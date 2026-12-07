@@ -1,0 +1,86 @@
+{
+ "4": {
+  "kmax": 0,
+  "truncation_kk": 2.2078858373515558e-16,
+  "truncation_pt": 3.429219380779333e-16,
+  "positivity": {},
+  "equality": {
+   "3_concyclic_max_abs_Gamma": 2.852648090114239e-16,
+   "2_concyclic_max_abs_Gamma": 2.802550972651884e-16
+  },
+  "polarized": 1.8721621859839792e-16
+ },
+ "5": {
+  "kmax": 0,
+  "truncation_kk": 6.741600292423162e-16,
+  "truncation_pt": 1.0098561870733153e-15,
+  "positivity": {},
+  "equality": {
+   "4_concyclic_max_abs_Gamma": 5.357097868468951e-16,
+   "3_concyclic_max_abs_Gamma": 5.314460973293145e-16
+  },
+  "polarized": 4.694864646332263e-16
+ },
+ "6": {
+  "kmax": 1,
+  "truncation_kk": 1.2966057774171116e-15,
+  "truncation_pt": 1.4369830303750592e-15,
+  "positivity": {
+   "Gamma_1": {
+    "min_pt": 3.4949221408093498e-06,
+    "min_kk": -1.1874421541342721
+   }
+  },
+  "equality": {
+   "5_concyclic_max_abs_Gamma": 1.6188356340702092e-15,
+   "4_concyclic_max_abs_Gamma": 0.5749354055211214
+  },
+  "polarized": 7.751047460667403e-16
+ },
+ "7": {
+  "kmax": 1,
+  "truncation_kk": 6.37016988343078e-15,
+  "truncation_pt": 4.93415641459725e-15,
+  "positivity": {
+   "Gamma_1": {
+    "min_pt": 0.00028229924626431207,
+    "min_kk": -1.1371390289552428
+   }
+  },
+  "equality": {
+   "6_concyclic_max_abs_Gamma": 3.0961378237868576e-15,
+   "5_concyclic_max_abs_Gamma": 1.2685614305994386
+  },
+  "polarized": 1.0718560877340633e-15
+ },
+ "8": {
+  "kmax": 2,
+  "truncation_kk": 1.1645166251800738e-14,
+  "truncation_pt": 1.7405814905929884e-14,
+  "positivity": {
+   "Gamma_1": {
+    "min_pt": 0.0005666298105238156,
+    "min_kk": -0.8932939037243209
+   },
+   "Gamma_2": {
+    "min_pt": 3.331968906115984e-06,
+    "min_kk": -0.6019748621231252
+   }
+  },
+  "equality": {
+   "7_concyclic_max_abs_Gamma": 1.345744825923368e-14,
+   "6_concyclic_max_abs_Gamma": 1.8459106765100235
+  },
+  "polarized": 1.2657549946863337e-15
+ },
+ "double_pole_coefficients_N3": {
+  "unmarked": {
+   "lhs": 5.999999998774646,
+   "rhs": 5.999999998774646
+  },
+  "marked": {
+   "lhs": 2.9993183341482452,
+   "rhs": 2.9993183341482452
+  }
+ }
+}

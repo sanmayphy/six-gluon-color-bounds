@@ -1,0 +1,179 @@
+%======================================================================================
+\section{Helicity sectors in four dimensions}
+\label{app:sectors}
+%======================================================================================
+
+The holomorphic color sum~\eqref{eq:holo} pairs a Parke-Taylor vector with itself. At six points it extends to pairs of
+vectors whose celestial coordinates are related by a rational map of degree two, and in four dimensions this splits the BCJ
+floor of Sec.~\ref{sec:spectra} into helicity sectors. For two vectors $u$ and $v$ on the orderings we write
+$H_g(u,v)=\sum_{\sigma,\tau\in\mathcal O_n:\,c(\hat\sigma\hat\tau^{-1})=n-2g}u_\sigma v_\tau$ for the genus-$g$ term of
+Eq.~\eqref{eq:Hg} without complex conjugation, and $\Gamma_1^{\rm hol}(u,v)=H_0(u,v)+H_1(u,v)$. For six gluons, every $N$,
+every rational map $R$ of degree at most two, and all $w\in\mathbb C^6$ at which both sides are defined,
+\begin{equation}
+\begin{aligned}
+&\sum_{\sigma,\tau\in\mathcal O_6}\PT_\sigma(R(w))\,C_N[\sigma,\tau]\,\PT_\tau(w)\\
+&\qquad=\mathcal N_6\sum_{\sigma\in\mathcal O_6}\PT_\sigma(R(w))\,\PT_\sigma(w),
+\end{aligned}
+\label{eq:degtwo}
+\end{equation}
+where $R(w)=(R(w_1),\dots,R(w_6))$. Since $C_N[\sigma,\tau]=N^{6-2g}$ at genus $g$ and $\mathcal N_6=N^6-N^4$, comparing
+powers of $N$ shows that Eq.~\eqref{eq:degtwo} says $\Gamma_1^{\rm hol}(\PT(R(w)),\PT(w))=0$ and
+$H_2(\PT(R(w)),\PT(w))=0$. We call it the degree-two pairing identity. For maps of degree one it is the holomorphic color
+sum, because a M\"obius map multiplies every $\PT_\sigma$ by the same factor.
+
+A M\"obius map brings $R$ to a standard form. A rational map of degree two has two critical points, and their images are
+distinct, since otherwise the fiber over the common image would contain two double points and the map would have degree at
+least four. M\"obius maps that send the critical points to $0$ and $\infty$, and their images to $0$ and $\infty$, bring $R$ to
+the form $w\mapsto cw^2$, and a rescaling of $w$ sets $c=1$. Under $y\mapsto(\alpha y+\beta)/(\gamma y+\delta)$ every
+$\PT_\sigma$ of Eq.~\eqref{eq:PT} picks up the same factor $\prod_{i=1}^{6}(\gamma y_i+\delta)^2$, on either side of
+Eq.~\eqref{eq:degtwo}, so it suffices to take $R(w)=w^2$.
+
+For $R(w)=w^2$ we follow the proof of the holomorphic color sum in Sec.~\ref{sec:holo} and let the last gluon move. We fix
+$w_1,\dots,w_5$, nonzero and with pairwise distinct squares, write $x=w_6$, $\hat w=(w_1,\dots,w_5)$ and
+$w^2=(w_1^2,\dots,w_6^2)$, and let $\Phi(x)$ be the left side of Eq.~\eqref{eq:degtwo} minus its right side. By
+Eq.~\eqref{eq:bilinear}, $\Phi=\ang{\mathcal P_6(w^2),\mathcal P_6(w)}-\mathcal N_6\,\Pi_6(w^2,w)$. The dressed eikonal
+insertion~\eqref{eq:insert} for gluon 6 gives $\mathcal P_6(w^2)=-\sum_{j=1}^{5}e^{(2)}_j\,\mathbf T^{a_6}_j\mathcal P_5(\hat w^2)$
+and $\mathcal P_6(w)=-\sum_{l=1}^{5}e_l\,\mathbf T^{a_6}_l\mathcal P_5(\hat w)$, with the eikonal factors $e^{(2)}_j=(x^2-w_j^2)^{-1}$
+and $e_l=(x-w_l)^{-1}$ of the two configurations. We sum over the color index of gluon 6 with the first relation of
+Eq.~\eqref{eq:colourops} and expand the planar term with Eq.~\eqref{eq:insertPT}, as in Eqs.~\eqref{eq:pairLHS} and
+\eqref{eq:pairright}. This gives
+\begin{equation}
+\begin{gathered}
+\Phi(x)=\sum_{j,l=1}^{5}e^{(2)}_j\,e_l\,B_{jl},\\
+B_{jl}=-\ang{\mathcal P_5(\hat w^2),\mathbf T_j\cdot\mathbf T_l\,\mathcal P_5(\hat w)}-\mathcal N_6\,\Pi_{jl},
+\end{gathered}
+\label{eq:degtwoexp}
+\end{equation}
+where $\Pi_{jj}=2\Pi_5(\hat w^2,\hat w)$ and, for $j\ne l$,
+$\Pi_{jl}=-\sum_{\sigma\in\mathcal O_5:\,j,l\ \text{adjacent}}\PT_\sigma(\hat w^2)\PT_\sigma(\hat w)$, by the counting that leads to
+Eq.~\eqref{eq:pairPi}. The $B_{jl}$ do not depend on $x$.
+
+$\Phi$ is therefore a rational function of $x$. The factor $e^{(2)}_j=[(x-w_j)(x+w_j)]^{-1}$ has simple poles at $x=\pm w_j$,
+and $e_l$ has a simple pole at $x=w_l$. The ten points $\pm w_k$ are distinct, because the $w_k$ are nonzero and have distinct
+squares. At $x=w_k$ only the term with $j=l=k$ has a double pole, and at $x=-w_k$ all poles are simple. For large $x$, gluon 6
+enters every $\PT_\sigma(w^2)$ through two factors of the form $(x^2-w_a^2)^{-1}$ and every $\PT_\tau(w)$ through two factors of
+the form $(x-w_b)^{-1}$. Every term on either side of Eq.~\eqref{eq:degtwo} is therefore $O(x^{-6})$, and so is $\Phi$.
+
+\emph{Double poles: the Casimir.} The coefficient of $(x-w_k)^{-2}$ is $B_{kk}/(2w_k)$. As in Eq.~\eqref{eq:casimirP}, the
+Casimir relation and the U(1) decoupling of $\mathcal P_5(\hat w)$ give
+$\ang{\mathcal P_5(\hat w^2),\mathbf T_k\cdot\mathbf T_k\,\mathcal P_5(\hat w)}=2N\ang{\mathcal P_5(\hat w^2),\mathcal P_5(\hat w)}$.
+With $\Pi_{kk}=2\Pi_5(\hat w^2,\hat w)$ and $\mathcal N_6=N\mathcal N_5$,
+\begin{equation}
+B_{kk}=-2N\big[\ang{\mathcal P_5(\hat w^2),\mathcal P_5(\hat w)}+\mathcal N_5\,\Pi_5(\hat w^2,\hat w)\big]=0 .
+\label{eq:degtwoBkk}
+\end{equation}
+The bracket vanishes because at five points the identity holds for any two configurations. For two vectors $u$ and $v$ of the
+KK subspace at five points,
+$\sum_{\sigma,\tau\in\mathcal O_5}u_\sigma C_N[\sigma,\tau]v_\tau=N^5H_0(u,v)+N^3H_1(u,v)+NH_2(u,v)$. Here
+$H_0+H_1+H_2=(\sum_{\sigma\in\mathcal O_5}u_\sigma)(\sum_{\tau\in\mathcal O_5}v_\tau)=0$ by U(1) decoupling, and $H_2(u,v)=0$,
+because the top-genus form vanishes between any two vectors of the KK subspace (App.~\ref{app:interference}). Hence
+$H_1=-H_0$, and the sum is $\mathcal N_5\sum_{\sigma\in\mathcal O_5}u_\sigma v_\sigma$. For $u=\PT(\hat w^2)$ and $v=\PT(\hat w)$,
+Eq.~\eqref{eq:bilinear} with $n=5$ turns this into $\ang{\mathcal P_5(\hat w^2),\mathcal P_5(\hat w)}=-\mathcal N_5\,\Pi_5(\hat w^2,\hat w)$.
+
+\emph{Simple poles at $x=w_k$: Bose symmetry.} Relabeling the gluons leaves $\Phi$ unchanged, because the map $w\mapsto w^2$
+acts on each celestial coordinate separately. Since the double pole is gone, $(x-w_k)\Phi$ is regular near $x=w_k$. It is odd
+under the exchange of $x$ and $w_k$, so it vanishes at $x=w_k$, and $\Phi$ has no pole there, as in the proof of
+Eq.~\eqref{eq:holo}.
+
+\emph{Simple poles at $x=-w_k$: a count.} The only poles left are the simple ones at $x=-w_k$, and $\Phi\to0$ as $x\to\infty$.
+Hence $\Phi(x)=\sum_{k=1}^{5}R_k/(x+w_k)$ with constants $R_k$, and the expansion in $1/x$ is
+$\Phi(x)=\sum_{m=0}^{\infty}x^{-m-1}\sum_{k=1}^{5}(-w_k)^mR_k$. Since $\Phi=O(x^{-6})$, its first five coefficients vanish,
+\begin{equation}
+\sum_{k=1}^{5}(-w_k)^m\,R_k=0,\qquad m=0,1,\dots,4 .
+\label{eq:degtwomoments}
+\end{equation}
+These are five linear equations for the five $R_k$, and their matrix is the Vandermonde matrix of the distinct numbers
+$-w_1,\dots,-w_5$, which is invertible. Every $R_k$ therefore vanishes, and $\Phi\equiv0$. Both sides of Eq.~\eqref{eq:degtwo}
+are rational functions of $w$, so the identity, proved here for $w_1,\dots,w_5$ nonzero with distinct squares and every $w_6$,
+holds wherever both sides are defined.
+
+As a check that does not use this argument, we also evaluated the identity directly. The sum over all genera is
+$\sum_{g=0}^{2}H_g(u,v)=(\sum_{\sigma\in\mathcal O_6}u_\sigma)(\sum_{\tau\in\mathcal O_6}v_\tau)$, which vanishes for
+Parke-Taylor vectors by U(1) decoupling. Hence $H_2=-\Gamma_1^{\rm hol}$, and Eq.~\eqref{eq:degtwo} is equivalent to
+$\Gamma_1^{\rm hol}(\PT(w^2),\PT(w))=0$. Multiplying by $D(w)=\prod_{1\le a<b\le6}(w_a-w_b)^2(w_a+w_b)$ gives
+\begin{equation}
+N(w)=D(w)\sum_{\substack{\sigma,\tau\in\mathcal O_6\\ c(\hat\sigma\hat\tau^{-1})\ge4}}\PT_\sigma(w^2)\,\PT_\tau(w).
+\label{eq:degtwopoly}
+\end{equation}
+Each of its 4320 terms is plus or minus a product of 27 linear forms $w_a\pm w_b$. Of the 45 linear forms in $D$, the six
+factors $w_a^2-w_b^2$ of $\PT_\sigma(w^2)$ cancel twelve and the six factors of $\PT_\tau(w)$ cancel six, and at most nine of
+the remaining 27 contain a given $w_a$. $N$ is therefore a polynomial with integer coefficients, homogeneous of degree 27
+and of degree at most nine in each variable, and the absolute values of its coefficients add up to at most
+$4320\cdot2^{27}<6\times10^{11}$. By homogeneity we may set $w_1=1$. We evaluated the sum in Eq.~\eqref{eq:degtwopoly} at the
+$10^5$ points with $w_a\in\{a,a+5,\dots,a+45\}$ for $a=2,\dots,6$, in exact arithmetic modulo the primes $p_1=10^9+7$ and
+$p_2=998\,244\,353$. These five sets are disjoint and positive, so $D(w)\ne0$ at every point, also modulo either prime, and
+the sum vanishes at all of them. Modulo each prime, $N$ is then a polynomial of degree at most nine in each of five
+variables that vanishes on a product of ten-element sets, and by the induction on the number of variables of
+Sec.~\ref{sec:floor} it is the zero polynomial. Every coefficient of $N$ is therefore divisible by $p_1p_2>9\times10^{17}$,
+and since none exceeds $6\times10^{11}$ in size, $N=0$. The computation takes 15~s, and an independent implementation
+repeats it.
+
+The proof shows why the identity is special to degree two and to six points. In each case the double poles at $x=w_k$ cancel
+as long as the identity holds with one gluon less, and the simple poles there cancel by relabeling. What decides is how many
+poles remain and how fast $\Phi$ decays. Two generic configurations of six points are related by a map of degree three,
+since its eight coefficients need only satisfy six homogeneous linear conditions.
+For $w\mapsto w^3$, $\PT_\sigma(w^3)$ also has poles at $x=e^{\pm2\pi i/3}w_k$, ten unknown residues, while every term is only
+$O(x^{-8})$, which gives seven conditions. Indeed, the sum in Eq.~\eqref{eq:degtwopoly} with $w^3$ in place of $w^2$ is nonzero
+at every point of a $3^5$ grid. At seven points the double poles cancel by the six-point identity just proved, but six
+residues at $x=-w_k$ face the same five conditions. Their solutions form a line, so that
+$\Phi(w_7)=c/\prod_{k=1}^{6}(w_7+w_k)$, with $c$ independent of $w_7$. We find $c\ne0$ at random points, so at seven points maps
+of degree two violate the analog of Eq.~\eqref{eq:degtwo}. At five points, by contrast, the identity holds for any two vectors
+of the KK subspace, as shown above.
+
+In four dimensions the solutions of the scattering equations~\eqref{eq:scatteq} fall into sectors~\cite{Witten:2003nn,Roiban:2004yf,Geyer:2014fka}. On
+the solutions $x$ that carry the amplitudes with $k$ negative-helicity gluons there are polynomials $\lambda(u)$ of degree
+$k-1$ and $\tilde\lambda(u)$ of degree $n-k-1$, with values in $\mathbb C^2$, such that $\lambda_i\propto\lambda(x_i)$ and
+$\tilde\lambda_i\propto\tilde\lambda(x_i)$ for every gluon, and these amplitudes are combinations of the Parke-Taylor vectors
+on those solutions alone. At six points the sectors with $k=2$, 3 and 4 contain one, four and one solutions. Since
+$\lambda_i=t_i(1,z_i)$, the celestial coordinates are $z_i=R(x_i)$, with $R$ the ratio of the two components of $\lambda(u)$,
+a rational map of degree $k-1$. On the MHV solution it has degree one, so this solution is the configuration of celestial
+coordinates up to a M\"obius map. On each NMHV solution $R$ has degree two, and so has the map $\tilde R$ to the celestial
+coordinates $\tilde z_i$ of the $\tilde\lambda_i$, which form the anti-MHV solution. A map of degree two has only five
+parameters, so for six points this is a genuine condition. Equation~\eqref{eq:degtwo} gives
+$\Gamma_1^{\rm hol}(\PT(z),\PT(x))=\Gamma_1^{\rm hol}(\PT(\tilde z),\PT(x))=0$ for every NMHV solution $x$, and
+Eq.~\eqref{eq:holo} gives the same for the pairs $(z,z)$ and $(\tilde z,\tilde z)$. For any two helicity configurations $h$
+and $h'$ with $k$ and $k'$ negative helicities and $k+k'\ne6$, and for real or complex momenta, it follows that
+\begin{equation}
+\begin{aligned}
+&\sum_{\sigma,\tau\in\mathcal O_6}A_\sigma(h)\,C_N[\sigma,\tau]\,A_\tau(h')\\
+&\qquad=\mathcal N_6\sum_{\sigma\in\mathcal O_6}A_\sigma(h)\,A_\sigma(h').
+\end{aligned}
+\label{eq:sectorrule}
+\end{equation}
+The pairs it leaves out are MHV with anti-MHV and NMHV with NMHV. No map of degree two relates their solutions, and
+Eq.~\eqref{eq:sectorrule} indeed fails for them. We also checked Eq.~\eqref{eq:sectorrule} directly, in exact arithmetic over
+finite fields, with Berends-Giele recursion~\cite{Berends:1987me} at random complex kinematics. At three points modulo each of two
+primes it holds for all 5040 pairs of non-vanishing configurations with $k+k'\ne6$ and for none of the 2610 with $k+k'=6$. At
+seven points the analogous rule fails for every pair of different sectors.
+
+For real momenta, complex conjugation exchanges $\lambda_i$ and $\tilde\lambda_i$ up to signs. By parity, the conjugate of an
+amplitude is therefore the amplitude of the conjugate configuration $\bar h$, which has $6-k$ negative helicities, times a
+phase that does not depend on the ordering (App.~\ref{app:generator}). The conjugated forms of Eq.~\eqref{eq:Hg} between
+two configurations are thus unconjugated forms between $\bar h$ and $h'$, and Eq.~\eqref{eq:sectorrule} makes $\Gamma_1$
+vanish between them unless $(6-k)+k'=6$, that is, unless $k=k'$. For any state of polarizations, $A=\sum_hc_hA(h)$,
+\begin{equation}
+\begin{gathered}
+\Gamma_1(A)=\sum_{k=2}^{4}\Gamma_1(A_k),\\
+A_k=\sum_{h:\ k\ \text{negative helicities}}c_h\,A(h).
+\end{gathered}
+\label{eq:sectorsplit}
+\end{equation}
+In four dimensions the BCJ floor therefore holds if and only if it holds in each sector. The MHV and anti-MHV sectors are
+spanned by $\PT(z)$ and $\PT(\tilde z)=\overline{\PT(z)}$, on which $\Gamma_1=2X_h(z)\ge0$ by the six-point
+floor~\eqref{eq:floor}. What remains is the four-dimensional NMHV sector. For $2\to4$ kinematics its four solutions form two
+complex-conjugate pairs, $x,\bar x$ and $y,\bar y$ (App.~\ref{app:real}). Equation~\eqref{eq:pairplane} and the holomorphic
+color sum give the Hermitian matrix of $\Gamma_1$ in the basis $\PT(x)$, $\PT(\bar x)$, $\PT(y)$, $\PT(\bar y)$,
+\begin{equation}
+\begin{pmatrix}g_x\mathbf 1&B\\ B^\dagger&g_y\mathbf 1\end{pmatrix},\qquad
+B=\begin{pmatrix}\alpha&\beta\\ \bar\beta&\bar\alpha\end{pmatrix},
+\label{eq:nmhvblock}
+\end{equation}
+with $g_x=\Gamma_1(\PT(x))=2X_h(x)$, $\alpha=\Gamma_1^{\rm hol}(\PT(\bar x),\PT(y))$ and
+$\beta=\Gamma_1^{\rm hol}(\PT(\bar x),\PT(\bar y))$. The singular values of $B$ are $|\alpha|+|\beta|$ and
+$\big||\alpha|-|\beta|\big|$, so the matrix is positive semidefinite exactly when $|\alpha|+|\beta|\le\sqrt{g_xg_y}$. In four
+dimensions the BCJ floor for $2\to4$ kinematics is therefore this single inequality between the two conjugate pairs of NMHV
+solutions. The largest value of $(|\alpha|+|\beta|)/\sqrt{g_xg_y}$ at the $2\to4$ points we sampled is $0.999$, and the
+minimizations of Sec.~\ref{sec:spectra} probe the inequality where it is nearly saturated. In five or more dimensions there are no helicity sectors. The genus-one pairings of
+Parke-Taylor vectors at different solutions then do not vanish, with typical values of $10^{-3}$ to $10^{-2}$ for unit
+vectors in $D=5$, 6 and 10, and the floor couples all three conjugate pairs.
+

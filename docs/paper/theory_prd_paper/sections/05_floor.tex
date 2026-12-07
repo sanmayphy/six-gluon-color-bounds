@@ -1,0 +1,338 @@
+%======================================================================================
+\section{The six-point MHV floor}
+\label{sec:floor}
+%======================================================================================
+
+For generic kinematics the identities of the previous section do not fix $r_{\rm MHV}$. At six points, however, they reduce
+the problem to a single interference term. We first identify this term with the subleading-color structure found by
+Mangano and Parke. We then introduce the parity-odd invariants that control it. Finally we show that it is a sum of squares
+of these invariants and the Mandelstam variables. This proves the floor and determines exactly where it is reached.
+
+\subsection{Reduction to one interference term}
+\label{sec:reduction}
+
+At six points $g_{\max}=2$, and Eq.~\eqref{eq:partial} reduces everything to a single interference term,
+$r_{\rm MHV}=(1-N^{-2})(1+N^{-2}\Gamma_1/L)$, with $\Gamma_1=L+H_1$ evaluated on the Parke-Taylor vector. Mangano and Parke
+found the same structure in a different form in Ref.~\cite{Mangano:1990by}. Their subleading term interferes each
+ordering $\sigma$ with the orderings that share no adjacent pair of gluons with it. Up to reversal there are exactly three of
+these, $\sigma\pi_i$ with $\pi_1=(135264)$, $\pi_2=(153624)$ and $\pi_3=(136425)$ acting on positions,
+$(\sigma\pi)_k=\sigma_{\pi_k}$; another cyclic form of $\sigma$ gives the same three orderings, up to order and reversal. We
+collect their interference in
+\begin{equation}
+X_h=\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^3\overline{\PT_\sigma}\,\PT_{\sigma\pi_i}.
+\label{eq:Xh}
+\end{equation}
+The subscript $h$ stands for Hermitian, since the first factor is complex conjugated.
+That there are exactly three is a small exercise in graph theory. For $\sigma=(1,\dots,6)$ the pairs of gluons that are not
+adjacent in $\sigma$ form a triangular prism, with triangles $\{1,3,5\}$ and $\{2,4,6\}$ and rungs $14$, $25$ and $36$. An
+ordering that shares no adjacent pair with $\sigma$ is a Hamiltonian cycle of this prism. Such a cycle passes between the two
+triangles an even, nonzero number of times. It therefore uses exactly two of the three rungs, and it is determined by the rung
+it omits. There are thus three such cycles, and the $\sigma\pi_i$ are one orientation of each. Since $\PT_{\rho^R}=\PT_\rho$
+at six points, including the reversed orientations would only double $X_h$.
+
+Let $M_X$ be the integer matrix of this form, $X_h=\tilde{A}^\dagger M_X\tilde{A}$ with $\tilde{A}=\PT(z)$. Let $M_{\Gamma_1}$ be that of $\Gamma_1$,
+with $(M_{\Gamma_1})_{\sigma\tau}=1$ if $c(\hat\sigma\hat\tau^{-1})\in\{6,4\}$ and $0$ otherwise. For all partial amplitudes
+that satisfy the Kleiss-Kuijf relations, $\Gamma_1=2X_h$, and the same holds for the corresponding bilinear forms. In
+particular $X_h$ is real for MHV amplitudes. We call this the Mangano-Parke form of $\Gamma_1$.
+
+The representations of Sec.~\ref{sec:kkderivation} prove it with three numbers. A relabeling of the gluons permutes the
+orderings and maps two orderings that share no adjacent pair to two others with the same property, so it leaves both forms
+unchanged. On KK vectors $A_{\rho^R}=A_\rho$ at six points, so both forms are Hermitian there. The KK subspace carries the
+representations $(4,2)$, $(2^3)$ and $(3,1^3)$ of $S_6$, each once (Table~\ref{tab:spectra}), and by Schur's lemma the
+form $\Gamma_1-2X_h$ is a multiple of $L$ on each of them. It therefore vanishes on the KK subspace if it vanishes on one
+vector of each representation. Appendix~\ref{app:schur} checks this by hand for three vectors: the sum $v$ of the
+half-ladders of Sec.~\ref{sec:kkderivation}, which belongs to $(4,2)$; the half-ladders antisymmetrized in the gluons
+$2,\dots,5$, which belong to $(3,1^3)$ because their SU(2) function $\mathcal E$ vanishes; and a single cubic diagram, which
+has a component in $(2^3)$. On a single diagram both forms vanish. For $\Gamma_1$ this is Eq.~\eqref{eq:onediagram}. For
+$X_h$, a diagram contributes only to orderings in which the two gluons at each of its outer vertices are adjacent, and an
+ordering that shares no adjacent pair with such an ordering separates them. Since the representations are real, the same
+argument gives the bilinear forms, with or without complex conjugation, and since $\Gamma_1$ is real, so is $X_h$. As a check
+that does not use representation theory, the $24\times24$ integer matrix $K^T(M_{\Gamma_1}-2M_X)K$, with the KK matrix
+$K\in\mathbb Z^{120\times24}$ of Sec.~\ref{sec:kkspace}, vanishes identically (App.~\ref{app:schur}).
+Appendix~\ref{app:fivepoint} explains why the pairing identity, which gives the corresponding statement at five points,
+does not suffice here. Parke-Taylor vectors satisfy the KK relations for all kinematics~\cite{Kol:2014yua}.
+
+The Mangano-Parke form is less trivial than it may look. Orderings that share no adjacent pair always form exactly two
+color loops, so $X_h$ is built entirely from genus-two interference terms. $\Gamma_1$, in contrast, contains only terms of
+genus zero and one. Moreover, $M_{\Gamma_1}-2M_X$ does not vanish on general vectors of partial amplitudes, so the KK
+relations are essential. In effect, this is an independent derivation of Mangano and Parke's formula. It leaves us with
+\begin{equation}
+r_{\rm MHV}=\Big(1-\frac1{N^2}\Big)\Big(1+\frac2{N^2}\,\frac{X_h}{L}\Big),
+\label{eq:rXh}
+\end{equation}
+and since $L>0$, the six-point MHV floor is the statement $X_h\ge0$.
+
+Without the complex conjugation, Eq.~\eqref{eq:Xh} becomes the unconjugated analog
+$X=\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^{3}\PT_\sigma\PT_{\sigma\pi_i}$. By the Mangano-Parke form it equals $\Gamma_1^{\rm hol}/2$, and it therefore vanishes by Eq.~\eqref{eq:holo}. There is also a direct
+proof. We first treat the fifteen differences $z_{ij}=-z_{ji}$, $i<j$, as independent variables. Two orderings that share no
+adjacent pair leave exactly one pairing $M$ of the six gluons whose pairs are adjacent in neither. Hence
+$\PT_\sigma\PT_{\sigma\pi_i}=\pm\prod_{(ij)\in M}z_{ij}/V$ with $V=\prod_{1\le i<j\le6}z_{ij}$, and collecting the 360 terms gives the
+polynomial identity $VX=24\,\mathrm{Pf}(z_{ij})_{i,j=1}^6$. Only then do we set $z_{ij}=z_i-z_j$. The Pfaffian polynomial then vanishes,
+because the antisymmetric matrix $(z_i-z_j)$ has rank two.
+
+\subsection{Parity-odd invariants}
+\label{sec:parity}
+
+Following Eq.~\eqref{eq:rXh} from the previous section, proving the floor $r_{\rm MHV}\ge1-N^{-2}$ means proving $X_h\ge0$, and finding where it is
+reached means finding the zeros of $X_h$. Both are controlled by the parity-odd invariants of the six momenta.
+For two distinct gluons $i$ and $j$, let $k<l<m<n$ be the four \emph{other} gluons. We define the
+$\varepsilon$-invariant of their momenta,
+\begin{equation}
+\varepsilon_{ij}={\rm sgn}(i,j,k,l,m,n)\,\varepsilon(p_k,p_l,p_m,p_n),
+\label{eq:epsij}
+\end{equation}
+where ${\rm sgn}(i,j,k,l,m,n)$ is the sign of the permutation
+$(i,j,k,l,m,n)$ of $(1,\dots,6)$. Exchanging $i$ and $j$ exchanges two entries of the permutation and leaves the other four
+in place. The sign therefore flips, and $\varepsilon_{ji}=-\varepsilon_{ij}$ by construction. For $i<j$ the sign is
+$(-1)^{i+j+1}$. In four dimensions six
+momenta always satisfy at least two independent linear relations, $\sum_{i=1}^{6}\omega^{(\alpha)}_ip_i=0$ for $\alpha=1,2$.
+One of them is momentum conservation. We collect the coefficients of gluon $i$ in a two-vector
+$\omega_i=(\omega^{(1)}_i,\omega^{(2)}_i)$. These relations have three properties that we use below.
+\begin{enumerate}
+\item[(a)] Four momenta are linearly dependent if and only if their directions lie on one circle of the celestial sphere.
+\item[(b)] If the six momenta span all four dimensions, they satisfy exactly two independent relations, and there is a
+constant $\kappa\ne0$ with $\varepsilon_{ij}=\kappa\det(\omega_i,\omega_j)$ for all $i,j$.
+\item[(c)] In that case $\omega_i=0$ if and only if the five momenta other than $p_i$ span only three dimensions, that is,
+if their directions lie on one circle. If the six momenta do not span four dimensions, all six directions lie on one
+circle.
+\end{enumerate}
+
+For (a), we note that by Eq.~\eqref{eq:dict} $p_i$ is a nonzero multiple of the image of $(1,x_i,y_i,x_i^2+y_i^2)$, with
+$z_i=x_i+iy_i$, under a fixed invertible matrix. Four momenta are therefore dependent if and only if these vectors lie in a
+hyperplane $\alpha+\beta x+\gamma y+\delta(x^2+y^2)=0$, where $\alpha\,,\beta\,,\gamma\,,\delta \in \mathbb{R}$ are not all zero. This is a circle ($\delta\ne0$) or a line ($\delta=0$) in the
+$z$-plane, that is, a circle on the celestial sphere. For (b), write $P=(p_1,\dots,p_6)$, a $4\times6$ matrix of rank four.
+Its relations form the kernel of $P$, of dimension $6-4=2$, spanned by the rows of the $2\times6$ matrix
+$\Omega=(\omega_1,\dots,\omega_6)$. We then complete $P$ by two further rows to an invertible $6\times6$ matrix $Q$. Since $PQ^{-1}$
+consists of the first four rows of the identity, the last two columns of $Q^{-1}$ are annihilated by $P$ and span the
+kernel. They therefore equal $\Omega^TG$ for an invertible $2\times2$ matrix $G$. Jacobi's complementary-minor
+theorem~\cite{horn2012matrix} states that, for index sets $I,J$ of equal size,
+$\det(Q^{-1})[I,J]=(-1)^{\Sigma I+\Sigma J}\det Q[J^c,I^c]/\det Q$. Here $[I,J]$ selects rows $I$ and columns $J$,
+$\Sigma I$ is the sum of the indices in $I$, and $^c$ denotes the complement. With $I=\{i,j\}$, $i<j$, and $J=\{5,6\}$,
+$Q[J^c,I^c]$ is the minor of $P$ on the columns $k<l<m<n$ complementary to $\{i,j\}$, and Eq.~\eqref{eq:epsij} gives
+\begin{equation}
+\begin{aligned}
+\det(\omega_i,\omega_j)\,\det G&=(-1)^{i+j+11}~\frac{\det(p_k,p_l,p_m,p_n)}{\det Q}\\
+&=\frac{\varepsilon_{ij}}{\det Q}.
+\end{aligned}
+\label{eq:gale}
+\end{equation}
+Hence $\varepsilon_{ij}=\kappa\det(\omega_i,\omega_j)$ with $\kappa=\det Q\det G\ne0$, the same for all $i<j$. Both sides
+are antisymmetric in $i$ and $j$, so the relation holds for $i>j$ as well. This is the
+Gale duality between the momenta and their relations~\cite{eisenbud2000projective}. For (c), $\omega_i=0$ if and only if every
+relation has vanishing coefficient on gluon $i$, that is, if the other five momenta satisfy two relations among themselves.
+They then span only three dimensions, and by (a) their directions are concyclic. The last statement is (a) applied to any
+four of the momenta. For complex momenta the same statements hold with $p_i$ replaced by the real null vector built from
+$\lambda_i$ and its complex conjugate, which is $\pm p_i$ for real momenta.
+
+The certificate below can be stated in two equivalent sets of variables: the Mandelstam and parity-odd invariants, which
+have a direct physical meaning, and their celestial counterparts, in which its proof becomes an identity between polynomials.
+In terms of the celestial coordinates, Eq.~\eqref{eq:dict} reads
+$p_i=\tfrac12{\rm sgn}(E_i)|t_i|^2M_0Z_i$, where $Z_i=(1,x_i,y_i,|z_i|^2)$. The constant matrix $M_0$, which maps
+$(1,x,y,|z|^2)$ to $(1+|z|^2,2x,2y,1-|z|^2)$, has determinant $-8$. A determinant of four momenta is therefore $-8$ times the
+determinant of their $Z$ vectors times the four factors $\tfrac12{\rm sgn}(E_q)|t_q|^2$. Together with the form of $s_{ij}$
+given above, this yields the exact dictionary
+\begin{equation}
+\begin{gathered}
+\det\big(Z_k,Z_l,Z_m,Z_n\big)=-\frac{2\,\varepsilon(p_k,p_l,p_m,p_n)}{\prod_{q\in\{k,l,m,n\}}{\rm sgn}(E_q)\,|t_q|^2},\\
+|z_i-z_j|^2=\frac{|s_{ij}|}{|t_it_j|^2}.
+\end{gathered}
+\label{eq:dict2}
+\end{equation}
+We write $\hat B_{ij}$ and $d_{ij}=|z_i-z_j|^2$ for the
+celestial counterparts of $\varepsilon_{ij}$ and $|s_{ij}|$. That is, $\hat B_{ij}$ is given by Eq.~\eqref{eq:epsij} with
+$\varepsilon(p_k,\dots,p_n)$ replaced by $\det(Z_k,\dots,Z_n)$.
+
+\subsection{The certificate}
+
+In scattering amplitudes, positivity is usually manifest. A color-summed squared amplitude is a sum of squares, and the optical
+theorem writes the imaginary part of a forward amplitude as a sum of squared moduli over final states. The subleading-color
+term $X_h$ is not of this form. It is a sum of interference terms between different orderings, which can have either sign.
+Scans over phase space give $X_h\ge0$, but no scan can rule out a small negative value near the planar and collinear
+configurations, where the floor is reached or approached. We therefore make the positivity manifest. We multiply $X_h$ by a
+factor that is positive by construction and write the product as a sum of squares of polynomials in the Mandelstam and
+parity-odd invariants. Such an identity is called a sum-of-squares certificate. Like any algebraic identity, it can be
+checked by expanding both sides, and how it was found plays no role in the proof. The squares also locate the equality
+cases, since their sum vanishes only where every square does.
+
+We construct the squares in the certificate for $X_h$, Eq.~\eqref{eq:sosmom} below, from two requirements. Each square must vanish wherever $X_h$ does, and $X_h$ vanishes when the
+directions of five gluons lie on one circle (Sec.~\ref{sec:pairing}). We label the sixth gluon as $q$. By property (a), any four of
+the other five momenta are then linearly dependent, so every invariant $\varepsilon_{iq}$ vanishes, because its four momenta
+exclude $q$. Each square must also scale like the left side of the certificate when one momentum is multiplied by a positive
+number. The left side of Eq.~\eqref{eq:sosmom} below is then multiplied by the fourth power of that number, so every square
+has degree four in each momentum, and the polynomial inside it has degree two. Since $\varepsilon_{ij}$ has degree one in
+each of the four momenta other than $p_i$ and $p_j$, a product of parity-odd invariants alone needs exactly three factors.
+It vanishes for every choice of $q$ only if each gluon is an index of one of the factors, so the three index pairs split the
+six gluons into pairs. We call such a splitting a pairing; the set $\mathfrak M$ of pairings has 15 elements. For
+$M=\{a,b,e\}\in\mathfrak M$ and $a=(a_1a_2)$ we write $\varepsilon_a=\varepsilon_{a_1a_2}$ and $s_a=|s_{a_1a_2}|$, and define
+\begin{equation}
+T_M=\varepsilon_a\varepsilon_b\varepsilon_e .
+\end{equation}
+Reversing the orientation of a pair changes the sign of $T_M$ but not of $T_M^2$.
+
+The other squares are parity even. We obtain them from $T_M$ by replacing $\varepsilon_e$, the invariant of the four gluons
+outside $e$, by Mandelstam invariants of the same four gluons. Like the $s$-, $t$- and $u$-channels of a four-particle
+process, these gluons can be split into two pairs in three ways: into $a=(a_1a_2)$ and $b=(b_1b_2)$, or crosswise into
+$(a_1b_1)$ and $(a_2b_2)$ or into $(a_1b_2)$ and $(a_2b_1)$. The products of the Mandelstam invariants of the two pairs,
+$s_as_b$, $s_c=|s_{a_1b_1}s_{a_2b_2}|$ and $s_d=|s_{a_1b_2}s_{a_2b_1}|$, have the same degree as $\varepsilon_e$ in every
+momentum, and they fix its square through the K\"all\'en function,
+$-16\,\varepsilon_e^2=s_a^2s_b^2+s_c^2+s_d^2-2s_as_bs_c-2s_cs_d-2s_ds_as_b$. Replacing $\varepsilon_e$ by $s_c-s_d$ gives
+$\varepsilon_a\varepsilon_b\,(s_c-s_d)$, which does not depend on orientations: reversing $a$ flips $\varepsilon_a$ and
+exchanges $s_c$ with $s_d$. With the crossed products of parity-odd invariants,
+$\varepsilon_c=\varepsilon_{a_1b_1}\varepsilon_{a_2b_2}$ and $\varepsilon_d=\varepsilon_{a_1b_2}\varepsilon_{a_2b_1}$, the same
+construction with the roles of the splittings exchanged gives $s_as_b\,(\varepsilon_c+\varepsilon_d)$. Both terms are parity
+even, since the product of two $\varepsilon$-tensors is a determinant of scalar products. Both vanish when $q$ lies in $a$ or
+$b$, because each of their terms then contains an invariant $\varepsilon_{iq}$. When $q$ lies in $e$, they do not vanish
+separately, but they are equal, as the certificate below confirms. Their difference,
+\begin{equation}
+Y_{M,e}=\varepsilon_a\varepsilon_b\,(s_c-s_d)-s_as_b\,(\varepsilon_c+\varepsilon_d),
+\end{equation}
+therefore vanishes wherever the floor is reached. There are 45 pairs $(M,e)$. The same expressions built from $\hat B_{ij}$
+and $d_{ij}$ are denoted by the same letters, with a hat where needed.
+
+The six-point subleading term is a sum of squares. Let $\hat A_\sigma=1/(\ang{\sigma_1\sigma_2}\cdots\ang{\sigma_6\sigma_1})$ be
+the helicity-stripped MHV amplitude, and let $W=\sum_{M\in\mathfrak M}s_as_bs_e$, summed over the 15 pairings. For any six real
+massless momenta with distinct directions,
+\begin{equation}
+\begin{aligned}
+&\Big(\prod_{1\le i<j\le6}|s_{ij}|\Big)\,X_h(\hat A)\,W\\
+&\quad=256\Big[\,48\sum_{M\in\mathfrak M}T_M^{\,2}+\sum_{M\in\mathfrak M}\sum_{e\in M}Y_{M,e}^{\,2}\Big].
+\end{aligned}
+\label{eq:sosmom}
+\end{equation}
+Equivalently, in celestial coordinates, for all distinct $z\in\mathbb C^6$, real or complex momenta,
+\begin{equation}
+|V|^2\,X_h\,\hat W=192\sum_{M\in\mathfrak M}\hat T_M^{\,2}+16\sum_{M\in\mathfrak M}\sum_{e\in M}\hat Y_{M,e}^{\,2},
+\label{eq:sos}
+\end{equation}
+with $X_h$ evaluated on $\PT(z)$, $V=\prod_{1\le i<j\le6}(z_i-z_j)$, and $\hat W$, $\hat T_M$, $\hat Y_{M,e}$ built from $d_{ij}$ and
+$\hat B_{ij}$. We prove these sum-of-squares identities in four steps.
+
+\emph{Equivalence of the two forms.} We substitute Eq.~\eqref{eq:dict2}. In every term of Eq.~\eqref{eq:sos} each gluon $q$
+appears with the same total weight. The substitution therefore produces a common factor $\prod_{q=1}^6|t_q|^{-8}$ on both sides,
+together with $2^6$ from $\hat T_M^2$ and $2^4$ from $\hat Y_{M,e}^2$. The signs ${\rm sgn}(E_q)$ appear squared. On the left,
+$|V|^2=\prod_{1\le i<j\le6}|s_{ij}|/\prod_{q=1}^6|t_q|^{10}$, $X_h(\PT)=\prod_{q=1}^6|t_q|^4\,X_h(\hat A)$ and $\hat W=W/\prod_{q=1}^6|t_q|^2$. Collecting the
+factors turns Eq.~\eqref{eq:sos} into Eq.~\eqref{eq:sosmom}, since $192\cdot2^6=256\cdot48$ and $16\cdot2^4=256$.
+
+\emph{Proof of Eq.~\eqref{eq:sos}.} Both sides are polynomials in the real and imaginary parts $(x_i,y_i)$ of the celestial
+coordinates. This is because $V\PT_\tau$ is a polynomial for every $\tau$ and
+$|V|^2X_h=\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^{3}\overline{V\PT_\sigma}\,V\PT_{\sigma\pi_i}$. We substitute $x_i=(z_i+w_i)/2$ and
+$y_i=(z_i-w_i)/(2i)$ with independent complex variables $z_i$ and $w_i$. The physical slice is $w=\bar z$. Then
+$d_{ij}=z_{ij}w_{ij}$, $\overline{\PT_\sigma(z)}$ becomes $\PT_\sigma(w)$, and $Z_i$ is the image of $(1,z_i,w_i,z_iw_i)$ under a
+constant matrix of determinant $(-2i)^{-1}$. Every determinant is therefore $(-2i)^{-1}$ times the determinant $[Q]'$ of the
+rows $(1,z_i,w_i,z_iw_i)$, and Eq.~\eqref{eq:sos} becomes the identity
+\begin{equation}
+V(z)V(w)\,X(z,w)\,\hat W=-3\sum_{M\in\mathfrak M}\hat T_M'^{\,2}+\sum_{M\in\mathfrak M}\sum_{e\in M}\hat Y_{M,e}'^{\,2}
+\label{eq:soscomplex}
+\end{equation}
+between polynomials with integer coefficients in $(z,w)\in\mathbb C^{12}$. Here primes denote the same expressions built from
+$[Q]'$ and $d_{ij}=z_{ij}w_{ij}$, and $X(z,w)=\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^{3}\PT_\sigma(w)\PT_{\sigma\pi_i}(z)$. The
+factors follow from $(-2i)^{-6}=-1/64$ and $(-2i)^{-4}=1/16$.
+
+\emph{Lorentz covariance.} Let $\mathfrak g=\big(\begin{smallmatrix}\alpha&\beta\\\gamma&\delta\end{smallmatrix}\big)\in
+{\rm SL}(2,\mathbb C)$ act on the $z_i$ and, independently, $\mathfrak g'$ on the $w_i$. Then
+$(1,\mathfrak g z_i)=(\gamma z_i+\delta)^{-1}\tilde{\mathfrak g}(1,z_i)$ with $\det\tilde{\mathfrak g}=1$. Each row $(1,z_i)\otimes(1,w_i)$ is therefore
+multiplied by $(\gamma z_i+\delta)^{-1}(\gamma'w_i+\delta')^{-1}$ up to a unimodular linear map, and $[Q]'$ acquires the
+factor $\prod_{q\in Q}(\gamma z_q+\delta)^{-1}(\gamma'w_q+\delta')^{-1}$. Likewise
+$z_{ij}\mapsto z_{ij}(\gamma z_i+\delta)^{-1}(\gamma z_j+\delta)^{-1}$. Now count the factors. $V(z)\PT_\tau(z)$ has weight
+$-3$ in each $z_i$, and $\hat W$ has weight $-1$. Each gluon occurs in exactly two of the three determinants of $\hat T_M'$,
+and in two determinants or $d$-factors in each of the two terms of $\hat Y'_{M,e}$. Hence every term of
+Eq.~\eqref{eq:soscomplex} carries the same factor $\prod_{i=1}^6(\gamma z_i+\delta)^{-4}(\gamma'w_i+\delta')^{-4}$.
+
+\emph{Fixing the frame, and a finite check.} Any configuration with $z_1,z_2,z_3$ distinct and $w_1,w_2,w_3$ distinct can be
+mapped to $z_{1,2,3}=w_{1,2,3}=(0,1,-1)$. It therefore suffices to prove Eq.~\eqref{eq:soscomplex} on this slice, since the
+identity then holds on a dense open set and hence everywhere. On the slice both sides are polynomials in
+$(z_4,z_5,z_6,w_4,w_5,w_6)$ of degree at most four in each variable. The degree of $V\PT_\tau$ in each $z_i$ is $5-2=3$ and
+that of $\hat W$ is one. Each determinant has degree at most one in $z_q$ and in $w_q$, and each gluon occurs twice per term.
+A polynomial of degree at most four in each of six variables that vanishes on a product $S_1\times\dots\times S_6$ of
+five-element sets vanishes identically. This follows by induction on the number of variables, since a polynomial of degree
+at most four in one variable with five zeros is zero. We evaluated both sides of Eq.~\eqref{eq:soscomplex} on the
+$5^6=15\,625$ points of such a grid in exact integer arithmetic and found them equal at every point. Multi-loop amplitude
+calculations rely on the same fact, that a function of bounded degree is fixed by finitely many exact values, when they
+reconstruct rational functions from evaluations over finite fields~\cite{Peraro:2016wsq,Peraro:2019svx}. An independent symbolic
+expansion confirms the identity (App.~\ref{app:certificate}), and Eq.~\eqref{eq:sosmom} holds numerically on physical events
+to the precision of the arithmetic.
+
+The six-point MHV color floor follows. For every six-gluon MHV and anti-MHV amplitude, real or complex momenta, and every
+$N$,
+\begin{equation}
+r_{\rm MHV}\ \ge\ 1-\frac1{N^2}.
+\label{eq:floor}
+\end{equation}
+Equality holds if and only if the directions of five of the six gluons lie on one circle of the celestial sphere. For real
+momenta this means that five of the momenta span only three dimensions. For physical scattering with distinct directions
+this happens if and only if the event is planar, by the planarity argument of Sec.~\ref{sec:pairing}.
+
+\emph{Inequality.} For distinct directions $\hat W>0$ and $|V|^2>0$. Hence $X_h\ge0$ by Eq.~\eqref{eq:sos}, and
+$r_{\rm MHV}\ge1-N^{-2}$ by Eq.~\eqref{eq:rXh}.
+
+\emph{Equality implies five concyclic directions.} If $X_h=0$, every square on the right of Eq.~\eqref{eq:sos} vanishes, and
+in particular $\hat T_M=0$ for every pairing $M$. If the vectors $Z_i$ do not span four dimensions, all six directions are
+concyclic by property (c) of Sec.~\ref{sec:parity}. Otherwise we apply property (b) to the $Z_i$, which differ from the
+momenta only by nonzero factors [Eq.~\eqref{eq:dict}]. The $\omega_i$ are now the coefficients of their linear relations.
+This gives $\hat T_M=\kappa^3\prod_{(ij)\in M}\det(\omega_i,\omega_j)$. Every pairing therefore contains a pair $(ij)$ with
+$\omega_i$ parallel to $\omega_j$, where the zero vector counts as parallel to every vector. If some $\omega_i$ vanishes, the
+other five directions are concyclic, again by (c). If none vanishes, parallelism sorts the six gluons into classes. Let us suppose
+that every class had at most three members. We list the gluons class by class and pair the $k$-th gluon in the list with the
+$(k+3)$-th. Since each class occupies at most three consecutive places, no pair lies within one class. This pairing would
+then contain no parallel pair, which is impossible. Hence some class contains four gluons $a,b,c,d$. Let $e,f$ be the other
+two. Then $\hat B_{ab}=\hat B_{ac}=0$, that is, the momenta $\{c,d,e,f\}$ are linearly dependent, and so are $\{b,d,e,f\}$.
+By property (a) both quadruples of directions are concyclic. The two circles share the three distinct directions of $d,e,f$
+and therefore coincide, so the directions of $b,c,d,e,f$ are concyclic.
+
+\emph{Five concyclic directions imply equality.} This is the equality locus of Sec.~\ref{sec:pairing} at $n=6$.
+
+\emph{Anti-MHV.} Anti-MHV amplitudes are Parke-Taylor vectors in the ratios $\tilde\lambda_i^2/\tilde\lambda_i^1$, and the
+argument applies unchanged.
+
+In physical terms, Eq.~\eqref{eq:sosmom} says that the subleading-color part of every six-gluon MHV amplitude is a positive
+sum of squares of polynomials in the Mandelstam invariants and the parity-odd invariants. The fifteen squares $T_M^2$ vanish
+only when, for every way of pairing the gluons, some pair leaves behind four linearly dependent momenta. The argument above
+turns this into the five-concyclic condition.
+
+Although it plays no role in the proof, the way the certificate was found explains its structure. We first searched
+numerically, with semidefinite programming~\cite{parrilo2003semidefinite}, for a representation of $|V|^2X_hW$ as a sum of squares of
+polynomials that are linear and quadratic in the parity-odd invariants, modulo the Gram relations among them. The same
+convex optimization excludes spectra in the numerical conformal bootstrap~\cite{Simmons-Duffin:2015qma,Poland:2018epd} and
+bounds effective field theories by positivity~\cite{Caron-Huot:2020cmc}. The Gram
+matrices that came out had rank exactly five, and this was the clue. Both five-dimensional spaces carry the same irreducible
+representation of the permutations of the six gluons, and that representation is special. It is the standard one composed
+with the outer automorphism of $S_6$~\cite{janusz1982outer,howard2008description}. This symmetry exists only for six objects, and it exchanges
+pairs of gluons with pairings of all six. By Schur's lemma, which underlies the symmetry reduction of sum-of-squares
+programs~\cite{gatermann2004symmetry}, the invariant quadratic form on such a representation is unique up to normalization. A
+single function therefore generates the whole certificate, and $T_M$ and $Y_{M,e}$ are simply the most economical choices.
+Because every $T_M$ involves every gluon, the squares can vanish together only when one of the vectors $\omega_i$ does. This
+is why the equality locus comes out so cleanly.
+
+For real collisions the floor has a simple meaning. By the planarity argument of Sec.~\ref{sec:pairing}, in six-gluon
+$2\to4$ scattering with distinct directions the floor is reached exactly on planar events and nowhere else. It is also approached at
+the edge of phase space. When two gluons, or a gluon and a beam, become collinear, the eikonal insertion~(\ref{eq:insert})
+and the Casimir relation show that the full-color and planar sums factorize with the same splitting function. The Casimir
+$C_A=2N$ compensates for the two adjacent insertions, so that $r_6\to r_5=1-N^{-2}$. We prove this at every multiplicity at
+the end of this section. Numerically this is the only way to get close to the floor. An adversarial search over strongly
+non-planar kinematics reaches it only at exactly collinear configurations. In the LHC-like sample of App.~\ref{app:generator},
+where the outgoing gluons are separated by $\Delta R>0.4$, the smallest excess above the floor is $3\times10^{-9}$ among events with
+non-planarity above 0.05 and $1.4\times10^{-5}$ among those above 0.2. The non-planarity is the ratio of the smallest to
+the largest singular value of the $6\times3$ matrix of the three-momenta, and it vanishes exactly for planar events. Away from these regions the correction
+$\delta=r_{\rm MHV}/(1-N^{-2})-1$ grows with the distance from the five-concyclic locus. In four dimensions it is even in the
+parity-odd invariants, as Eq.~\eqref{eq:sosmom} requires, and it correlates strongly with
+$\sum_{1\le i<j<k<l\le6}\varepsilon(p_i,p_j,p_k,p_l)^2/s^4$ [Fig.~\ref{fig:theory}(b)].
+
+The collinear limit holds at every multiplicity. For $n\ge4$, distinct $z_1,\dots,z_{n-1}$ and every $j<n$,
+$\lim_{z_n\to z_j}r^{(n)}_{\rm MHV}=r^{(n-1)}_{\rm MHV}(z_1,\dots,z_{n-1})$. To see this, we note that by Eq.~\eqref{eq:insertPT},
+$\PT_\sigma=\PT_{\sigma\setminus n}\sum_{k=1}^{n-1}c_k[\sigma]e_k(z_n)$, and only $e_j$ diverges as $z_n\to z_j$. Hence
+$\PT(z)=u/(z_n-z_j)+O(1)$ with $u_\sigma=c_j[\sigma]\PT_{\sigma\setminus n}$. Let $\PT'$ be the vector of the first $n-1$
+gluons. Exactly two insertions of $n$ are adjacent to $j$, so $u^\dagger u=2\,\PT'^\dagger\PT'$. The color tensor of $u$ is
+the coefficient of $e_j$ in Eq.~\eqref{eq:insert}, $\sum_{\sigma\in\mathcal O_n}u_\sigma t_\sigma=-\mathbf T^{a_n}_j\mathcal P_{n-1}$.
+The adjoint generators are Hermitian, so the Casimir relation and U(1) decoupling give its conjugated color sum,
+\begin{equation}
+\begin{aligned}
+u^\dagger C_Nu&=\sum_{c=1}^{N^2-1}\ang{\overline{\mathbf T^c_j\mathcal P_{n-1}},\mathbf T^c_j\mathcal P_{n-1}}\\
+&=\ang{\overline{\mathcal P_{n-1}},\textstyle\sum_{c=1}^{N^2-1}\mathbf T^c_j\mathbf T^c_j\,\mathcal P_{n-1}}=2N\ang{\overline{\mathcal P_{n-1}},\mathcal P_{n-1}}\\
+&=2N\,\PT'^\dagger C^{(n-1)}_N\PT'.
+\end{aligned}
+\label{eq:collinear}
+\end{equation}
+Multiplying the numerator and the denominator of Eq.~\eqref{eq:rMHV} by $|z_n-z_j|^2$ and taking the limit gives
+$r^{(n)}_{\rm MHV}\to2N\,\PT'^\dagger C^{(n-1)}_N\PT'/(N^n\cdot2\,\PT'^\dagger\PT')=r^{(n-1)}_{\rm MHV}$.
+
+

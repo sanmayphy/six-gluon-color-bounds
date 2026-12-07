@@ -1,0 +1,72 @@
+%======================================================================================
+\section{Real solutions of the scattering equations}
+\label{app:real}
+%======================================================================================
+
+Here we explain why the BCJ floor conjectured in Sec.~\ref{sec:spectra} needs two incoming gluons and fails for $3\to3$
+kinematics. For six gluons the scattering equations~\cite{Cachazo:2013gna,Cachazo:2013hca} are
+\begin{equation}
+\sum_{j=1,\,j\ne i}^{6}\frac{s_{ij}}{x_i-x_j}=0,\qquad i=1,\dots,6,
+\label{eq:scatteq}
+\end{equation}
+for points $x_i$ of the Riemann sphere. Up to M\"obius transformations they have $(6-3)!=6$ solutions. Every tree amplitude is
+a combination of the Parke-Taylor vectors $\PT(x)$ at these solutions, which lie in the BCJ subspace and span
+it~\cite{Cachazo:2013gna}. For real momenta the $s_{ij}$ are real, so the complex conjugate of a solution is again a solution. We call a
+solution real if its six points lie on one circle, that is, if a M\"obius transformation maps them all to the real line.
+
+Let $p_1,\dots,p_6$ be real massless momenta in $D$ dimensions whose only linear relation is momentum conservation, as for
+generic kinematics with $D\ge5$. Then, going around the circle of a real solution, incoming and outgoing particles
+alternate. In particular, $2\to4$ kinematics has no real solution. To see this, we note that a real M\"obius transformation maps
+solutions to solutions and preserves the cyclic order of points on the circle up to reversal. We may therefore take all
+$x_i$ real and finite. Let us consider the vector-valued function
+\begin{equation}
+\begin{gathered}
+P(u)=\sum_{i=1}^{6}\frac{p_i}{u-x_i},\\
+P(u)\cdot P(u)=\sum_{i=1}^{6}\frac{1}{u-x_i}\sum_{j=1,\,j\ne i}^{6}\frac{s_{ij}}{x_i-x_j},
+\end{gathered}
+\label{eq:Pofu}
+\end{equation}
+where the second form uses $p_i^2=0$, $2p_i\cdot p_j=s_{ij}$ and
+$[(u-x_i)(u-x_j)]^{-1}=[(u-x_i)^{-1}-(u-x_j)^{-1}]/(x_i-x_j)$. On a solution $P(u)$ is therefore a null vector for every $u$,
+and so is
+\begin{equation}
+Q(u)=P(u)\prod_{j=1}^{6}(u-x_j)=\sum_{i=1}^{6}p_i\prod_{j=1,\,j\ne i}^{6}(u-x_j),
+\label{eq:Qofu}
+\end{equation}
+a polynomial in $u$ that is a real vector for real $u$. It has no zero on the real line. At $u=x_k$ it equals
+$p_k\prod_{j=1,\,j\ne k}^{6}(x_k-x_j)\ne0$. At any other real $u$ a zero would be the linear relation
+$\sum_{i=1}^{6}p_i/(u-x_i)=0$, whose coefficients are not all equal, and our assumption excludes this. Since $Q(u)$ is null
+and nonzero, its energy component $Q^0(u)$ never vanishes, and by continuity it has one sign for all real $u$. At $u=x_k$
+this is the sign of $E_k\prod_{j=1,\,j\ne k}^{6}(x_k-x_j)$. The product has the sign $(-1)^m$, where $m$ is the number of the
+$x_j$ that are larger than $x_k$. Along the real line the energies therefore alternate in sign, and since six is even they
+also alternate across the point at infinity. Three of the six particles are thus incoming and three outgoing.
+
+In four dimensions six momenta always satisfy a second linear relation. The argument then fails if, for some real $u$, the
+coefficients $1/(u-x_i)$ form a relation. Counting conditions suggests that this does not happen for generic kinematics,
+although it does for planar events, on which the MHV solution is real. Numerically, none of the $2\to4$ points we sampled in
+four, five or ten dimensions has a real solution, and every real solution we found at $3\to3$ points alternates.
+
+For the BCJ floor this has the following consequence. A real solution $x$ gives a real vector $\PT(x)$ of the BCJ subspace.
+For a real vector the holomorphic color sum~\eqref{eq:holo} gives $\Gamma_1(\PT(x))=\Gamma_1^{\rm hol}(\PT(x))=0$. If
+$\Gamma_1$ were non-negative on the subspace, $\PT(x)$ would have to lie in its kernel, $\PT(x)^TM_{\Gamma_1}v=0$ for every
+$v$ in the subspace. Otherwise $\Gamma_1(\PT(x)+\epsilon v)=2\epsilon\,{\rm Re}[\PT(x)^TM_{\Gamma_1}v]+\epsilon^2\,\Gamma_1(v)$ is
+negative for a suitable $v$ and a small real $\epsilon$. At every $3\to3$ point with a real solution that we sampled, in
+four, five and ten dimensions, $\PT(x)$ is not in the kernel, and the floor fails. It also fails at some $3\to3$ points
+without real solutions, so real solutions are one reason for the failure but not the only one. For $2\to4$ kinematics the
+six solutions instead form three complex-conjugate pairs. On the plane spanned by $\PT(x)$ and
+$\PT(\bar x)=\overline{\PT(x)}$,
+\begin{equation}
+\Gamma_1\big(\alpha\,\PT(x)+\beta\,\overline{\PT(x)}\big)=\big(|\alpha|^2+|\beta|^2\big)\,2X_h(x)\ \ge\ 0,
+\label{eq:pairplane}
+\end{equation}
+since the cross terms are complex conjugates of $\Gamma_1^{\rm hol}(\PT(x))=0$. Moreover, $\Gamma_1(\PT(x))=2X_h(x)$ is
+non-negative by the Mangano-Parke form and the sum of squares~\eqref{eq:sos}, which hold at every complex point. What the
+conjecture still requires is that the couplings between different pairs do not overcome these diagonal terms.
+
+Real solutions of the scattering equations were studied by Cachazo, Mizera and Zhang~\cite{Cachazo:2016ror}. They found a region of the
+space of Mandelstam invariants in which all solutions are real. Its sign pattern cannot be realized by real momenta in
+Minkowski space. For physical $2\to n-2$ kinematics with $s_{aA}=s_{aB}$ for every outgoing gluon $a$ and the incoming gluons
+$A$ and $B$, they also found solutions whose $n-3$ free points lie on a line. In these solutions $A$ and $B$ sit at
+complex-conjugate points, so the solutions are not real in our sense. Accordingly, at the 20 such points that we sampled in
+five and ten dimensions the scattering equations have no real solution.
+

@@ -1,0 +1,2048 @@
+{
+ "paper": "Exact bounds on the full-color to leading-color ratio of squared six-gluon MHV tree amplitudes",
+ "about": "Every quantitative result of the paper is one entry: what it is, its value (exact rationals as strings), where it is printed (a LaTeX label inside the section or subsection that prints it, and the printed text), its status, and, where the number comes from an archived output of this project, the source it is recomputed from. Tables I-III are given cell by cell.",
+ "conventions": "r = |M_FC|^2/|M_LC|^2 with |M_LC|^2 = N^n sum_sigma |A_sigma|^2 (Eq. (4)); N colors; numbers quoted for SU(3) where the paper says so; exact rationals are strings p/q.",
+ "status": {
+  "proved": "proved in the paper (by hand, or by exact arithmetic that the paper describes in full)",
+  "computer-assisted": "exact computer-assisted result (certificate or exact computation; data in this record)",
+  "exact evaluation": "exact value at a point or on a family, from the paper's formulas",
+  "numerical": "floating-point evidence (scans, minimizations, random samples)",
+  "measured": "property of the generator or of the event samples, measured on them",
+  "parameter": "input of a computation (cut, threshold, step, sample size requested)",
+  "count": "size of an object that the paper constructs (terms, seeds, points, events)"
+ },
+ "results": [
+  {
+   "id": "abstract.band",
+   "label": "abstract",
+   "quantity": "floor and ceiling of r_MHV for SU(N), six gluons",
+   "printed": "$1-1/N^2\\le r_{\\rm MHV}\\le(1-1/N^2)(1+3/(2N^2))$",
+   "value": "1-1/N^2 <= r_MHV <= (1-1/N^2)(1+3/(2N^2))",
+   "status": "proved",
+   "checked_by": "C11.1, C15.5",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "abstract.floor_su3",
+   "label": "abstract",
+   "quantity": "floor of r_MHV for SU(3)",
+   "printed": "$8/9\\le r_{\\rm MHV}",
+   "value": "8/9",
+   "status": "proved",
+   "checked_by": "C11.1",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "abstract.ceiling_su3",
+   "label": "abstract",
+   "quantity": "ceiling of r_MHV for SU(3)",
+   "printed": "r_{\\rm MHV}\\le28/27$",
+   "value": "28/27",
+   "status": "computer-assisted",
+   "checked_by": "C15.5",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "abstract.acceptance",
+   "label": "abstract",
+   "quantity": "guaranteed acceptance of MHV full-color reweighting if MHV events are unweighted separately",
+   "printed": "would accept at least $6/7$ of them",
+   "value": "6/7",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "intro.squares",
+   "label": "sec:intro",
+   "quantity": "number of squares in the floor certificate",
+   "printed": "explicit sum of 60 squares",
+   "value": 60,
+   "status": "count",
+   "checked_by": "C10.2",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "intro.ceiling_su3",
+   "label": "sec:intro",
+   "quantity": "ceiling for SU(3)",
+   "printed": "which is $28/27$ for SU(3)",
+   "value": "28/27",
+   "status": "computer-assisted",
+   "checked_by": "C15.5",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "intro.kk_low",
+   "label": "sec:intro",
+   "quantity": "lowest r allowed by the KK relations at six points, SU(3)",
+   "printed": "as low as $40/81$",
+   "value": "40/81",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "intro.bcj_floor",
+   "label": "sec:intro",
+   "quantity": "floor of r on the BCJ subspace for 2 -> 4 kinematics, SU(3) (conjectured)",
+   "printed": "raise the floor back to $8/9$",
+   "value": "8/9",
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "intro.acceptance",
+   "label": "sec:intro",
+   "quantity": "guaranteed acceptance of MHV full-color reweighting",
+   "printed": "accepts at least $6/7$ of them",
+   "value": "6/7",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "intro.kk_nmhv",
+   "label": "sec:intro",
+   "quantity": "KK bound for NMHV events, SU(3)",
+   "printed": "Kleiss-Kuijf bound $104/81$",
+   "value": "104/81",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "colour.su3_diagonal_n4",
+   "label": "sec:colour",
+   "quantity": "C^SU(3)_sigma,sigma / 3^n at n = 4",
+   "printed": "N^n=0.626$",
+   "value": "0.626",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "colour.su3_diagonal_n5",
+   "label": "sec:colour",
+   "quantity": "C^SU(3)_sigma,sigma / 3^n at n = 5",
+   "printed": "$0.555$ and",
+   "value": "0.555",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "colour.su3_diagonal_n6",
+   "label": "sec:colour",
+   "quantity": "C^SU(3)_sigma,sigma / 3^n at n = 6",
+   "printed": "and $0.493$ for SU(3)",
+   "value": "0.493",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kk.n45",
+   "label": "sec:kkspace",
+   "quantity": "spectrum of r on the KK subspace at four and five points, SU(3)",
+   "printed": "the single value $8/9$",
+   "value": "8/9",
+   "status": "proved",
+   "checked_by": "C7.6",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kk.range6_low",
+   "label": "sec:kkspace",
+   "quantity": "lowest r on the KK subspace at six points, SU(3)",
+   "printed": "anywhere between $40/81$",
+   "value": "40/81",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kk.range6_high",
+   "label": "sec:kkspace",
+   "quantity": "highest r on the KK subspace at six points, SU(3)",
+   "printed": "and $104/81$. At eight",
+   "value": "104/81",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kkderivation.lowest",
+   "label": "sec:kkderivation",
+   "quantity": "lowest eigenvalue, SU(3)",
+   "printed": "the lowest eigenvalue, $40/81$ for SU(3)",
+   "value": "40/81",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kkderivation.gamma_v6",
+   "label": "sec:kkderivation",
+   "quantity": "Gamma_1/L of the vector v at six points",
+   "printed": "is $12/7$",
+   "value": "12/7",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kkderivation.gamma_v7",
+   "label": "sec:kkderivation",
+   "quantity": "Gamma_1/L of the vector v at seven points",
+   "printed": "and $44/9$. At four",
+   "value": "44/9",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kkderivation.gamma_w7",
+   "label": "sec:kkderivation",
+   "quantity": "Gamma_1/L of the vector w at seven points",
+   "printed": "\\Gamma_1/L=28/3$",
+   "value": "28/3",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "bcj.points",
+   "label": "sec:bcjspace",
+   "quantity": "random 2 -> 4 points in D = 4 (and again in D = 10)",
+   "printed": "At 400 random points in $D=4$",
+   "value": 400,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "bcj.converged",
+   "label": "sec:bcjspace",
+   "quantity": "minimizations of the smallest eigenvalue on the BCJ subspace converge to 8/9 within",
+   "printed": "converged to $8/9$ to within $2\\times10^{-14}$",
+   "value": 2e-14,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "bcj.converged_d10",
+   "label": "sec:bcjspace",
+   "quantity": "the same in D = 10: every run ended within",
+   "printed": "every run ended within $3\\times10^{-9}$",
+   "value": 3e-09,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "bcj.lhc_events",
+   "label": "sec:bcjspace",
+   "quantity": "events of the LHC-like sample",
+   "printed": "Among the $10^6$ events",
+   "value": 1000000,
+   "status": "count",
+   "checked_by": "",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.n",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "bcj.three_to_three",
+   "label": "sec:bcjspace",
+   "quantity": "smallest eigenvalue on the BCJ subspace for 3 -> 3 kinematics, about",
+   "printed": "to about $0.7$",
+   "value": 0.7,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "holo.nmhv_deviation",
+   "label": "sec:holo",
+   "quantity": "largest deviation of A^T C_N A/(N_6 A^T A) from one for six-gluon NMHV amplitudes",
+   "printed": "by as much as $33\\%$",
+   "value": 0.33,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "floor.excess_005",
+   "label": "eq:sosmom",
+   "quantity": "smallest excess of r_MHV above the floor, LHC-like events with non-planarity above 0.05",
+   "printed": "the smallest excess above the floor is $3\\times10^{-9}$",
+   "value": 3e-09,
+   "status": "measured",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "floor.np_005",
+   "label": "eq:sosmom",
+   "quantity": "non-planarity threshold",
+   "printed": "non-planarity above 0.05",
+   "value": 0.05,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "floor.excess_02",
+   "label": "eq:sosmom",
+   "quantity": "the same above non-planarity 0.2",
+   "printed": "$1.4\\times10^{-5}$ among those above 0.2",
+   "value": 1.4e-05,
+   "status": "measured",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "floor.dr",
+   "label": "eq:sosmom",
+   "quantity": "Delta R separation of the LHC-like sample",
+   "printed": "separated by $\\Delta R>0.4$",
+   "value": 0.4,
+   "status": "parameter",
+   "checked_by": "",
+   "source": {
+    "kind": "meta",
+    "key": "dr_min",
+    "file": "crosscheck/data/lhc/lhc_meta.json (written by crosscheck/make_lhc_dataset.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "ceiling.numerical_max",
+   "label": "sec:ceiling",
+   "quantity": "largest X_h/L found from 60 random starts",
+   "printed": "a largest value of $X_h/L=3/4$",
+   "value": "3/4",
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "ceiling.starts",
+   "label": "sec:ceiling",
+   "quantity": "random starts of the maximization",
+   "printed": "from 60 random starts",
+   "value": 60,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "ceiling.tolerance",
+   "label": "sec:ceiling",
+   "quantity": "agreement of the maximum with 3/4",
+   "printed": "to within $10^{-8}$",
+   "value": 1e-08,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "ceiling.random",
+   "label": "sec:ceiling",
+   "quantity": "random configurations, none above 3/4",
+   "printed": "None of $2\\times10^4$ random configurations",
+   "value": 20000,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "ceiling.band",
+   "label": "eq:band",
+   "quantity": "Eq. (52): floor and ceiling of r_MHV",
+   "printed": "1-\\frac1{N^2}\\ \\le\\ r_{\\rm MHV}\\ \\le\\ \\Big(1-\\frac1{N^2}\\Big)\\Big(1+\\frac{3}{2N^2}\\Big)",
+   "value": "1-1/N^2 <= r_MHV <= (1-1/N^2)(1+3/(2N^2))",
+   "status": "computer-assisted",
+   "checked_by": "C11.1, C15.5",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "ceilcert.blocks",
+   "label": "eq:Pc",
+   "quantity": "blocks of the ceiling certificate",
+   "printed": "has thirteen blocks",
+   "value": 13,
+   "status": "count",
+   "checked_by": "C15.3",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "ceilcert.seeds",
+   "label": "eq:Pc",
+   "quantity": "seeds of the ceiling certificate",
+   "printed": "m_\\beta=21$ seeds",
+   "value": 21,
+   "status": "count",
+   "checked_by": "C15.3",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "ceilcert.squares",
+   "label": "eq:Pc",
+   "quantity": "squares of the ceiling certificate, at most",
+   "printed": "at most $21\\times720$ squares",
+   "value": "21*720",
+   "status": "count",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "isotypic.even",
+   "label": "eq:Pc",
+   "quantity": "even generators",
+   "printed": "There are 130 of them",
+   "value": 130,
+   "status": "count",
+   "checked_by": "C15.6",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "isotypic.odd",
+   "label": "eq:Pc",
+   "quantity": "odd generators",
+   "printed": "There are $15\\times21=315$ such generators",
+   "value": 315,
+   "status": "count",
+   "checked_by": "C15.6",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "isotypic.denominator",
+   "label": "eq:isotypic",
+   "quantity": "common denominator of the rational Gram matrices, about",
+   "printed": "common denominator of about $10^{82}$",
+   "value": 1e+82,
+   "status": "computer-assisted",
+   "checked_by": "C15.3",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.weights",
+   "label": "sec:structure",
+   "quantity": "irrep weights (alpha, beta, gamma) at the regular octahedron",
+   "printed": "$(\\alpha,\\beta,\\gamma)=(105,101,50)/256$",
+   "value": "(105,101,50)/256",
+   "status": "exact evaluation",
+   "checked_by": "C16",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.octahedron",
+   "label": "sec:structure",
+   "quantity": "X_h/L at the octahedron from the weights",
+   "printed": "$X_h/L=192/256=\\frac34$",
+   "value": "3/4",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.su2_upper",
+   "label": "sec:structure",
+   "quantity": "ratio of the SU(2) color sum's upper bound to its baseline 3L",
+   "printed": "$11/8$ times this value",
+   "value": "11/8",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.su2band",
+   "label": "sec:structure",
+   "quantity": "Eq. (58): SU(2) form of the bounds",
+   "printed": "3L\\le|\\mathcal E|^2\\le\\tfrac{33}{8}L",
+   "value": "3L <= |E|^2 <= 33L/8",
+   "status": "computer-assisted",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.lambda_s",
+   "label": "sec:structure",
+   "quantity": "Hessian eigenvalue lambda_s at the octahedron",
+   "printed": "$\\lambda_s=-\\frac{165}{64}$",
+   "value": "-165/64",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.lambda_b",
+   "label": "sec:structure",
+   "quantity": "Hessian eigenvalue lambda_b at the octahedron",
+   "printed": "$\\lambda_b=-\\frac{75}{32}$",
+   "value": "-75/32",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.sum",
+   "label": "sec:structure",
+   "quantity": "(lambda_s + lambda_b)/4",
+   "printed": "\\frac14(\\lambda_s+\\lambda_b)=-\\frac{315}{256}$",
+   "value": "-315/256",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.eps_low",
+   "label": "sec:structure",
+   "quantity": "smallest displacement in the random test",
+   "printed": "$10^{-6}\\le\\epsilon",
+   "value": 1e-06,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.mhv_share",
+   "label": "sec:efficiency",
+   "quantity": "share of MHV and anti-MHV events in the LHC-like sample",
+   "printed": "In the LHC-like sample 68\\% of the events are MHV",
+   "value": 0.680544,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.mhv_share",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.mhv_rmin",
+   "label": "sec:efficiency",
+   "quantity": "smallest r of the MHV events, LHC-like sample",
+   "printed": "lie in $[0.8889,",
+   "value": 0.8888888888889019,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.mhv_r_min",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.mhv_rmax",
+   "label": "sec:efficiency",
+   "quantity": "largest r of the MHV events, LHC-like sample",
+   "printed": "$[0.8889,1.0313]$",
+   "value": 1.031269783088095,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.mhv_r_max",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.rmax",
+   "label": "sec:efficiency",
+   "quantity": "the safe r_max for MHV events unweighted separately, SU(3)",
+   "printed": "$r_{\\max}=28/27=1.0370$",
+   "value": "28/27",
+   "status": "computer-assisted",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.accept_ceiling",
+   "label": "sec:efficiency",
+   "quantity": "acceptance rate of MHV events with r_max = 28/27, LHC-like sample",
+   "printed": "average rate of $0.861$",
+   "value": 0.860846285637101,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.accept_mhv_ceiling",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.accept_empirical",
+   "label": "sec:efficiency",
+   "quantity": "acceptance rate with the largest r of the sample, LHC-like sample",
+   "printed": "against $0.866$",
+   "value": 0.8656604663894992,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.accept_mhv_empirical",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.fixed_ceiling",
+   "label": "sec:efficiency",
+   "quantity": "acceptance rate with r_max = 28/27, fixed-energy sample",
+   "printed": "rates are $0.867$",
+   "value": 0.8673277850481664,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "fixed.accept_mhv_ceiling",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.fixed_empirical",
+   "label": "sec:efficiency",
+   "quantity": "acceptance rate with the largest r, fixed-energy sample",
+   "printed": "and $0.871$",
+   "value": 0.8714447573510644,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "fixed.accept_mhv_empirical",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.rmax_lhc",
+   "label": "sec:efficiency",
+   "quantity": "largest r over all helicities, LHC-like sample",
+   "printed": "$r$ reaches $1.0313$",
+   "value": 1.031269783088095,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.r_max",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.rmax_fixed",
+   "label": "sec:efficiency",
+   "quantity": "largest r over all helicities, fixed-energy sample",
+   "printed": "and $1.0324$ in the two samples",
+   "value": 1.0324171679681573,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "fixed.r_max",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.kk_bound",
+   "label": "sec:efficiency",
+   "quantity": "the KK bound used for all helicities",
+   "printed": "using $104/81$ instead",
+   "value": "104/81",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.drop",
+   "label": "sec:efficiency",
+   "quantity": "relative drop of the acceptance rate with 104/81, LHC-like sample",
+   "printed": "by about 20\\%",
+   "value": 0.1968,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.accept_all",
+   "label": "sec:efficiency",
+   "quantity": "acceptance rate of all events with the largest r, LHC-like sample",
+   "printed": "from $0.865$",
+   "value": 0.8654651885816167,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.accept_all_empirical",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.accept_kk",
+   "label": "sec:efficiency",
+   "quantity": "acceptance rate of all events with r_max = 104/81, LHC-like sample",
+   "printed": "to $0.695$",
+   "value": 0.6951420757808437,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.accept_all_kk",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "beyond.seven_min",
+   "label": "sec:beyond",
+   "quantity": "smallest Gamma_1/L found at seven points",
+   "printed": "$\\Gamma_1/L$ at seven points is $2.8\\times10^{-4}$",
+   "value": 0.00028,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "beyond.eight_g1",
+   "label": "sec:beyond",
+   "quantity": "smallest Gamma_1/L found at eight points",
+   "printed": "stay above $5.7\\times10^{-4}$",
+   "value": 0.00057,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "beyond.eight_g2",
+   "label": "sec:beyond",
+   "quantity": "smallest Gamma_2/L found at eight points",
+   "printed": "and $3.3\\times10^{-6}$",
+   "value": 3.3e-06,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "beyond.adversarial",
+   "label": "sec:beyond",
+   "quantity": "adversarial minimization of the partial sums does no better than zero, to",
+   "printed": "better than zero, to $10^{-16}$",
+   "value": 1e-16,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "beyond.random_high",
+   "label": "sec:beyond",
+   "quantity": "Gamma_k/L on random KK vectors, upper end of the range",
+   "printed": "between $-0.6$",
+   "value": -0.6,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "beyond.random_low",
+   "label": "sec:beyond",
+   "quantity": "Gamma_k/L on random KK vectors, lower end of the range",
+   "printed": "and $-1.2$",
+   "value": -1.2,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "beyond.sdp",
+   "label": "sec:beyond",
+   "quantity": "smallest eigenvalue t* of the seven-point SDP",
+   "printed": "$t^*=-3.8\\times10^{-3}$",
+   "value": -0.0038,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "beyond.sdp_lift",
+   "label": "sec:beyond",
+   "quantity": "the same with the lifted multipliers",
+   "printed": "$t^*=-2.8\\times10^{-4}$",
+   "value": -0.00028,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "generator.sijk",
+   "label": "app:generator",
+   "quantity": "threshold on min|s_ijk|/s for the Berends-Giele fallback",
+   "printed": "/\\hat s<10^{-5}$",
+   "value": 1e-05,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "generator.sij",
+   "label": "app:generator",
+   "quantity": "threshold on min|s_ij|/s for the Berends-Giele fallback",
+   "printed": "/\\hat s<10^{-6}$",
+   "value": 1e-06,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "generator.mg5_events",
+   "label": "app:generator",
+   "quantity": "events of the MG5_aMC comparison",
+   "printed": "On 20\\,000 events",
+   "value": 20000,
+   "status": "count",
+   "checked_by": "",
+   "source": {
+    "kind": "mg5",
+    "key": "events",
+    "file": "crosscheck/data/mg5_compare.npz and the fixed-energy sample (crosscheck/run_mg5.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.mg5_pairs",
+   "label": "app:generator",
+   "quantity": "non-vanishing (event, helicity) pairs of the comparison",
+   "printed": "over 999\\,868 non-vanishing",
+   "value": 999868,
+   "status": "count",
+   "checked_by": "",
+   "source": {
+    "kind": "mg5",
+    "key": "pairs",
+    "file": "crosscheck/data/mg5_compare.npz and the fixed-energy sample (crosscheck/run_mg5.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.mg5_median",
+   "label": "app:generator",
+   "quantity": "median relative deviation from MG5_aMC",
+   "printed": "deviation of $1.9\\times10^{-14}$",
+   "value": 1.9206858326015208e-14,
+   "status": "measured",
+   "checked_by": "",
+   "source": {
+    "kind": "mg5",
+    "key": "median",
+    "file": "crosscheck/data/mg5_compare.npz and the fixed-energy sample (crosscheck/run_mg5.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.mg5_max",
+   "label": "app:generator",
+   "quantity": "largest relative deviation from MG5_aMC",
+   "printed": "a maximum of $5.1\\times10^{-9}$",
+   "value": 5.052377405334596e-09,
+   "status": "measured",
+   "checked_by": "",
+   "source": {
+    "kind": "mg5",
+    "key": "max",
+    "file": "crosscheck/data/mg5_compare.npz and the fixed-energy sample (crosscheck/run_mg5.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.mg5_r",
+   "label": "app:generator",
+   "quantity": "largest deviation of r at the drawn helicity from MG5_aMC",
+   "printed": "At the drawn helicity of each event it reproduces the ratio $r$ to $1.4\\times10^{-13}$",
+   "value": 1.4366285938649526e-13,
+   "status": "measured",
+   "checked_by": "",
+   "source": {
+    "kind": "mg5",
+    "key": "r",
+    "file": "crosscheck/data/mg5_compare.npz and the fixed-energy sample (crosscheck/run_mg5.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.checks",
+   "label": "app:generator",
+   "quantity": "convention checks of the generator",
+   "printed": "All 32 checks pass",
+   "value": 32,
+   "status": "count",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "generator.checks_dev",
+   "label": "app:generator",
+   "quantity": "largest deviation of the exact convention checks",
+   "printed": "deviations below $2\\times10^{-10}$",
+   "value": 2e-10,
+   "status": "measured",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "generator.fixed_sij",
+   "label": "app:generator",
+   "quantity": "cut |s_ij| of the fixed-energy sample (GeV^2)",
+   "printed": "$|s_{ij}|>10^3$\\,GeV$^2$",
+   "value": 1000,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "generator.fixed_n",
+   "label": "app:generator",
+   "quantity": "events of the fixed-energy sample",
+   "printed": "The fixed-energy sample has 300\\,000 events",
+   "value": 300000,
+   "status": "count",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "fixed.n",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.lhc_dr",
+   "label": "app:generator",
+   "quantity": "Delta R cut of the LHC-like sample",
+   "printed": "and $\\Delta R>0.4$ (the cuts",
+   "value": 0.4,
+   "status": "parameter",
+   "checked_by": "",
+   "source": {
+    "kind": "meta",
+    "key": "dr_min",
+    "file": "crosscheck/data/lhc/lhc_meta.json (written by crosscheck/make_lhc_dataset.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.lhc_n",
+   "label": "app:generator",
+   "quantity": "events of the LHC-like sample",
+   "printed": "The sample has $10^6$ events",
+   "value": 1000000,
+   "status": "count",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.n",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.lhc_energy",
+   "label": "app:generator",
+   "quantity": "median partonic energy of the LHC-like sample (GeV)",
+   "printed": "Its median partonic energy is 480\\,GeV",
+   "value": 480.51297538064705,
+   "status": "measured",
+   "checked_by": "",
+   "source": {
+    "kind": "energy",
+    "key": "median",
+    "file": "the LHC-like sample: median of sqrt(x1 x2 S)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.lhc_mean",
+   "label": "app:generator",
+   "quantity": "mean r of the LHC-like sample",
+   "printed": "(mean 0.8925",
+   "value": 0.8925280972988611,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "lhc.r_mean",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.fixed_mean",
+   "label": "app:generator",
+   "quantity": "mean r of the fixed-energy sample",
+   "printed": "against 0.8996)",
+   "value": 0.899638314783253,
+   "status": "measured",
+   "checked_by": "C13.9",
+   "source": {
+    "kind": "sample",
+    "key": "fixed.r_mean",
+    "file": "crosscheck/data/sample_acceptance.json (written by crosscheck/sample_acceptance.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.theta_max",
+   "label": "app:generator",
+   "quantity": "largest ratio of the full weight to its MHV part, theta_max",
+   "printed": "$\\vartheta_{\\max}=2.903$",
+   "value": 2.9026121799363147,
+   "status": "measured",
+   "checked_by": "",
+   "source": {
+    "kind": "meta",
+    "key": "rho_max",
+    "file": "crosscheck/data/lhc/lhc_meta.json (written by crosscheck/make_lhc_dataset.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.over1",
+   "label": "app:generator",
+   "quantity": "events above the maximum of the first unweighting stage",
+   "printed": "recorded 74 events above",
+   "value": 74,
+   "status": "measured",
+   "checked_by": "",
+   "source": {
+    "kind": "meta",
+    "key": "overweight_stage1",
+    "file": "crosscheck/data/lhc/lhc_meta.json (written by crosscheck/make_lhc_dataset.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.over2",
+   "label": "app:generator",
+   "quantity": "events above theta_max",
+   "printed": "and 26 above",
+   "value": 26,
+   "status": "measured",
+   "checked_by": "",
+   "source": {
+    "kind": "meta",
+    "key": "overweight_stage2",
+    "file": "crosscheck/data/lhc/lhc_meta.json (written by crosscheck/make_lhc_dataset.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.accepted",
+   "label": "app:generator",
+   "quantity": "accepted events of the LHC-like run",
+   "printed": "among about $10^6$ accepted events",
+   "value": 1000000,
+   "status": "count",
+   "checked_by": "",
+   "source": {
+    "kind": "meta",
+    "key": "n",
+    "file": "crosscheck/data/lhc/lhc_meta.json (written by crosscheck/make_lhc_dataset.py)"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "generator.inexact",
+   "label": "app:generator",
+   "quantity": "fraction of events affected by the overweights, order of",
+   "printed": "of order $10^{-4}$",
+   "value": 0.0001,
+   "status": "measured",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "properties.boost",
+   "label": "app:properties",
+   "quantity": "boost of the Lorentz-invariance test",
+   "printed": "a boost with $|\\beta|=0.8$",
+   "value": 0.8,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "properties.limit_from",
+   "label": "app:properties",
+   "quantity": "deviation in the collinear limit at y = 1e-6",
+   "printed": "from $10^{-3}$ at $y=10^{-6}$",
+   "value": 0.001,
+   "status": "measured",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "properties.limit_to",
+   "label": "app:properties",
+   "quantity": "deviation in the collinear limit at y = 1e-10",
+   "printed": "to $10^{-5}$ at $y=10^{-10}$",
+   "value": 1e-05,
+   "status": "measured",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "properties.spurious_from",
+   "label": "app:properties",
+   "quantity": "distance to the spurious pole, from",
+   "printed": "a distance $10^{-6}$",
+   "value": 1e-06,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "properties.spurious_to",
+   "label": "app:properties",
+   "quantity": "distance to the spurious pole, to",
+   "printed": "to $10^{-9}$, against",
+   "value": 1e-09,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "properties.pole_factor",
+   "label": "app:properties",
+   "quantity": "factor a pole would produce over that range",
+   "printed": "against the factor $10^3$",
+   "value": 1000,
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "certificate.double",
+   "label": "app:certificate",
+   "quantity": "smallest excess on physical events, the double-precision limit",
+   "printed": "to $3\\times10^{-9}$, the precision",
+   "value": 3e-09,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "certificate.dictionary",
+   "label": "app:certificate",
+   "quantity": "accuracy of the dictionary between momentum and celestial variables",
+   "printed": "holds to $10^{-12}$",
+   "value": 1e-12,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "certificate.f0",
+   "label": "app:certificate",
+   "quantity": "polynomials in F^(0)",
+   "printed": "$|\\mathcal F^{(0)}|=131$",
+   "value": 131,
+   "status": "count",
+   "checked_by": "C15.10",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "certificate.f1",
+   "label": "app:certificate",
+   "quantity": "polynomials in F^(1)",
+   "printed": "$|\\mathcal F^{(1)}|=57$",
+   "value": 57,
+   "status": "count",
+   "checked_by": "C15.10",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "certificate.f2",
+   "label": "app:certificate",
+   "quantity": "polynomials in F^(2)",
+   "printed": "$|\\mathcal F^{(2)}|=29$",
+   "value": 29,
+   "status": "count",
+   "checked_by": "C15.10",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "certificate.monomials",
+   "label": "app:certificate",
+   "quantity": "standard monomials (points of the equality locus)",
+   "printed": "counts 30 standard monomials",
+   "value": 30,
+   "status": "computer-assisted",
+   "checked_by": "C15.10",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "sectors.terms",
+   "label": "app:sectors",
+   "quantity": "terms of N(w)",
+   "printed": "Each of its 4320 terms",
+   "value": 4320,
+   "status": "count",
+   "checked_by": "",
+   "source": {
+    "kind": "d2",
+    "key": "nnz_G1",
+    "file": "crosscheck/data/degree_two_pairing.json"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "sectors.coefficient_bound",
+   "label": "app:sectors",
+   "quantity": "bound on the sum of the absolute coefficients of N(w)",
+   "printed": "$4320\\cdot2^{27}<6\\times10^{11}$",
+   "value": "4320*2^27 = 579820584960 < 6*10^11",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "sectors.points",
+   "label": "app:sectors",
+   "quantity": "evaluation points of the degree-two proof",
+   "printed": "at the $10^5$ points",
+   "value": 100000,
+   "status": "count",
+   "checked_by": "",
+   "source": {
+    "kind": "d2",
+    "key": "points",
+    "file": "crosscheck/data/degree_two_pairing.json"
+   },
+   "kind": "value"
+  },
+  {
+   "id": "sectors.p1",
+   "label": "app:sectors",
+   "quantity": "first prime",
+   "printed": "$p_1=10^9+7$",
+   "value": "10^9+7",
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "sectors.p2",
+   "label": "app:sectors",
+   "quantity": "second prime",
+   "printed": "$p_2=998\\,244\\,353$",
+   "value": 998244353,
+   "status": "parameter",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "sectors.p1p2",
+   "label": "app:sectors",
+   "quantity": "lower bound of p1 p2",
+   "printed": "$p_1p_2>9\\times10^{17}$",
+   "value": 9e+17,
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "sectors.bound_again",
+   "label": "app:sectors",
+   "quantity": "the coefficient bound again",
+   "printed": "none exceeds $6\\times10^{11}$",
+   "value": 600000000000.0,
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "sectors.nmhv_ratio",
+   "label": "app:sectors",
+   "quantity": "largest value of the ratio of Eq. (G8) at the sampled 2 -> 4 points",
+   "printed": "points we sampled is $0.999$",
+   "value": 0.999,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "sectors.typical_low",
+   "label": "app:sectors",
+   "quantity": "typical size of the non-vanishing blocks for unit vectors in D = 5, 6, 10, from",
+   "printed": "typical values of $10^{-3}$",
+   "value": 0.001,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "sectors.typical_high",
+   "label": "app:sectors",
+   "quantity": "the same, to",
+   "printed": "to $10^{-2}$ for unit vectors",
+   "value": 0.01,
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "genus.d1_n4",
+   "label": "app:genus",
+   "quantity": "d_1(n)/N^2 for SU(3), four gluons",
+   "printed": "is $5/9$ for four gluons",
+   "value": "5/9",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "genus.d1_n5",
+   "label": "app:genus",
+   "quantity": "d_1(n)/N^2 for SU(3), five gluons",
+   "printed": "but $15/9$ for five",
+   "value": "15/9",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "genus.d1_n6",
+   "label": "app:genus",
+   "quantity": "d_1(n)/N^2 for SU(3), six gluons",
+   "printed": "and $35/9$ for six",
+   "value": "35/9",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kkderivation.dAdA",
+   "label": "sec:kkderivation",
+   "quantity": "contraction d_A^abcd d_A^abcd (normalization Tr T^a T^b = delta^ab)",
+   "printed": "d_A^{abcd}d_A^{abcd}=\\frac23N^2(N^2-1)(N^2+36)$",
+   "value": "2/3 N^2 (N^2-1) (N^2+36)",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "kkderivation.su2",
+   "label": "sec:kkderivation",
+   "quantity": "r at N = 2 in terms of Gamma_1/L",
+   "printed": "$r=\\frac34(1+\\frac14\\Gamma_1/L)$",
+   "value": "3/4 (1 + Gamma_1/(4L))",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "band.factor_su3",
+   "label": "eq:band",
+   "quantity": "largest factor 1 + 3/(2N^2) for SU(3)",
+   "printed": "which is $7/6$ for SU(3)",
+   "value": "7/6",
+   "status": "computer-assisted",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "attainment.L",
+   "label": "sec:attainment",
+   "quantity": "L at the octahedron",
+   "printed": "$L=\\frac14\\big(32+\\frac{48}2+\\frac{24}4+\\frac{16}8\\big)=16$",
+   "value": 16,
+   "status": "exact evaluation",
+   "checked_by": "C16",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "attainment.X",
+   "label": "sec:attainment",
+   "quantity": "X_h at the octahedron",
+   "printed": "so $X_h=12$",
+   "value": 12,
+   "status": "exact evaluation",
+   "checked_by": "C16",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "attainment.su3",
+   "label": "sec:attainment",
+   "quantity": "r_MHV at the octahedron, SU(3)",
+   "printed": "$r_{\\rm MHV}=\\frac89\\big(1+\\frac29\\cdot\\frac34\\big)=\\frac{28}{27}$",
+   "value": "28/27",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "attainment.classes",
+   "label": "sec:attainment",
+   "quantity": "Moebius classes of labelings of the octahedron",
+   "printed": "$720/24=30$ M\\\"obius classes",
+   "value": 30,
+   "status": "count",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.L_first",
+   "label": "sec:structure",
+   "quantity": "L_jl for the pairs of gluon 1",
+   "printed": "$L_{jl}=4(\\frac18+\\frac1{16}+\\frac1{32})=\\frac78$",
+   "value": "7/8",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.L_neighbors",
+   "label": "sec:structure",
+   "quantity": "L_jl for a pair of neighbors",
+   "printed": "$L_{jl}=\\frac68+\\frac4{16}+\\frac2{32}=\\frac{17}{16}$",
+   "value": "17/16",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.L_opposite",
+   "label": "sec:structure",
+   "quantity": "L_jl for a pair of opposite gluons",
+   "printed": "$L_{jl}=\\frac4{16}+\\frac8{32}=\\frac12$",
+   "value": "1/2",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.paths",
+   "label": "sec:structure",
+   "quantity": "|PT_sigma|^2 of the paths around the square, crossing it once and twice",
+   "printed": "with $|\\PT_\\sigma|^2=1/8$, eight cross it once, with $1/16$, and eight cross it twice, with $1/32$",
+   "value": "1/8, 1/16, 1/32",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.L_psi2",
+   "label": "sec:structure",
+   "quantity": "L of the component psi_2",
+   "printed": "$L(\\psi_2)=\\frac{41}2$",
+   "value": "41/2",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.L_delta1",
+   "label": "sec:structure",
+   "quantity": "L of the component delta_1",
+   "printed": "$L(\\delta_1)=\\frac72$",
+   "value": "7/2",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.L_family",
+   "label": "sec:structure",
+   "quantity": "L on the family, up to a common factor",
+   "printed": "$L\\propto16\\rho^6+\\frac{41}2\\rho^4+16\\rho^2+\\frac72$",
+   "value": "16 rho^6 + 41/2 rho^4 + 16 rho^2 + 7/2",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "genus.components",
+   "label": "app:genus",
+   "quantity": "genus components (H_0, H_1, H_2) at the octahedral events",
+   "printed": "$(L,\\frac12L,-\\frac32L)$",
+   "value": "(L, L/2, -3L/2)",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.curv_theta",
+   "label": "sec:structure",
+   "quantity": "coefficient of (pi-theta)^2 in X_h/L at the octahedron",
+   "printed": "$X_h/L=\\frac34-\\frac{315}{512}(\\pi-\\theta)^2",
+   "value": "-315/512",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.curv_t",
+   "label": "sec:structure",
+   "quantity": "coefficient of t^2 in X_h/L at the octahedron",
+   "printed": "$X_h/L=\\frac34-\\frac{165}{128}t^2",
+   "value": "-165/128",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.kk_only",
+   "label": "sec:efficiency",
+   "quantity": "guaranteed acceptance of MHV events with the KK bound alone",
+   "printed": "$(8/9)/(104/81)=9/13$",
+   "value": "9/13",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "efficiency.ceiling_only",
+   "label": "sec:efficiency",
+   "quantity": "guaranteed acceptance of MHV events unweighted separately, with the ceiling",
+   "printed": "$(8/9)/(28/27)=6/7$",
+   "value": "6/7",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "structure.above",
+   "label": "sec:structure",
+   "quantity": "Gamma_1/L above this value in about one sample in twenty",
+   "printed": "values above $\\frac32$",
+   "value": "3/2",
+   "status": "numerical",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "genus.allequal",
+   "label": "app:genus",
+   "quantity": "r of the all-equal vector, six gluons, SU(3)",
+   "printed": "$r=160/27\\approx5.9$",
+   "value": "160/27",
+   "status": "exact evaluation",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  },
+  {
+   "id": "interference.dAdA",
+   "label": "app:interference",
+   "quantity": "contraction d_A^abcd d_A^abcd again",
+   "printed": "d_A^{abcd}d_A^{abcd}=\\frac23N^2(N^2-1)(N^2+36)$",
+   "value": "2/3 N^2 (N^2-1) (N^2+36)",
+   "status": "proved",
+   "checked_by": "",
+   "source": null,
+   "kind": "value"
+  }
+ ],
+ "tables": {
+  "Table I": {
+   "label": "tab:spectra",
+   "caption": "Exact spectrum of $C_N/N^n$ on the Kleiss-Kuijf subspace. For each irreducible representation of $S_n$ the table lists its dimension, which is the multiplicity of the eigenvalue, the vector from which Sec.~\\ref{sec:kkderivation} derives it, with its $L$ and $|\\mathcal E|^2$, the ratio $\\Gamma_1/L$ of Eq.~\\eqref{eq:su2}, which holds for every $N$, and the eigenvalue $\\frac89(1+\\frac19\\Gamma_1/L)$ for SU(3).",
+   "header": [
+    "$n$",
+    "rep.",
+    "dim.",
+    "vector",
+    "$L$",
+    "$|\\mathcal E|^2$",
+    "$\\Gamma_1/L$",
+    "SU(3)"
+   ],
+   "rows": [
+    [
+     "4",
+     "$(2^2)$",
+     "2",
+     "$v$",
+     "12",
+     "36",
+     "0",
+     "$8/9$"
+    ],
+    [
+     "5",
+     "$(3,1^2)$",
+     "6",
+     "$v$",
+     "120",
+     "360",
+     "0",
+     "$8/9$"
+    ],
+    [
+     "6",
+     "$(3,1^3)$",
+     "10",
+     "",
+     "",
+     "0",
+     "$-4$",
+     "$40/81$"
+    ],
+    [
+     "",
+     "$(4,2)$",
+     "9",
+     "$v$",
+     "1680",
+     "7200",
+     "$12/7$",
+     "$200/189$"
+    ],
+    [
+     "",
+     "$(2^3)$",
+     "5",
+     "$u$",
+     "216",
+     "1296",
+     "$4$",
+     "$104/81$"
+    ],
+    [
+     "7",
+     "$(4,2,1)$",
+     "35",
+     "",
+     "",
+     "0",
+     "$-4$",
+     "$40/81$"
+    ],
+    [
+     "",
+     "$(3,2,1^2)$",
+     "35",
+     "",
+     "",
+     "0",
+     "$-4$",
+     "$40/81$"
+    ],
+    [
+     "",
+     "$(2^2,1^3)$",
+     "14",
+     "",
+     "",
+     "0",
+     "$-4$",
+     "$40/81$"
+    ],
+    [
+     "",
+     "$(5,1^2)$",
+     "15",
+     "$v$",
+     "30240",
+     "201600",
+     "$44/9$",
+     "$1000/729$"
+    ],
+    [
+     "",
+     "$(3^2,1)$",
+     "21",
+     "$w$",
+     "2592",
+     "25920",
+     "$28/3$",
+     "$440/243$"
+    ]
+   ]
+  },
+  "Table II": {
+   "label": "tab:octahedron",
+   "caption": "The five classes of orderings at the octahedron $z=(0,1,i,-1,-i,\\infty)$, with $\\PT_\\sigma=1/\\prod_{m=1}^{6}\\ang{\\zeta_{\\sigma_m}\\zeta_{\\sigma_{m+1}}}$, $\\zeta_q=(z_q,1)$ for $q=1,\\dots,5$ and $\\zeta_6=(1,0)$. For one ordering $\\sigma$ of each class the table lists the number of orderings in the class, the number $\\ell$ of back-to-back pairs adjacent in $\\sigma$, the values $4\\PT_\\sigma$ and $4\\PT_{\\sigma\\pi_i}$, $i=1,2,3$, with $\\pi_i$ as in Eq.~\\eqref{eq:Xh}, and the real part of $S_\\sigma=16\\sum_{i=1}^{3}\\overline{\\PT_\\sigma}\\PT_{\\sigma\\pi_i}$.",
+   "header": [
+    "$\\sigma$",
+    "orderings",
+    "$\\ell$",
+    "$4\\PT_\\sigma$",
+    "$4\\PT_{\\sigma\\pi_i}$, $i=1,2,3$",
+    "${\\rm Re}\\,S_\\sigma$"
+   ],
+   "rows": [
+    [
+     "$(1,2,3,6,4,5)$",
+     "8",
+     "0",
+     "$2$",
+     "$1$, $1$, $1$",
+     "$6$"
+    ],
+    [
+     "$(1,2,3,4,6,5)$",
+     "24",
+     "0",
+     "$2i$",
+     "$2i$, $\\frac{1+i}2$, $\\frac{1+i}2$",
+     "$6$"
+    ],
+    [
+     "$(1,2,3,4,5,6)$",
+     "48",
+     "1",
+     "$-1-i$",
+     "$-1+i$, $1$, $-1+i$",
+     "$-1$"
+    ],
+    [
+     "$(1,2,3,5,4,6)$",
+     "24",
+     "2",
+     "$1$",
+     "$-1+i$, $2$, $-1-i$",
+     "$0$"
+    ],
+    [
+     "$(1,2,4,3,5,6)$",
+     "16",
+     "3",
+     "$\\frac{1+i}2$",
+     "$2i$, $2i$, $2i$",
+     "$3$"
+    ]
+   ]
+  },
+  "Table III": {
+   "label": "tab:properties",
+   "caption": "Analytic properties of the generator's amplitudes: largest relative deviation over the tested points. Closed form: Parke-Taylor (MHV) and RSV (NMHV) at six points, against Berends-Giele recursion for all helicities and orderings. The large-$z$ falloff is the log-slope per decade, measured before double-precision round-off sets in near $|z|\\sim10^7$. The collinear and soft limits are approached with $y=10^{-10}$ and $\\delta=10^{-7}$. Ward identity, little group and helicity rules use $n=4$-7 (MHV) and $n=6,7$ (NMHV).",
+   "header": [
+    "",
+    "MHV",
+    "NMHV"
+   ],
+   "rows": [
+    [
+     "closed form $=$ Berends-Giele, all helicities $\\times$ 120 orderings",
+     "$3.4\\times10^{-14}$",
+     "$1.2\\times10^{-12}$"
+    ],
+    [
+     "Lorentz invariance of $|A|$ (boost and rotation)",
+     "$6.2\\times10^{-11}$",
+     "$3.8\\times10^{-10}$"
+    ],
+    [
+     "little-group covariance, $A\\to\\prod_{i=1}^nt_i^{-2h_i}A$",
+     "$2.4\\times10^{-11}$",
+     "$1.4\\times10^{-11}$"
+    ],
+    [
+     "mass dimension $4-n$",
+     "$9.5\\times10^{-12}$",
+     "$2.4\\times10^{-11}$"
+    ],
+    [
+     "Bose symmetry",
+     "$1.6\\times10^{-14}$",
+     "$1.5\\times10^{-11}$"
+    ],
+    [
+     "Ward identity, $\\epsilon_i\\to p_i$",
+     "$6.1\\times10^{-13}$",
+     "$8.4\\times10^{-14}$"
+    ],
+    [
+     "helicity selection rules [$A(\\pm\\,+\\cdots+)=0$]",
+     "$2.1\\times10^{-14}$",
+     "-"
+    ],
+    [
+     "reference-spinor independence; cyclicity, reflection, U(1), KK, BCJ",
+     "\\multicolumn{2}{c}{$\\le4.0\\times10^{-14}$ (all helicities)}"
+    ],
+    [
+     "BCFW: large-$z$ falloff $1/z$ (exponent)",
+     "$2.0\\times10^{-4}$",
+     "$1.6\\times10^{-4}$"
+    ],
+    [
+     "BCFW: no boundary term",
+     "$5.9\\times10^{-14}$",
+     "$4.7\\times10^{-13}$"
+    ],
+    [
+     "BCFW: $A(0)=-\\sum_{\\rm poles}$ residues",
+     "$2.1\\times10^{-14}$ (1 pole)",
+     "$4.7\\times10^{-10}$ (2-4 poles)"
+    ],
+    [
+     "BCFW: residues $=$ products of lower-point amplitudes",
+     "$1.6\\times10^{-14}$",
+     "$1.7\\times10^{-10}$"
+    ],
+    [
+     "no multi-particle poles (MHV) / no spurious pole (NMHV)",
+     "finite",
+     "$2.7\\times10^{-5}$"
+    ],
+    [
+     "collinear splitting, $\\mathrm{Split}_-(x,a^+,b^+)$",
+     "$9.9\\times10^{-6}$",
+     "$1.1\\times10^{-5}$"
+    ],
+    [
+     "leading soft factor $S_+$",
+     "$4.5\\times10^{-7}$",
+     "$1.8\\times10^{-6}$"
+    ],
+    [
+     "parity (conjugate helicity sector)",
+     "\\multicolumn{2}{c}{$4.8\\times10^{-11}$}"
+    ]
+   ]
+  }
+ },
+ "not_results": [
+  {
+   "printed": "1/2",
+   "context": "with \\(T^0=N^{-1/2}\\mathbf 1\\)",
+   "reason": "exponent in a definition"
+  },
+  {
+   "printed": "1/2",
+   "context": "then $t_\\sigma=N^{-1/2}t_{\\sigma\\setminus j}$",
+   "reason": "exponent in a definition"
+  },
+  {
+   "printed": "8/9",
+   "context": "All thresholds quoted below ($8/9$, $40/81$, \\dots)",
+   "reason": "named as examples; the results are listed elsewhere"
+  },
+  {
+   "printed": "40/81",
+   "context": "All thresholds quoted below ($8/9$, $40/81$, \\dots)",
+   "reason": "named as examples; the results are listed elsewhere"
+  },
+  {
+   "printed": "8/9",
+   "context": "(c) $r-8/9$ on the",
+   "reason": "quantity plotted in Fig. 1(c)"
+  },
+  {
+   "printed": "10^6",
+   "context": "(c) $r-8/9$ on the $10^6$ events",
+   "reason": "size of the LHC-like sample, listed under bcj.lhc_events"
+  },
+  {
+   "printed": "80.4",
+   "context": "Fig.~80.4",
+   "reason": "figure number in a textbook"
+  },
+  {
+   "printed": "10^{-1/2}",
+   "context": "\\epsilon\\le10^{-1/2}$",
+   "reason": "largest displacement in the random test (the smallest is structure.eps_low)"
+  },
+  {
+   "printed": "1/2",
+   "context": "$a=0,\\dots,N^2-1$ and $T^0=N^{-1/2}\\mathbf 1$",
+   "reason": "exponent in a definition"
+  },
+  {
+   "printed": "\\frac12",
+   "context": "a loop of three lines gives $\\frac12C_A$ times a vertex",
+   "reason": "coefficient in a color rule"
+  },
+  {
+   "printed": "\\tfrac12",
+   "context": "=-\\tfrac12C_A\\ang{",
+   "reason": "coefficient in a color identity"
+  },
+  {
+   "printed": "\\frac12",
+   "context": "the triple product with $\\frac12C_A=N$",
+   "reason": "coefficient in a color identity"
+  },
+  {
+   "printed": "\\frac13",
+   "context": "$\\mathbf T_i\\cdot\\mathbf T_j=-\\frac13C_A$",
+   "reason": "coefficient in a color identity"
+  },
+  {
+   "printed": "\\frac1{16}",
+   "context": "the determinant is $\\frac1{16}(\\kappa_2",
+   "reason": "coefficient of a determinant"
+  },
+  {
+   "printed": "\\tfrac12",
+   "context": "reads $p_i=\\tfrac12{\\rm sgn}(E_i)|t_i|^2M_0Z_i$",
+   "reason": "coefficient in the momentum dictionary"
+  },
+  {
+   "printed": "\\tfrac12",
+   "context": "the four factors $\\tfrac12{\\rm sgn}(E_q)|t_q|^2$",
+   "reason": "coefficient in the momentum dictionary"
+  },
+  {
+   "printed": "1/64",
+   "context": "$(-2i)^{-6}=-1/64$ and $(-2i)^{-4}=1/16$",
+   "reason": "arithmetic step"
+  },
+  {
+   "printed": "1/16",
+   "context": "$(-2i)^{-6}=-1/64$ and $(-2i)^{-4}=1/16$",
+   "reason": "arithmetic step"
+  },
+  {
+   "printed": "\\frac14",
+   "context": "an odd square acquires $(-2i)^{-2}=-\\frac14$",
+   "reason": "arithmetic step"
+  },
+  {
+   "printed": "\\frac12",
+   "context": "with $X'=\\frac12\\sum_{",
+   "reason": "coefficient in a definition"
+  },
+  {
+   "printed": "\\frac32",
+   "context": "$|\\mathcal E|^2=3L+\\frac32X_h$",
+   "reason": "coefficient in Eq. (21) restated"
+  },
+  {
+   "printed": "\\frac14",
+   "context": "Each component therefore has squared length $\\frac14$",
+   "reason": "step in the Hessian computation"
+  },
+  {
+   "printed": "\\frac14",
+   "context": "on the displacement is $\\frac14(\\lambda_s+\\lambda_b)$",
+   "reason": "coefficient of a formula"
+  },
+  {
+   "printed": "1/2",
+   "context": "by $20$, $-5$ or $1/2$",
+   "reason": "test values replacing one entry"
+  }
+ ]
+}

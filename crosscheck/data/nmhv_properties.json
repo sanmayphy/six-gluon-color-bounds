@@ -1,0 +1,67 @@
+{
+ "generator RSV closed form = Berends-Giele, 20 NMHV helicities x 120 orderings": {
+  "max_deviation": 1.2033564585531633e-12,
+  "tol": 1e-09,
+  "pass_": true
+ },
+ "RSV: Lorentz invariance of |A| (boost |beta| = 0.8 and rotation)": {
+  "max_deviation": 3.783926505462887e-10,
+  "tol": 1e-08,
+  "pass_": true
+ },
+ "RSV: mass dimension 4 - n": {
+  "max_deviation": 2.414357602731343e-11,
+  "tol": 1e-08,
+  "pass_": true
+ },
+ "RSV: Bose symmetry, relabelling momenta permutes orderings and helicities": {
+  "max_deviation": 1.45417011765403e-11,
+  "tol": 1e-08,
+  "pass_": true
+ },
+ "Ward identity: eps_i -> p_i gives 0 for NMHV helicities (n = 6, 7)": {
+  "max_deviation": 8.35563264135227e-14,
+  "tol": 1e-12,
+  "pass_": true
+ },
+ "little-group covariance A -> t^(-2h) A, complex t (n = 6, 7)": {
+  "max_deviation": 1.3873156719867526e-11,
+  "tol": 1e-10,
+  "pass_": true
+ },
+ "BCFW [n1> (1-, n-): large-z falloff A(z) ~ 1/z (exponent)": {
+  "max_deviation": 0.00015729508445727625,
+  "tol": 0.001,
+  "pass_": true
+ },
+ "BCFW: no boundary term (large contour)": {
+  "max_deviation": 4.732765904346399e-13,
+  "tol": 1e-08,
+  "pass_": true
+ },
+ "BCFW: A(0) = -sum of residues at z_i = P_i^2/<n|P_i|1] (2-4 poles)": {
+  "max_deviation": 4.737584487730285e-10,
+  "tol": 1e-08,
+  "pass_": true
+ },
+ "BCFW: every residue = -z_P sum_h A_L (i/P^2) A_R, |.| (BG sub-amplitudes)": {
+  "max_deviation": 1.7490120463037329e-10,
+  "tol": 1e-06,
+  "pass_": true
+ },
+ "no spurious poles: |A(1-2-3-4+5+6+)| constant approaching <5|1+6|2] = 0 (delta 1e-6 -> 1e-9)": {
+  "max_deviation": 2.7241402911659662e-05,
+  "tol": 0.001,
+  "pass_": true
+ },
+ "collinear: |A_6(1-2-3-4+a+b+)| -> |Split_-(x,a+,b+)| |A_5(1-2-3-4+P+)|, y = 1e-10": {
+  "max_deviation": 1.0591899062051269e-05,
+  "tol": 0.0001,
+  "pass_": true
+ },
+ "soft: A_6(.., q+) -> S+ A_5 for NMHV parents, delta = 1e-7": {
+  "max_deviation": 1.7959081875915835e-06,
+  "tol": 1e-05,
+  "pass_": true
+ }
+}
