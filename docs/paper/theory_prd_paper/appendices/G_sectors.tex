@@ -92,21 +92,20 @@ $\sum_{g=0}^{2}H_g(u,v)=(\sum_{\sigma\in\mathcal O_6}u_\sigma)(\sum_{\tau\in\mat
 Parke-Taylor vectors by U(1) decoupling. Hence $H_2=-\Gamma_1^{\rm hol}$, and Eq.~\eqref{eq:degtwo} is equivalent to
 $\Gamma_1^{\rm hol}(\PT(w^2),\PT(w))=0$. Multiplying by $D(w)=\prod_{1\le a<b\le6}(w_a-w_b)^2(w_a+w_b)$ gives
 \begin{equation}
-N(w)=D(w)\sum_{\substack{\sigma,\tau\in\mathcal O_6\\ c(\hat\sigma\hat\tau^{-1})\ge4}}\PT_\sigma(w^2)\,\PT_\tau(w).
+\Psi(w)=D(w)\sum_{\substack{\sigma,\tau\in\mathcal O_6\\ c(\hat\sigma\hat\tau^{-1})\ge4}}\PT_\sigma(w^2)\,\PT_\tau(w).
 \label{eq:degtwopoly}
 \end{equation}
 Each of its 4320 terms is plus or minus a product of 27 linear forms $w_a\pm w_b$. Of the 45 linear forms in $D$, the six
 factors $w_a^2-w_b^2$ of $\PT_\sigma(w^2)$ cancel twelve and the six factors of $\PT_\tau(w)$ cancel six, and at most nine of
-the remaining 27 contain a given $w_a$. $N$ is therefore a polynomial with integer coefficients, homogeneous of degree 27
+the remaining 27 contain a given $w_a$. $\Psi$ is therefore a polynomial with integer coefficients, homogeneous of degree 27
 and of degree at most nine in each variable, and the absolute values of its coefficients add up to at most
 $4320\cdot2^{27}<6\times10^{11}$. By homogeneity we may set $w_1=1$. We evaluated the sum in Eq.~\eqref{eq:degtwopoly} at the
 $10^5$ points with $w_a\in\{a,a+5,\dots,a+45\}$ for $a=2,\dots,6$, in exact arithmetic modulo the primes $p_1=10^9+7$ and
 $p_2=998\,244\,353$. These five sets are disjoint and positive, so $D(w)\ne0$ at every point, also modulo either prime, and
-the sum vanishes at all of them. Modulo each prime, $N$ is then a polynomial of degree at most nine in each of five
+the sum vanishes at all of them. Modulo each prime, $\Psi$ is then a polynomial of degree at most nine in each of five
 variables that vanishes on a product of ten-element sets, and by the induction on the number of variables of
-Sec.~\ref{sec:floor} it is the zero polynomial. Every coefficient of $N$ is therefore divisible by $p_1p_2>9\times10^{17}$,
-and since none exceeds $6\times10^{11}$ in size, $N=0$. The computation takes 15~s, and an independent implementation
-repeats it.
+Sec.~\ref{sec:floor} it is the zero polynomial. Every coefficient of $\Psi$ is therefore divisible by $p_1p_2>9\times10^{17}$,
+and since none exceeds $6\times10^{11}$ in size, $\Psi=0$. An independent implementation repeats the computation.
 
 The proof shows why the identity is special to degree two and to six points. In each case the double poles at $x=w_k$ cancel
 as long as the identity holds with one gluon less, and the simple poles there cancel by relabeling. What decides is how many

@@ -17,7 +17,7 @@ $s_{ij}=2p_i\cdot p_j=\ang{ij}[ji]$. An incoming leg is continued as $|{-p}\rang
 only through overall phases, which cancel in every color sum below. The gluon polarizations and the color-ordered Feynman rules
 enter only the numerical evaluation of the amplitudes. They are given in App.~\ref{app:generator}, with the tests of our code
 against Ref.~\cite{Badger:2023eqz}. Couplings are absorbed into the color-ordered amplitudes. Every $n$-gluon tree amplitude
-carries the factor $g_s^{n-2}$, where $g_s$ is the strong coupling, so it cancels in $r$ and in every color sum below.
+carries the factor $g_s^{n-2}$, where $g_s$ is the strong coupling, so it cancels in $r$ and factors out of every color sum below.
 
 \subsection{Color algebra and the ratio $r$}
 \label{sec:colour}
@@ -70,7 +70,7 @@ normalization of leading color,
 \label{eq:r}
 \end{equation}
 AmpliCol~\cite{Frederix:2026ejl} uses the same normalization, with the gluon leading-color factor $N_c^n\delta_{\sigma\tau}$. With
-AmpliCol's own trace algebra, as implemented in pyAmpliCol~\cite{Frederix:2026lml} (commit \texttt{de667a9}), we checked that its
+AmpliCol's own trace algebra, as implemented in pyAmpliCol~\cite{Frederix:2026lml}, we checked that its
 full-color matrix agrees with ours entry by entry for $n=4,5,6$. The $r$ of this paper is therefore exactly AmpliCol's
 reweighting factor for gluons. The earlier convention of Ref.~\cite{Frederix:2024uvy} uses the SU($N$) diagonal instead,
 $|\mathcal M_\LC|^2=\sum_{\sigma\in\mathcal O_n}C^{{\rm SU}(N)}_{\sigma\sigma}|A_\sigma|^2$. That diagonal is also constant, so
@@ -112,7 +112,9 @@ Let us define the Parke-Taylor factors of the celestial coordinates,
 \end{aligned}
 \label{eq:PT}
 \end{equation}
-Here \(z=\{ z_{\sigma_1} \ldots z_{\sigma_n}\} \) denotes the celestial coordinates of the \(n\) gluon momenta, collectively.
+Here $z=(z_1,\dots,z_n)$ denotes the celestial coordinates of the $n$ gluons. With the measure on the
+moduli space of $n$ points, $\PT_\sigma$ is the canonical form of the region in which real points are ordered as in $\sigma$, a
+positive geometry~\cite{Arkani-Hamed:2017tmz,Arkani-Hamed:2017mur}.
 The MHV amplitude with negative-helicity gluons $a$ and $b$ is~\cite{Parke:1986gb}
 \begin{equation}
 \begin{aligned}
@@ -140,8 +142,8 @@ expansion~\cite{tHooft:1973alw,Coleman:1985rnk,Manohar:1998xv,Moshe:2003xn,Sredn
 $\sigma$ to the conjugate trace of $\tau$ gives a closed orientable surface. It is made of two polygons, one for each trace,
 with one side for each gluon. Each side of one polygon is glued to the side of the same gluon in the other, and the corners
 join up into one vertex for each color loop. The surface has two faces, $n$ edges and $c(\hat\sigma\hat\tau^{-1})$
-vertices, so its Euler characteristic is $c(\hat\sigma\hat\tau^{-1})-n+2=2-2g$, where \(g\) is the genus of the closed 
-surface \cite{tHooft:1973alw}. The number of color loops therefore fixes
+vertices, so its Euler characteristic is $c(\hat\sigma\hat\tau^{-1})-n+2=2-2g$, where $g$ is the genus of the closed
+surface~\cite{tHooft:1973alw}. The number of color loops therefore fixes
 the genus $g$, through $c(\hat\sigma\hat\tau^{-1})=n-2g$. This number always has the parity of $n$, since both $\hat\sigma$
 and $\hat\tau$ are $n$-cycles, and it is at least one, so the genus never exceeds $g_{\max}=\lfloor(n-1)/2\rfloor$. Every
 ordering reaches this bound with its reverse. Appendix~\ref{app:genus} draws the same count in 't~Hooft's double-line notation
@@ -155,14 +157,12 @@ H_g=\sum_{\substack{\sigma,\tau\in\mathcal O_n\\ c(\hat\sigma\hat\tau^{-1})=n-2g
 \label{eq:Hg}
 \end{equation}
 so that $A^\dagger C_NA=\sum_{g=0}^{g_{\max}}N^{n-2g}H_g$. The planar term ($g=0$) is
-$H_0= A^\dagger A \equiv L$, and the non-planar terms are given by 
-
+$H_0= A^\dagger A \equiv L$, and the non-planar terms are given by
 \begin{equation*}
 \begin{gathered}
 H_g=2\!\!\sum_{\substack{\{\sigma,\tau\}\subset\mathcal O_n\\ c(\hat\sigma\hat\tau^{-1})=n-2g}}\!\!{\rm Re}\big(\overline{A_\sigma}\,A_\tau\big)\qquad(g\ge1) \,.
 \end{gathered}
 \end{equation*}
-
 The summation runs over the
 ${(n-1)!\,d_g(n)/2}$ unordered pairs at genus $g$: each of the $(n-1)!$ rows of the color matrix~\eqref{eq:CN} has $d_g(n)$
 entries equal to $N^{n-2g}$, one for each ordering $\tau$ that forms a genus-$g$ pair with the ordering $\sigma$ of that row,
@@ -188,7 +188,7 @@ r=\Big(1-\frac1{N^2}\Big)\Big(1+\sum_{k=1}^{g_{\max}-1}N^{-2k}\,\frac{\Gamma_k}{
 \label{eq:partial}
 \end{equation}
 exactly, for every $N$. The leading-color value $1-N^{-2}$ is thus corrected by the partial genus sums $\Gamma_k$, and the
-question of a floor is whether these are non-negative. Without complex conjugation the answer is known: for MHV amplitudes
+question of a floor is whether these are non-negative. Without complex conjugation the answer is simple: for MHV amplitudes
 every unconjugated partial sum with $k\ge1$ vanishes (Sec.~\ref{sec:holo}).
 
 The number of partial sums that enter depends on the parity of $n$. For even $n$ the sum in Eq.~\eqref{eq:partial} stops at

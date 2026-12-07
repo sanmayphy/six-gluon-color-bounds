@@ -23,8 +23,7 @@ destructive interference at six points, $\Gamma_1\ge0$, but not at seven (Sec.~\
 formula, finally, fixes MHV amplitudes completely. In the color sum without complex conjugation the deviation then
 vanishes. It is therefore due to the relative phases of the color-ordered amplitudes, and it is absent in planar events,
 where these are relatively real (Sec.~\ref{sec:identities}). At six points the phases make the interference constructive,
-$0\le\Gamma_1/L\le\frac32$ (Secs.~\ref{sec:floor} and \ref{sec:ceiling}), and Sec.~\ref{sec:beyond} asks whether this
-persists beyond.
+$0\le\Gamma_1/L\le\frac32$ (Secs.~\ref{sec:floor} and \ref{sec:ceiling}), and Sec.~\ref{sec:beyond} asks whether this persists beyond six points.
 
 The applications use these ranges, whose upper end is a safe maximum weight in event generation
 (Sec.~\ref{sec:efficiency}). For helicities other than MHV and anti-MHV the bounds of this section are the only ones. The
@@ -88,7 +87,7 @@ $(3^2,1^2)$, occur twice, and the spectrum is no longer rational.
 \subsection{Derivation of the spectrum}
 \label{sec:kkderivation}
 
-The numbers in Table~\ref{tab:spectra} can also be derived manually. We first read the vectors of the KK subspace as color
+The numbers in Table~\ref{tab:spectra} can also be derived by hand. We first read the vectors of the KK subspace as color
 factors. The color factor of a cubic diagram has a structure constant $i\sqrt2f^{abc}=\Tr([T^a,T^b]T^c)$ at each of its $n-2$
 vertices, so it is a trace of nested commutators. Expanding the commutators gives a combination
 $\sum_{\sigma\in\mathcal O_n}A_\sigma t_\sigma$ of traces, and we call $A$ the vector of the diagram. For the half-ladders
@@ -113,8 +112,7 @@ The color sum of two different cubic diagrams is, up to a sign, the color factor
 joining their external lines. This diagram has $2(n-2)$ vertices, and all its lines are in the adjoint representation. As
 usual, its color factor is evaluated by removing the smallest loop again and again~\cite{vanRitbergen:1998pn}. A loop of two
 lines gives a factor $C_A=2N$, and a loop of three lines gives $\frac12C_A$ times a vertex. In a loop of four lines, the trace of four adjoint
-generators, exchanging two neighboring generators costs a commutator, which leaves a loop of three lines. Such a loop is
-therefore the symmetrized trace $d_A^{abcd}$, plus tree diagrams with a factor $C_A$. A loop of five lines changes sign when
+generators, exchanging two neighboring generators costs a commutator, which leaves a loop of three lines. A loop of four lines is therefore the symmetrized trace $d_A^{abcd}$, plus tree diagrams with a factor $C_A$. A loop of five lines changes sign when
 its direction is reversed, and the same exchanges restore the old direction, so it reduces to loops of four lines. Diagrams
 in which every loop has at least six lines need 14 vertices (Table~2 of Ref.~\cite{vanRitbergen:1998pn}) and do not occur up
 to seven points.
@@ -133,11 +131,11 @@ A^\dagger C_NA=(N^2-1)\big(N^{n-2}L+N^{n-4}\Gamma_1\big),
 \label{eq:quartic}
 \end{equation}
 and $r=(1-N^{-2})(1+N^{-2}\Gamma_1/L)$, where $\Gamma_1$ comes from the quartic Casimir alone. In the partial-sum
-formula~\eqref{eq:partial} the top-genus form vanishes at seven points. Appendix~\ref{app:interference} proves that the
-top-genus form $-H_{(n-1)/2}$ vanishes on the KK subspace for every odd $n\ge5$, so that the sum in Eq.~\eqref{eq:partial}
+formula~\eqref{eq:partial} the top-genus form vanishes at seven points. Appendix~\ref{app:interference} proves that the top-genus form $H_{(n-1)/2}$ vanishes on the KK subspace for every odd $n\ge5$, so that the sum in Eq.~\eqref{eq:partial}
 then stops at $k=(n-5)/2$. At five points App.~\ref{app:fivepoint} derives this also from the pairing identity of
 Sec.~\ref{sec:pairing}. At seven points we have confirmed it in exact integer arithmetic as a check: with $K$ of size
-$720\times120$, the $120\times120$ matrix $K^TM_{H_3}K$ vanishes identically.
+$720\times120$, the $120\times120$ matrix $K^TM_{H_3}K$, with $M_{H_3}$ the 0/1
+matrix of $H_3$, vanishes identically.
 
 In Eq.~\eqref{eq:quartic} $L$ and $\Gamma_1$ do not depend on $N$, so $\Gamma_1/L$ can be computed for SU(2). There $T^a=\sigma^a/\sqrt2$ with the
 Pauli matrices $\sigma^a$, the structure constants are $f^{abc}=\epsilon^{abc}$, and commutators become cross products.
@@ -157,9 +155,8 @@ $\mathcal E=0$.
 The dimension of this eigenspace follows from counting the functions $\mathcal E$. There are as many independent functions
 that are linear in each of $n$ vectors and invariant under rotations as there are ways to couple $n$ unit spins to spin zero,
 namely 15 for six vectors and 36 for seven, as we find by adding one spin after another. Relabeling the gluons permutes
-their arguments, so they form a representation of $S_n$. The Young diagram of a function can be read off when it is a product
-of determinants. Each determinant of two or three of the vectors is a column of two or three boxes, and each vector outside
-the determinants is a column of one box~\cite{Fulton:2004uyc}. In this way the functions of the vectors below belong to
+their arguments, so they form a representation of $S_n$. The Young diagram of a function can be read off when it is a product of cross and triple products. Each cross product of two of the vectors or triple
+product of three is a column of two or three boxes, and each vector outside these products is a column of one box~\cite{Fulton:2004uyc}. In this way the functions of the vectors below belong to
 $(4,2)$ and $(2^3)$, of dimensions 9 and 5, and to $(5,1^2)$ and $(3^2,1)$, of dimensions 15 and 21, as the hook-length
 formula gives. At six points the sum of the 15 products of three scalar products belongs to $(6)$, of dimension 1. Since
 $1+9+5=15$ and $15+21=36$, there are no other functions. No KK vector gives $(6)$, whose functions are symmetric in all

@@ -78,7 +78,7 @@ def opening_VB():
         r"(?:By|Following) Eq\.~\\eqref\{(?P<ref>[^{}]+)\}(?: from the previous (?P<unit>section|subsection))?, "
         r"proving the floor \$(?P<floor>[^$]+)\$ means proving \$(?P<pos>[^$]+)\$, "
         r"and finding where it is reached means finding the zeros of \$(?P<zero>[^$]+)\$\. Both are controlled by the "
-        r"parity-odd invariants of the six momenta\. For two distinct gluons \$i\$ and \$j\$, let \$k<l<m<n\$ be the four "
+        r"parity-odd invariants of the six momenta\. For two distinct gluons \$i\$ and \$j\$, let \$k_1<k_2<k_3<k_4\$ be the four "
         r"\\emph\{other\} gluons\. We define the \$\\varepsilon\$-invariant of their momenta, ",
         body[:body.index("\\begin{equation}")])
     if not m:
@@ -188,18 +188,20 @@ def eq42(p):
     def sign(perm):
         return (-1) ** sum(a > b for x, a in enumerate(perm) for b in perm[x + 1:])
 
-    d = re.fullmatch(r"\\varepsilon_\{ij\}=\{\\rmsgn\}\((?P<perm>[a-z](?:,[a-z]){5})\)"
-                     r"\\varepsilon\(p_(?P<a>[a-z]),p_(?P<b>[a-z]),p_(?P<c>[a-z]),p_(?P<d>[a-z])\),", strip_layout(raw("eq:epsij")))
+    lab = r"[a-z](?:_[1-4])?"                         # a gluon label: a letter, or k_1, ..., k_4 (since 7 Dec 2026)
+    d = re.fullmatch(rf"\\varepsilon_\{{ij\}}=\{{\\rmsgn\}}\((?P<perm>{lab}(?:,{lab}){{5}})\)"
+                     rf"\\varepsilon\(p_\{{?(?P<a>{lab})\}}?,p_\{{?(?P<b>{lab})\}}?,p_\{{?(?P<c>{lab})\}}?,p_\{{?(?P<d>{lab})\}}?\),",
+                     strip_layout(raw("eq:epsij")))
     if not d:
         return False, "Eq. (42) is not a permutation sign times the invariant of four momenta"
     # since 6 December 2026 the four other gluons are named before the display, in the lead-in, and not after it
-    o = re.search(r"For two distinct gluons \$i\$ and \$j\$, let \$(?P<order>[a-z](?:<[a-z]){3})\$ be the four \\emph\{other\} gluons\. "
-                  r"We define the \$\\varepsilon\$-invariant of their momenta, \\begin\{equation\}", text)
+    o = re.search(rf"For two distinct gluons \$i\$ and \$j\$, let \$(?P<order>{lab}(?:<{lab}){{3}})\$ be the four \\emph\{{other\}} gluons\. "
+                  rf"We define the \$\\varepsilon\$-invariant of their momenta, \\begin\{{equation\}}", text)
     if not o or not 0 < text.index("\\label{eq:epsij}") - o.end() < 120:
         return False, "the four other gluons are not named right before Eq. (42)"
     t = re.match(r"\\label\{eq:epsij\} \\end\{equation\} where "
-                 r"\$\{\\rm sgn\}\((?P<perm>[a-z](?:,[a-z]){5})\)\$ is the sign of the permutation "
-                 r"\$\((?P<perm2>[a-z](?:,[a-z]){5})\)\$ of \$\(1,\\dots,6\)\$\. Exchanging \$i\$ and \$j\$ exchanges two "
+                 rf"\$\{{\\rm sgn\}}\((?P<perm>{lab}(?:,{lab}){{5}})\)\$ is the sign of the permutation "
+                 rf"\$\((?P<perm2>{lab}(?:,{lab}){{5}})\)\$ of \$\(1,\\dots,6\)\$\. Exchanging \$i\$ and \$j\$ exchanges two "
                  r"entries of the permutation and leaves the other four in place\. The sign therefore flips, and "
                  r"\$\\varepsilon_\{ji\}=(?P<rel>-?)\\varepsilon_\{ij\}\$ by construction\. For \$i(?P<cmp>[<>])j\$ the sign "
                  r"is \$\(-1\)\^\{(?P<exp>[^{}]*)\}\$\.", text[text.index("\\label{eq:epsij}"):])
@@ -230,7 +232,7 @@ def eq42(p):
         why.append("the stated sign (-1)^(...) is wrong")
     # Eq. (43), first line: det(w_i, w_j) det G = (-1)^(...) det(p_k, p_l, p_m, p_n)/det Q = eps_ij/det Q, with the last two
     # columns of Q^{-1} as Omega^T (G = 1)
-    g = re.fullmatch(r"\\det\(\\omega_i,\\omega_j\)\\detG=\(-1\)\^\{(?P<exp>[^{}]*)\}\\frac\{\\det\(p_k,p_l,p_m,p_n\)\}\{\\detQ\}"
+    g = re.fullmatch(r"\\det\(\\omega_i,\\omega_j\)\\detG=\(-1\)\^\{(?P<exp>[^{}]*)\}\\frac\{\\det\(p_\{k_1\},p_\{k_2\},p_\{k_3\},p_\{k_4\}\)\}\{\\detQ\}"
                      r"=\\frac\{\\varepsilon_\{ij\}\}\{\\detQ\}\.",
                      strip_layout(raw("eq:gale")).replace("\\begin{aligned}", "").replace("\\end{aligned}", "").replace("~", ""))
     if not g:
@@ -263,7 +265,7 @@ def eq42(p):
 
 
 ok1, why1 = eq42(p)
-check("C9.1", "Eq. (42) as printed: sign of the permutation (i,j,k,l,m,n), so eps_ji = -eps_ij for all pairs; (-1)^(i+j+1) "
+check("C9.1", "Eq. (42) as printed: sign of the permutation (i,j,k_1,k_2,k_3,k_4), so eps_ji = -eps_ij for all pairs; (-1)^(i+j+1) "
       "for i < j as stated; first line of Eq. (43) holds for i < j (stated) and fails for i > j; eps_ij = kappa det(w_i, w_j) "
       "with one kappa for all 30 ordered pairs" + (f"  [{why1}]" if why1 else ""), ok1)
 
@@ -328,7 +330,7 @@ def properties_list():
               "If the six momenta do not span four dimensions, all six directions lie on one circle.": "c"}
     why = [f"({x}) does not state '{s[:40]}'" for s, x in stated.items() if s not in item[x]]
     uses = [(r"For \(([a-z])\), we note that by Eq\.~\\eqref\{eq:dict\}", "Four momenta are linearly dependent"),   # "we note" (author, 6 Dec 2026)
-            (r"For \(([a-z])\), write \$P=", "\\kappa\\det(\\omega_i,\\omega_j)"),
+            (r"For \(([a-z])\), let us write \$P=", "\\kappa\\det(\\omega_i,\\omega_j)"),
             (r"For \(([a-z])\), \$\\omega_i=0\$ if and only if every relation", "$\\omega_i=0$ if and only if"),
             (r"and by \(([a-z])\) their directions are concyclic\.", "Four momenta are linearly dependent"),
             (r"The last statement is \(([a-z])\) applied to any four of the momenta\.", "Four momenta are linearly dependent"),

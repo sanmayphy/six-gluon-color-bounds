@@ -37,8 +37,8 @@ which this approximation gives $r=1-1/N^2$. We ask which values $r$ can take. Fo
 multiplicity and every $N$, the formula is exact for the color sum taken without complex conjugation, and for the physical
 color sum whenever all but one of the gluon directions lie on one circle of the celestial sphere, which for real momenta
 means planar events. Six gluons are the first multiplicity at which the subleading-color term is not fixed. There we prove
-that MHV amplitudes obey $1-1/N^2\le r_{\rm MHV}\le(1-1/N^2)(1+3/(2N^2))$, that is $8/9\le r_{\rm MHV}\le28/27$ for SU(3). The floor holds
-because the subleading term is an explicit sum of squares of Mandelstam and parity-odd invariants, and it is reached only by
+that MHV amplitudes obey $1-1/N^2\le r_{\rm MHV}\le(1-1/N^2)(1+3/(2N^2))$, that is $8/9\le r_{\rm MHV}\le28/27$ for SU(3). The floor holds because the subleading term is manifestly positive, an explicit sum of squares of Mandelstam and parity-odd
+invariants, and it is reached only by
 planar events. The ceiling is reached only when the six gluons move along the coordinate axes of some Lorentz frame.
 Representation theory of the color space and the coherent radiation pattern of one gluon off the other five explain much of
 this structure. For other helicities the Kleiss-Kuijf relations confine $r$ between exact rational eigenvalues of the color
@@ -59,12 +59,14 @@ and would accept at least $6/7$ of them.
 \input{sections/08_conclusions}
 
 \begin{acknowledgments}
-The author is supported by the IIT Kanpur faculty initiation grant (IITK/PHY/2023499), by an Advanced Research Grant of the Anusandhan
+The author is supported by the IIT Kanpur faculty initiation grant (IITK/PHY/2023499), by the Advanced Research Grant of the Anusandhan
 National Research Foundation (ANRF/ARG/2025/005801/PS), and by the ANRF MISSION AI for Science and Engineering Grant
-(ANRF/AISE/2025/000373/AISSAI).
+(ANRF/AISE/2025/000373/AISSAI). 
+
+The author acknowledges the use of the Claude Opus 5.5 model for generating the cross-check scripts for numerical verification and for partly designing the certificate-based derivation. The main proofs are the author's own and were worked out by hand, and the author wrote the manuscript.
 \end{acknowledgments}
 
-\paragraph*{Data and code availability.} The exact generator, the verification scripts (including the exact-arithmetic proofs
+\section*{Data and code availability} The exact generator, the verification scripts (including the exact-arithmetic proofs
 of Eqs.~\eqref{eq:sos} and \eqref{eq:band}, with the seeds and Gram matrices of the ceiling certificate~\eqref{eq:ceilcert}
 and the polynomial lists of its equality case, the evaluations behind Eq.~\eqref{eq:tilt} and the check of Eq.~\eqref{eq:degtwo}) and the event samples of App.~\ref{app:generator} are openly available on Zenodo~\cite{Ganguly:2026zenodo}. The code is also on
 GitHub~\cite{Ganguly:2026github}, together with instructions for repeating the checks and an overview of the proofs.

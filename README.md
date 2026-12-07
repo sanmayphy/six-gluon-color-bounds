@@ -105,7 +105,7 @@ python proof_check/checks/run_all.py
 ```
 
 `run_all.py` runs every check script, prints one line per script and a total, and exits with status 0 when all checks pass.
-With Julia available, all 383 checks pass (tested with Python 3.13.11). Check C15.10 needs Julia with the packages of `proof_check/checks/julia`
+With Julia available, all 385 checks pass (tested with Python 3.13.11). Check C15.10 needs Julia with the packages of `proof_check/checks/julia`
 (`julia --project=proof_check/checks/julia -e 'using Pkg; Pkg.instantiate()'`); without them it reports SKIP and is not
 counted. Run everything from the top folder of the repository; the scripts in `amplab/` and `crosscheck/` run as modules,
 for example `python -m crosscheck.degree_two_pairing`.
@@ -208,7 +208,7 @@ Matplotlib and mplhep for `crosscheck/equality_locus_figure.py`; Julia 1.10 with
 | `figures/` | Figures 1 and 2 of this README, as SVG and PDF |
 
 Apart from this README, `.gitignore` and `figures/`, every file is that of the Zenodo record, version 1.0, built
-from the project repository at commit `51e305d` with uncommitted changes. `MANIFEST.sha256` lists their SHA-256 checksums. It is the record's
+from the project repository at commit `ef10c5d`. `MANIFEST.sha256` lists their SHA-256 checksums. It is the record's
 file, so its line for `README.md` refers to the record's README; to compare the rest, run
 
 ```console

@@ -73,16 +73,16 @@ because the antisymmetric matrix $(z_i-z_j)$ has rank two.
 \subsection{Parity-odd invariants}
 \label{sec:parity}
 
-Following Eq.~\eqref{eq:rXh} from the previous section, proving the floor $r_{\rm MHV}\ge1-N^{-2}$ means proving $X_h\ge0$, and finding where it is
+By Eq.~\eqref{eq:rXh}, proving the floor $r_{\rm MHV}\ge1-N^{-2}$ means proving $X_h\ge0$, and finding where it is
 reached means finding the zeros of $X_h$. Both are controlled by the parity-odd invariants of the six momenta.
-For two distinct gluons $i$ and $j$, let $k<l<m<n$ be the four \emph{other} gluons. We define the
+For two distinct gluons $i$ and $j$, let $k_1<k_2<k_3<k_4$ be the four \emph{other} gluons. We define the
 $\varepsilon$-invariant of their momenta,
 \begin{equation}
-\varepsilon_{ij}={\rm sgn}(i,j,k,l,m,n)\,\varepsilon(p_k,p_l,p_m,p_n),
+\varepsilon_{ij}={\rm sgn}(i,j,k_1,k_2,k_3,k_4)\,\varepsilon(p_{k_1},p_{k_2},p_{k_3},p_{k_4}),
 \label{eq:epsij}
 \end{equation}
-where ${\rm sgn}(i,j,k,l,m,n)$ is the sign of the permutation
-$(i,j,k,l,m,n)$ of $(1,\dots,6)$. Exchanging $i$ and $j$ exchanges two entries of the permutation and leaves the other four
+where ${\rm sgn}(i,j,k_1,k_2,k_3,k_4)$ is the sign of the permutation
+$(i,j,k_1,k_2,k_3,k_4)$ of $(1,\dots,6)$. Exchanging $i$ and $j$ exchanges two entries of the permutation and leaves the other four
 in place. The sign therefore flips, and $\varepsilon_{ji}=-\varepsilon_{ij}$ by construction. For $i<j$ the sign is
 $(-1)^{i+j+1}$. In four dimensions six
 momenta always satisfy at least two independent linear relations, $\sum_{i=1}^{6}\omega^{(\alpha)}_ip_i=0$ for $\alpha=1,2$.
@@ -99,8 +99,8 @@ circle.
 
 For (a), we note that by Eq.~\eqref{eq:dict} $p_i$ is a nonzero multiple of the image of $(1,x_i,y_i,x_i^2+y_i^2)$, with
 $z_i=x_i+iy_i$, under a fixed invertible matrix. Four momenta are therefore dependent if and only if these vectors lie in a
-hyperplane $\alpha+\beta x+\gamma y+\delta(x^2+y^2)=0$, where $\alpha\,,\beta\,,\gamma\,,\delta \in \mathbb{R}$ are not all zero. This is a circle ($\delta\ne0$) or a line ($\delta=0$) in the
-$z$-plane, that is, a circle on the celestial sphere. For (b), write $P=(p_1,\dots,p_6)$, a $4\times6$ matrix of rank four.
+hyperplane $\alpha+\beta x+\gamma y+\delta(x^2+y^2)=0$, where $\alpha,\beta,\gamma,\delta\in\mathbb R$ are not all zero. This is a circle ($\delta\ne0$) or a line ($\delta=0$) in the
+$z$-plane, that is, a circle on the celestial sphere. For (b), let us write $P=(p_1,\dots,p_6)$, a $4\times6$ matrix of rank four.
 Its relations form the kernel of $P$, of dimension $6-4=2$, spanned by the rows of the $2\times6$ matrix
 $\Omega=(\omega_1,\dots,\omega_6)$. We then complete $P$ by two further rows to an invertible $6\times6$ matrix $Q$. Since $PQ^{-1}$
 consists of the first four rows of the identity, the last two columns of $Q^{-1}$ are annihilated by $P$ and span the
@@ -108,10 +108,10 @@ kernel. They therefore equal $\Omega^TG$ for an invertible $2\times2$ matrix $G$
 theorem~\cite{horn2012matrix} states that, for index sets $I,J$ of equal size,
 $\det(Q^{-1})[I,J]=(-1)^{\Sigma I+\Sigma J}\det Q[J^c,I^c]/\det Q$. Here $[I,J]$ selects rows $I$ and columns $J$,
 $\Sigma I$ is the sum of the indices in $I$, and $^c$ denotes the complement. With $I=\{i,j\}$, $i<j$, and $J=\{5,6\}$,
-$Q[J^c,I^c]$ is the minor of $P$ on the columns $k<l<m<n$ complementary to $\{i,j\}$, and Eq.~\eqref{eq:epsij} gives
+$Q[J^c,I^c]$ is the minor of $P$ on the columns $k_1<k_2<k_3<k_4$ complementary to $\{i,j\}$, and Eq.~\eqref{eq:epsij} gives
 \begin{equation}
 \begin{aligned}
-\det(\omega_i,\omega_j)\,\det G&=(-1)^{i+j+11}~\frac{\det(p_k,p_l,p_m,p_n)}{\det Q}\\
+\det(\omega_i,\omega_j)\,\det G&=(-1)^{i+j+11}~\frac{\det(p_{k_1},p_{k_2},p_{k_3},p_{k_4})}{\det Q}\\
 &=\frac{\varepsilon_{ij}}{\det Q}.
 \end{aligned}
 \label{eq:gale}
@@ -133,19 +133,22 @@ determinant of their $Z$ vectors times the four factors $\tfrac12{\rm sgn}(E_q)|
 given above, this yields the exact dictionary
 \begin{equation}
 \begin{gathered}
-\det\big(Z_k,Z_l,Z_m,Z_n\big)=-\frac{2\,\varepsilon(p_k,p_l,p_m,p_n)}{\prod_{q\in\{k,l,m,n\}}{\rm sgn}(E_q)\,|t_q|^2},\\
+\det\big(Z_{k_1},\dots,Z_{k_4}\big)=-\frac{2\,\varepsilon(p_{k_1},\dots,p_{k_4})}{\prod_{q\in\{k_1,\dots,k_4\}}{\rm sgn}(E_q)\,|t_q|^2},\\
 |z_i-z_j|^2=\frac{|s_{ij}|}{|t_it_j|^2}.
 \end{gathered}
 \label{eq:dict2}
 \end{equation}
 We write $\hat B_{ij}$ and $d_{ij}=|z_i-z_j|^2$ for the
-celestial counterparts of $\varepsilon_{ij}$ and $|s_{ij}|$. That is, $\hat B_{ij}$ is given by Eq.~\eqref{eq:epsij} with
-$\varepsilon(p_k,\dots,p_n)$ replaced by $\det(Z_k,\dots,Z_n)$.
+celestial counterparts of $\varepsilon_{ij}$ and $|s_{ij}|$. That is, $\hat B_{ij}$ is given by Eq.~\eqref{eq:epsij} with $\varepsilon(p_{k_1},\dots,p_{k_4})$ replaced by
+$\det(Z_{k_1},\dots,Z_{k_4})$.
 
 \subsection{The certificate}
 
 In scattering amplitudes, positivity is usually manifest. A color-summed squared amplitude is a sum of squares, and the optical
-theorem writes the imaginary part of a forward amplitude as a sum of squared moduli over final states. The subleading-color
+theorem writes the imaginary part of a forward amplitude as a sum of squared moduli over final states. Positivity that is not
+manifest is known as well: in planar $\mathcal N=4$ super-Yang-Mills theory the amplitude form is conjectured to be positive
+inside the amplituhedron~\cite{Arkani-Hamed:2013jha,Arkani-Hamed:2014dca}, and six-point amplitudes are found to stay positive
+in the corresponding kinematic region through several loops~\cite{Dixon:2016apl}. The subleading-color
 term $X_h$ is not of this form. It is a sum of interference terms between different orderings, which can have either sign.
 Scans over phase space give $X_h\ge0$, but no scan can rule out a small negative value near the planar and collinear
 configurations, where the floor is reached or approached. We therefore make the positivity manifest. We multiply $X_h$ by a
@@ -218,22 +221,20 @@ coordinates. This is because $V\PT_\tau$ is a polynomial for every $\tau$ and
 $|V|^2X_h=\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^{3}\overline{V\PT_\sigma}\,V\PT_{\sigma\pi_i}$. We substitute $x_i=(z_i+w_i)/2$ and
 $y_i=(z_i-w_i)/(2i)$ with independent complex variables $z_i$ and $w_i$. The physical slice is $w=\bar z$. Then
 $d_{ij}=z_{ij}w_{ij}$, $\overline{\PT_\sigma(z)}$ becomes $\PT_\sigma(w)$, and $Z_i$ is the image of $(1,z_i,w_i,z_iw_i)$ under a
-constant matrix of determinant $(-2i)^{-1}$. Every determinant is therefore $(-2i)^{-1}$ times the determinant $[Q]'$ of the
-rows $(1,z_i,w_i,z_iw_i)$, and Eq.~\eqref{eq:sos} becomes the identity
+constant matrix of determinant $(-2i)^{-1}$. Every determinant of four $Z_i$ is therefore $(-2i)^{-1}$ times the determinant of their rows $(1,z_i,w_i,z_iw_i)$, and Eq.~\eqref{eq:sos} becomes the identity
 \begin{equation}
 V(z)V(w)\,X(z,w)\,\hat W=-3\sum_{M\in\mathfrak M}\hat T_M'^{\,2}+\sum_{M\in\mathfrak M}\sum_{e\in M}\hat Y_{M,e}'^{\,2}
 \label{eq:soscomplex}
 \end{equation}
-between polynomials with integer coefficients in $(z,w)\in\mathbb C^{12}$. Here primes denote the same expressions built from
-$[Q]'$ and $d_{ij}=z_{ij}w_{ij}$, and $X(z,w)=\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^{3}\PT_\sigma(w)\PT_{\sigma\pi_i}(z)$. The
+between polynomials with integer coefficients in $(z,w)\in\mathbb C^{12}$. Here primes denote the same expressions built from these determinants and $d_{ij}=z_{ij}w_{ij}$, and $X(z,w)=\sum_{\sigma\in\mathcal O_6}\sum_{i=1}^{3}\PT_\sigma(w)\PT_{\sigma\pi_i}(z)$. The
 factors follow from $(-2i)^{-6}=-1/64$ and $(-2i)^{-4}=1/16$.
 
 \emph{Lorentz covariance.} Let $\mathfrak g=\big(\begin{smallmatrix}\alpha&\beta\\\gamma&\delta\end{smallmatrix}\big)\in
 {\rm SL}(2,\mathbb C)$ act on the $z_i$ and, independently, $\mathfrak g'$ on the $w_i$. Then
 $(1,\mathfrak g z_i)=(\gamma z_i+\delta)^{-1}\tilde{\mathfrak g}(1,z_i)$ with $\det\tilde{\mathfrak g}=1$. Each row $(1,z_i)\otimes(1,w_i)$ is therefore
-multiplied by $(\gamma z_i+\delta)^{-1}(\gamma'w_i+\delta')^{-1}$ up to a unimodular linear map, and $[Q]'$ acquires the
-factor $\prod_{q\in Q}(\gamma z_q+\delta)^{-1}(\gamma'w_q+\delta')^{-1}$. Likewise
-$z_{ij}\mapsto z_{ij}(\gamma z_i+\delta)^{-1}(\gamma z_j+\delta)^{-1}$. Now count the factors. $V(z)\PT_\tau(z)$ has weight
+multiplied by $(\gamma z_i+\delta)^{-1}(\gamma'w_i+\delta')^{-1}$ up to a unimodular linear map, and the determinant of the rows of four gluons $k_1,\dots,k_4$ acquires the factor
+$\prod_{q\in\{k_1,\dots,k_4\}}(\gamma z_q+\delta)^{-1}(\gamma'w_q+\delta')^{-1}$. Likewise
+$z_{ij}\mapsto z_{ij}(\gamma z_i+\delta)^{-1}(\gamma z_j+\delta)^{-1}$. Let us now count the factors. $V(z)\PT_\tau(z)$ has weight
 $-3$ in each $z_i$, and $\hat W$ has weight $-1$. Each gluon occurs in exactly two of the three determinants of $\hat T_M'$,
 and in two determinants or $d$-factors in each of the two terms of $\hat Y'_{M,e}$. Hence every term of
 Eq.~\eqref{eq:soscomplex} carries the same factor $\prod_{i=1}^6(\gamma z_i+\delta)^{-4}(\gamma'w_i+\delta')^{-4}$.
@@ -312,10 +313,10 @@ the end of this section. Numerically this is the only way to get close to the fl
 non-planar kinematics reaches it only at exactly collinear configurations. In the LHC-like sample of App.~\ref{app:generator},
 where the outgoing gluons are separated by $\Delta R>0.4$, the smallest excess above the floor is $3\times10^{-9}$ among events with
 non-planarity above 0.05 and $1.4\times10^{-5}$ among those above 0.2. The non-planarity is the ratio of the smallest to
-the largest singular value of the $6\times3$ matrix of the three-momenta, and it vanishes exactly for planar events. Away from these regions the correction
-$\delta=r_{\rm MHV}/(1-N^{-2})-1$ grows with the distance from the five-concyclic locus. In four dimensions it is even in the
+the largest singular value of the $6\times3$ matrix of the three-momenta, and it vanishes exactly for planar events. Away from these regions the correction $\delta_{\rm MHV}=r_{\rm MHV}/(1-N^{-2})-1$ grows with the distance from the five-concyclic locus. In four dimensions it is even in the
 parity-odd invariants, as Eq.~\eqref{eq:sosmom} requires, and it correlates strongly with
-$\sum_{1\le i<j<k<l\le6}\varepsilon(p_i,p_j,p_k,p_l)^2/s^4$ [Fig.~\ref{fig:theory}(b)].
+$\sum_{1\le i<j<k<l\le6}\varepsilon(p_i,p_j,p_k,p_l)^2/s^4$, with $s$ the squared center-of-mass energy
+[Fig.~\ref{fig:theory}(b)].
 
 The collinear limit holds at every multiplicity. For $n\ge4$, distinct $z_1,\dots,z_{n-1}$ and every $j<n$,
 $\lim_{z_n\to z_j}r^{(n)}_{\rm MHV}=r^{(n-1)}_{\rm MHV}(z_1,\dots,z_{n-1})$. To see this, we note that by Eq.~\eqref{eq:insertPT},

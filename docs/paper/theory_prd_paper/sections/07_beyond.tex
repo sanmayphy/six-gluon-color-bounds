@@ -8,8 +8,7 @@ amplitudes every partial genus sum satisfies $\Gamma_k\ge0$, so that $r_{\rm MHV
 whenever $n-1$ of the gluon directions are concyclic is already proved, by the pairing identity~\eqref{eq:polarized}.
 
 We have tested this all-$n$ floor at seven and eight points, where one and two partial sums enter, respectively. Over random
-complex kinematics the smallest value of $\Gamma_1/L$ at seven points is $2.8\times10^{-4}$. At eight points $\Gamma_1$ and
-$\Gamma_2$ stay above $5.7\times10^{-4}$ and $3.3\times10^{-6}$. Adversarial minimization does no better than zero, to
+complex kinematics the smallest value of $\Gamma_1/L$ at seven points is $2.8\times10^{-4}$. At eight points $\Gamma_1/L$ and $\Gamma_2/L$ stay above $5.7\times10^{-4}$ and $3.3\times10^{-6}$. Adversarial minimization does no better than zero, to
 $10^{-16}$, and finds its minima either on the equality locus or where two gluons become collinear. Near the locus the
 behavior is clean. Along controlled approaches $\Gamma_1$ vanishes exactly quadratically at $n=6,7,8$
 [Fig.~\ref{fig:locus}(a)], as it does at a non-degenerate minimum. At six points the vanishing must be at least quadratic. By
@@ -20,7 +19,7 @@ and at the bottom of the KK spectrum (Table~\ref{tab:spectra}) $\Gamma_1/L=-4$ a
 Parke-Taylor structure of MHV amplitudes that keeps them positive.
 
 The obvious strategy at seven points is to repeat the six-point argument, and we have tried it. The target $P_7=|V|^2\Gamma_1$
-has weight four in each gluon, so the natural ansatz is a sum of squares of weight-two invariants. These are either
+has weight $-4$ in each gluon, so the natural ansatz is a sum of squares of invariants of weight $-2$. These are either
 parity-odd, an $\varepsilon$-invariant times a polynomial in the $s_{ij}$ (3255 generators spanning 630 dimensions), or
 parity-even, a product of two $\varepsilon$-invariants times such a polynomial (3605 generators spanning 406 dimensions). Each
 square in a certificate must vanish where $P_7$ does, namely when six of the seven directions are concyclic. This leaves
@@ -28,10 +27,9 @@ exactly 105 odd and 21 even directions. $P_7$ does lie in the span of their prod
 with Clarabel~\cite{goulart2026clarabel} through CVXPY~\cite{diamond2016cvxpy}, finds no positive semidefinite Gram matrix. The best achievable
 smallest eigenvalue is $t^*=-3.8\times10^{-3}$. This numerical result is strong evidence, but not a proof, that no such
 certificate exists. Feeding in the six-point result inductively, as
-$\sum_{i=1}^{7}\sum_{m\in\mathcal B}c_{i,m}P_6(\bar\imath)\,m(s)$ with $c\ge0$, where $P_6(\bar\imath)$ is the six-point
+$\sum_{i=1}^{7}\sum_{m\in\mathcal B}c_{i,m}P_6^{(i)}\,m(s)$ with $c\ge0$, where $P_6^{(i)}$ is the six-point
 target of the gluons other than $i$ and $\mathcal B$ is the set of the 105
 admissible monomials $m$, brings this to $t^*=-2.8\times10^{-4}$. Every inductive coefficient is then strictly positive, but
-the eigenvalue does not reach zero. The obstruction sits entirely in the parity-odd block. Weight parity rules out a
-weight-two multiplier, so the next step would be a lift to weight four. We suspect that more than a degree lift will be
-needed, since the outer automorphism of $S_6$ that organizes the six-point certificate has no counterpart at higher $n$.
+the eigenvalue does not reach zero. The obstruction sits entirely in the parity-odd block. Weight parity rules out a multiplier of weight $-2$, so the next step would be one of weight $-4$. We suspect that more
+than a degree lift will be needed, since the six-point certificate rests on structure that is special to six points.
 

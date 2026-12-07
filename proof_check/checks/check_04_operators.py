@@ -224,8 +224,8 @@ question = ("In this paper we ask a more basic question: which values can $r$ ta
             "Slavnov-Taylor identities~\\cite{Taylor:1971ff,Slavnov:1972fg}, by the Kleiss-Kuijf (KK)~\\cite{Kleiss:1988ne} and "
             "Bern-Carrasco-Johansson (BCJ)~\\cite{Bern:2008qj} relations, or by the Parke-Taylor form of MHV "
             "amplitudes~\\cite{Parke:1986gb}?")
-kac = ("Both identities rest on an exact color-dressed eikonal current, the Ward identity of a Kac-Moody current algebra on the "
-       "celestial sphere~\\cite{Nair:1988bq}.")
+kac = ("Both identities rest on an exact color-dressed eikonal insertion, which is the Ward identity of a Kac-Moody current "
+       "algebra on the celestial sphere~\\cite{Nair:1988bq}.")   # "insertion", as in Sec. IV A (since 7 Dec 2026)
 bib = (PAPER_DIR / "references.bib").read_text()
 want = {"Taylor:1971ff": {"author": "Taylor, J. C.", "title": "Ward Identities and Charge Renormalization of the Yang-Mills Field",
                           "doi": "10.1016/0550-3213(71)90297-5", "journal": "Nucl. Phys. B", "volume": "33", "pages": "436-444",

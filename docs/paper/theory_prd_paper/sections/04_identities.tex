@@ -35,7 +35,7 @@ $C_N[\sigma,\tau]=\ang{t_{\sigma^R},t_\tau}$, the color sum is bilinear, and rev
 The color operator $\mathbf T^c_k$ acts on the adjoint index of gluon $k$ with the adjoint generator
 $(\mathbf T^c)_{be}=-i\sqrt2f^{cbe}$. The color correlator of gluons $k$ and $l$ is
 $\mathbf T_k\cdot\mathbf T_l\equiv\sum_{c=1}^{N^2-1}\mathbf T^c_k\mathbf T^c_l$. We use four standard properties of these
-operators. With $P_0$, the projector onto the U(1) component, and $C_A=2N$ the adjoint Casimir in our normalization,
+operators. With $P_0$ the projector onto the U(1) component and $C_A=2N$ the adjoint Casimir in our normalization,
 \begin{equation}
 \begin{gathered}
 \ang{\mathbf T^c_kX,Y}=-\ang{X,\mathbf T^c_kY},\qquad \sum_{k=1}^{n}\mathbf T^c_k\,t_\sigma=0,\\
@@ -152,7 +152,7 @@ $B_{jj}=0$, there is at most a simple pole, so the function $\tilde{\Phi}\equiv(
 the exchange of $z_n$ and $z_j$, because $\Phi$ is even and $z_n-z_j$ is odd. It therefore vanishes at $z_n=z_j$. Its value
 there is the residue $R_j$, so $R_j=0$, and $\Phi$ has no pole at $z_n=z_j$ either.
 
-Hence we deduce that $\Phi$ has no poles at all and vanishes as $z_n\to\infty$. By Liouville's theorem, $\Phi\equiv0$. The identity therefore
+Hence $\Phi$ has no poles at all and vanishes as $z_n\to\infty$. By Liouville's theorem, $\Phi\equiv0$. The identity therefore
 holds for every positive integer $N$, and since both sides are polynomials in $N$, it holds for all $N$.
 
 In the language of Sec.~\ref{sec:expansion}, Eq.~\eqref{eq:holo} constrains every genus at once. Let $H_g^{\rm hol}$ be the
@@ -166,8 +166,7 @@ When the Parke-Taylor vector is real, complex conjugation has no effect, and Eq.
 This is the case for planar events, the kinematics of planar radiation zeros~\cite{Harland-Lang:2015faa,MedranoJimenez:2016mjd,MedranoJimenez:2017scx}. If the
 directions of all $n$ gluons lie on one circle of the celestial sphere, then
 $r_{\rm MHV}=1-N^{-2}$. For real momenta this condition means that all $n$ momenta span only a three-dimensional subspace.
-It includes all $(2+1)$-dimensional kinematics and, since the spinors are then real, all kinematics in split signature. To
-see it, choose three points $k_1,k_2,k_3$ on the circle, with $k_3$ different from every celestial coordinate, and let
+It includes all $(2+1)$-dimensional kinematics and, since the spinors are then real, all kinematics in split signature. To see it, let us choose three points $k_1,k_2,k_3$ on the circle, with $k_3$ different from every celestial coordinate, and let
 $\mu(z)=(z-k_1)(k_2-k_3)/[(z-k_3)(k_2-k_1)]$. This M\"obius map sends $k_1,k_2,k_3$ to $0,1,\infty$. It therefore maps the
 circle to the real axis and every celestial coordinate to a finite real number. It is a Lorentz transformation, so
 $r_{\rm MHV}(z)=r_{\rm MHV}(\mu(z))$, and $\PT(\mu(z))$ is real. For a real vector Eq.~\eqref{eq:holo} reads
@@ -200,17 +199,17 @@ $\bar z$ therefore differ in a single entry. The proof needs the unconjugated co
 $\ang{\mathcal P,\mathbf T_k\cdot\mathbf T_l\,\mathcal P}$, the MHV analog of the color-correlated Born amplitudes of
 dipole subtraction~\cite{Catani:1996vz}. For $m\ge3$, $x\in\mathbb C^m$ with distinct entries, and $k\ne l$,
 \begin{equation}
-\ang{\mathcal P_m,\mathbf T_k\cdot\mathbf T_l\,\mathcal P_m}=-(-1)^mN\mathcal N_m\,A_{kl},
+\ang{\mathcal P_m,\mathbf T_k\cdot\mathbf T_l\,\mathcal P_m}=-(-1)^mN\mathcal N_m\,\mathcal A_{kl},
 \label{eq:correlated}
 \end{equation}
-where $A_{kl}=\sum_{\sigma\in\mathcal O_m:\,k,l\ \text{adjacent}}\PT_\sigma(x)^2$ is summed over the orderings in which gluons
+where $\mathcal A_{kl}=\sum_{\sigma\in\mathcal O_m:\,k,l\ \text{adjacent}}\PT_\sigma(x)^2$ is summed over the orderings in which gluons
 $k$ and $l$ are adjacent.
 
 To prove Eq.~\eqref{eq:correlated}, let $G_{kl}$ be the left side minus the right side. For $m=3$, color conservation gives
 $2\,\mathbf T_1\cdot\mathbf T_2=\mathbf T_3^2-\mathbf T_1^2-\mathbf T_2^2$, which equals $-C_A=-2N$ on $\mathcal P_3$ by
 Eq.~\eqref{eq:colourops} and U(1) decoupling. Hence
 $\ang{\mathcal P_3,\mathbf T_1\cdot\mathbf T_2\mathcal P_3}=-N\ang{\mathcal P_3,\mathcal P_3}=N\mathcal N_3\Pi_3$ by
-Eq.~\eqref{eq:holo}. All pairs are adjacent at $m=3$, so $A_{12}=\Pi_3$ and $G_{12}=0$. The other pairs follow by symmetry.
+Eq.~\eqref{eq:holo}. All pairs are adjacent at $m=3$, so $\mathcal A_{12}=\Pi_3$ and $G_{12}=0$. The other pairs follow by symmetry.
 
 For $m\ge4$ we assume the statement at $m-1$. We choose a gluon $p\notin\{k,l\}$ and regard $G_{kl}$ as a function of its
 celestial coordinate $x_p$. By Eq.~\eqref{eq:insert}, $G_{kl}$ is rational in $x_p$. Its poles are at most double, and they
@@ -232,12 +231,12 @@ $\sum_{q=1,\,q\ne p}^{m}g_{qq}e_q^2+\sum_{q=1,\,q\ne p}^{m}R_qe_q$.
 \emph{Double poles.} The first term of $g_{qq}$ is
 $-\sum_{c=1}^{N^2-1}\ang{\mathcal P',\mathbf T^c_q\,(\mathbf T_k\cdot\mathbf T_l)\,\mathbf T^c_q\mathcal P'}$. If
 $q\notin\{k,l\}$, $\mathbf T^c_q$ commutes with $\mathbf T_k\cdot\mathbf T_l$. The Casimir relation and U(1) decoupling then
-turn the coefficient into $-C_A\ang{\mathcal P',\mathbf T_k\cdot\mathbf T_l\mathcal P'}$. In $A_{kl}$, inserting $p$ on
-either side of $q$ preserves the adjacency of $k$ and $l$, so the coefficient of $e_q^2$ there is $2A'_{kl}$. If instead
+turn the coefficient into $-C_A\ang{\mathcal P',\mathbf T_k\cdot\mathbf T_l\mathcal P'}$. In $\mathcal A_{kl}$, inserting $p$ on
+either side of $q$ preserves the adjacency of $k$ and $l$, so the coefficient of $e_q^2$ there is $2\mathcal A'_{kl}$. If instead
 $q=k$ (the case $q=l$ is the same), the last relation in Eq.~\eqref{eq:colourops} gives
 $-\sum_{c,d=1}^{N^2-1}\ang{\mathcal P',\mathbf T^c_k\mathbf T^d_k\mathbf T^c_k\mathbf T^d_l\mathcal P'}=-\tfrac12C_A\ang{\mathcal P',\mathbf T_k\cdot\mathbf T_l\mathcal P'}$.
-In $A_{kl}$, exactly one of the two insertions of $p$ next to $k$ separates $k$ from $l$ when they are adjacent, and neither
-insertion creates an adjacency. The coefficient of $e_k^2$ is therefore $A'_{kl}$. Since $\mathcal N_m=N\mathcal N_{m-1}$, the
+In $\mathcal A_{kl}$, exactly one of the two insertions of $p$ next to $k$ separates $k$ from $l$ when they are adjacent, and neither
+insertion creates an adjacency. The coefficient of $e_k^2$ is therefore $\mathcal A'_{kl}$. Since $\mathcal N_m=N\mathcal N_{m-1}$, the
 double-pole coefficient is $-2N\,G'_{kl}$ in the first case and $-N\,G'_{kl}$ in the second, with $G'_{kl}$ the
 $(m-1)$-gluon quantity. It vanishes by the induction hypothesis.
 
@@ -272,13 +271,13 @@ Eqs.~\eqref{eq:bilinear} and \eqref{eq:insert} and the antisymmetry of the color
 \label{eq:pairLHS}
 \end{equation}
 The right side of Eq.~\eqref{eq:polarized} equals $\mathcal N_n\sum_{k,l=1}^{m}e_k(u)e_l(v)\Pi_{kl}$ by
-Eq.~\eqref{eq:insertPT}, with $\Pi_{kk}=2\Pi_m(x,x)$ and, for $k\ne l$, $\Pi_{kl}=-A_{kl}$. The two sides
+Eq.~\eqref{eq:insertPT}, with $\Pi_{kk}=2\Pi_m(x,x)$ and, for $k\ne l$, $\Pi_{kl}=-\mathcal A_{kl}$. The two sides
 agree term by term. The Casimir relation with Eqs.~\eqref{eq:holo} and \eqref{eq:correlated} gives, for $k=l$ and for $k\ne l$
 respectively,
 \begin{equation}
 \begin{aligned}
 (-1)^{n+1}C_A\ang{\mathcal P_m,\mathcal P_m}&=2N\mathcal N_m\Pi_m=\mathcal N_n\Pi_{kk},\\
-(-1)^{n+1}\big[-(-1)^mN\mathcal N_mA_{kl}\big]&=-\mathcal N_nA_{kl}=\mathcal N_n\Pi_{kl}.
+(-1)^{n+1}\big[-(-1)^mN\mathcal N_m\mathcal A_{kl}\big]&=-\mathcal N_n\mathcal A_{kl}=\mathcal N_n\Pi_{kl}.
 \end{aligned}
 \label{eq:paircompare}
 \end{equation}
@@ -286,7 +285,7 @@ respectively,
 As a consequence, the physical, conjugated color sum is fixed on a much larger set of configurations than the planar
 events of Sec.~\ref{sec:holo}. If the directions of $n-1$ of the $n$ gluons lie on one circle of the celestial sphere, then
 $r_{\rm MHV}=1-N^{-2}$, for every $n$ and $N$. For real momenta this condition means that $n-1$ of the momenta span only a
-three-dimensional subspace. To see it, map the $n-1$ celestial coordinates to finite real values by a Lorentz
+three-dimensional subspace. To see it, let us map the $n-1$ celestial coordinates to finite real values by a Lorentz
 transformation. Then $\overline{\PT_\sigma(z)}=\PT_\sigma(\bar z)$, and $\bar z$ differs from $z$ in one entry. The pairing
 identity~\eqref{eq:polarized} with $w=\bar z$ then gives $\PT^\dagger C_N\PT=\mathcal N_n\PT^\dagger\PT$.
 

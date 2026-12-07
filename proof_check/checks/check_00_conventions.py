@@ -179,7 +179,8 @@ phrases = [
     ("sections/06_ceiling.tex", "MHV amplitude therefore exceeds the value $N^4(N^2-1)\\sum_{\\sigma\\in\\mathcal O_6}|A_\\sigma|^2$ of "
                                 "Mangano, Parke and Xu~\\cite{Mangano:1987xk,Mangano:1990by} by a factor of at most $1+3/(2N^2)$, "
                                 "which is $7/6$ for SU(3)."),
-    ("sections/06_ceiling.tex", "The SU(2) color sum of a six-gluon MHV amplitude thus lies between its baseline value $3L$ and $11/8$ times this value."),
+    ("sections/06_ceiling.tex", "The SU(2) color sum $2^4|\\mathcal E|^2$ of a six-gluon MHV amplitude thus lies between its "
+                                "baseline value $2^4\\cdot3L$ and $11/8$ times this value."),   # 2^(n-2)|E|^2 at n = 6 (since 7 Dec 2026)
     ("sections/08_conclusions.tex", "In SU(2) language they say that the color sum never falls below its uncorrected value and exceeds "
                                     "it by at most three eighths."),
 ]
@@ -367,8 +368,9 @@ prop = ("has the propagator ${-i\\eta_{\\nu_1\\nu_2}/(k^2+i0)}$. With all moment
 ok = (len(at) > 0 and not numbered and not its
       and a_app.count(src) == 1 and a_app.find(src) < a_app.find("\\label{eq:polarizations}")
       and a_app.count(prop) == 1 and a_app.find(prop) < a_app.find("\\label{eq:feynrules}")
-      and "Parke-Taylor formula and its conjugate [Ref.~\\cite{Badger:2023eqz}]." in a_app
-      and "a valid shift [Ref.~\\cite{Badger:2023eqz}]." in b_app)
+      and "Parke-Taylor formula and its conjugate~\\cite{Badger:2023eqz}." in a_app      # since 7 Dec 2026 without the
+      and "a valid shift~\\cite{Badger:2023eqz}." in b_app                               # brackets "[Ref. [41]]"
+      and "[Ref.~\\cite{" not in alltext)
 check("C0.38", f"P-I cites Badger-Henn-Plefka-Zoia without their equation numbers ({len(at)} citations, {len(numbered)} with an equation "
       f"number, {len(its)} '[its ...]'); App. A names them as the source before (A1) and (A3); the Parke-Taylor sentence and App. B cite them", ok)
 
@@ -394,15 +396,19 @@ def orcid_ok(x):
 
 ack = re.search(r"\\begin\{acknowledgments\}(.*?)\\end\{acknowledgments\}", front, re.S)
 ack_flat = re.sub(r"\s+", " ", ack.group(1)).strip() if ack else ""
-want_ack = ("The author is supported by the IIT Kanpur faculty initiation grant (IITK/PHY/2023499), by an Advanced Research Grant of the "
+want_ack = ("The author is supported by the IIT Kanpur faculty initiation grant (IITK/PHY/2023499), by the Advanced Research Grant of the "
             "Anusandhan National Research Foundation (ANRF/ARG/2025/005801/PS), and by the ANRF MISSION AI for Science and Engineering "
-            "Grant (ANRF/AISE/2025/000373/AISSAI).")
+            "Grant (ANRF/AISE/2025/000373/AISSAI). The author acknowledges the use of the Claude Opus 5.5 model for generating the "
+            "cross-check scripts for numerical verification and for partly designing the certificate-based derivation. The main proofs are "
+            "the author's own and were worked out by hand, and the author wrote the manuscript.")   # second paragraph: the author, 7 Dec 2026
 ok = (au is not None and not au.group(1).rstrip().endswith(",") and orcid_ok(au.group(2))
       and front.count("\\orcidlink{") == 1 and "\\usepackage{orcidlink}" in front
-      and ack_flat == want_ack and not re.search(r"\s-\s|\s/|/\s|\w\(", ack_flat))
+      and ack_flat == want_ack and not re.search(r"\s-\s|\s/|/\s|\w\(", ack_flat)
+      and re.search(r"\(ANRF/AISE/2025/000373/AISSAI\)\.[ \t]*\n[ \t]*\n[ \t]*The author acknowledges", ack.group(1)) is not None
+      and "\\\\" not in ack.group(1))                      # a new paragraph, not a forced line break
 check("C0.39", "P-I front matter: the ORCID logo follows the name after a thin space (no comma) and links to https://orcid.org/<iD> with "
       "a bare iD whose ISO 7064 check character is valid; the acknowledgments as printed (three grants, numbers in parentheses, no "
-      "spaced hyphen)", ok)
+      "spaced hyphen; the use of Claude Opus 5.5 in a paragraph of its own)", ok)
 
 # C0.40: the bibliography starts on a page of its own (since 7 Dec 2026, at the author's request): \clearpage between the last
 # appendix and \bibliography. In two-column REVTeX \newpage would only end the column. The appendices come in the order A to J.
@@ -425,7 +431,9 @@ check("C0.41", "P-I App. A: no timings of the generator; the agreement of r with
 # placeholder is left, the statement cites the record, and the reference prints its DOI. In the repository the DOI also equals the
 # one in release/zenodo/record.json, from which the record's README and CITATION.cff are built (that file is not in the record).
 DOI = "10.5281/zenodo.24904482"
-avail = front[front.index("\\paragraph*{Data and code availability.}"):front.index("\\appendix")]
+# since 7 Dec 2026 an unnumbered section (the author's edit; it was \paragraph*), with or without a final period
+avail_head = re.search(r"\\section\*\{Data and code availability\.?\}", front)
+avail = front[avail_head.start():front.index("\\appendix")] if avail_head else ""
 entry = re.search(r"@misc\{Ganguly:2026zenodo,(.*?)\n\}", bibtext, re.S)
 rec = ROOT_PATH / "release" / "zenodo" / "record.json"
 ok = (not re.search(r"\\todo\{", "\n".join(l for l in front.splitlines() if "\\newcommand" not in l))
@@ -471,5 +479,121 @@ if in_repo:
 check("C0.43", "P-I data and code availability also cites the GitHub repository, whose reference prints the URL of record.json"
       + (f"; the README template's {len(used_eqs)} equation labels and {len(used_secs)} record sections exist; Figs. 1, 2 of "
          "the derivations as its figures, without 'textbook'" if in_repo else ""), ok)
+
+# C0.44: the review of Paper I of 7 Dec 2026, applied at the author's request ("Apply all of these"): the reworded sentences as
+# printed, each once, and the rules they enforce from now on. First person (no imperative such as "To see it, choose" or "For (b),
+# write"); no sentence starts with an abbreviation (APS); lambda only for spinors (Hessian eigenvalues mu_s, mu_b; representations R in
+# App. E); no run times; "gauge" not for fixing the Moebius frame; weights with their sign; notation without clashes: the adjacency
+# sums \mathcal A_{kl} (not A, the amplitudes), the Cholesky factors \mathcal L_beta (not L), \mathcal Q in App. E, the four other
+# gluons k_1 < ... < k_4 of Eq. (42) (n is the multiplicity), P_6^{(i)} (the bar is complex conjugation), Psi(w) in App. G (N is the
+# number of colors); no commit hash of pyAmpliCol; and the display after Eq. (9) without blank lines around it.
+src44 = re.sub(r"\s+", " ", re.sub(r"(?<!\\)%.*", "", paper_source()))
+printed44 = [
+    "Exact properties of $r$ have yet to be established.",
+    "with run times that grow exponentially, rather than factorially, with the multiplicity",
+    "Both identities rest on an exact color-dressed eikonal insertion, which is the Ward identity of a Kac-Moody current algebra",
+    "What is new here are these identities and what they imply for the physical, conjugated color sum:",
+    "The squares carry a representation of $S_6$ tied to its exceptional outer automorphism,",
+    "The KK subspace of six gluons splits into three irreducible representations of the permutation group,",
+    "makes conjugation act on at most one celestial coordinate",
+    "Section~\\ref{sec:floor} proves the six-point floor. Section~\\ref{sec:ceiling} proves the ceiling,",
+    "so it cancels in $r$ and factors out of every color sum below.",
+    "as implemented in pyAmpliCol~\\cite{Frederix:2026lml}, we checked",
+    "Here $z=(z_1,\\dots,z_n)$ denotes the celestial coordinates of the $n$ gluons.",
+    "where $g$ is the genus of the closed surface~\\cite{tHooft:1973alw}.",
+    "Without complex conjugation the answer is simple:",
+    "asks whether this persists beyond six points.",
+    "can also be derived by hand.",
+    "A loop of four lines is therefore the symmetrized trace",
+    "the top-genus form $H_{(n-1)/2}$ vanishes on the KK subspace",
+    "with $M_{H_3}$ the 0/1 matrix of $H_3$",
+    "Each cross product of two of the vectors or triple product of three is a column of two or three boxes",
+    "With $P_0$ the projector onto the U(1) component and $C_A=2N$ the adjoint Casimir",
+    "Hence $\\Phi$ has no poles at all",
+    "To see it, let us choose three points", "To see it, let us map the $n-1$ celestial coordinates",
+    "For (b), let us write $P=(p_1,\\dots,p_6)$", "Let us now count the factors.",
+    "By Eq.~\\eqref{eq:rXh}, proving the floor",
+    "let $k_1<k_2<k_3<k_4$ be the four \\emph{other} gluons.",
+    "with $s$ the squared center-of-mass energy",
+    "the correction $\\delta_{\\rm MHV}=r_{\\rm MHV}/(1-N^{-2})-1$",
+    "a ceiling for $r_{\\rm MHV}$ that holds for every $N$.",
+    "squares of polynomials of weight $-2$ in every gluon.",
+    "$\\ell(\\sigma)-1$ of them opposite ones.",
+    "Positivity thus cannot come from",
+    "Equation~\\eqref{eq:pyramidforms} therefore gives",
+    "At eight points $\\Gamma_1/L$ and $\\Gamma_2/L$ stay above",
+    "has weight $-4$ in each gluon, so the natural ansatz is a sum of squares of invariants of weight $-2$.",
+    "since the six-point certificate rests on structure that is special to six points.",
+    "the octahedral events, in which the six gluons move along the coordinate axes of some Lorentz frame.",
+    "whose structure reflects the outer automorphism of $S_6$.",
+    "and the BCJ floor becomes one inequality",
+    "away from the two families through the octahedron.",
+    "The tests of symmetries and of the Ward identity are direct.",
+    "on the slice $z_{1,2,3}=w_{1,2,3}=(0,1,-1)$,", "without fixing the frame,",
+    "\\mathcal Q(A)=\\sum_{R\\in\\{(4,2),(2^3),(3,1^3)\\}}q_R\\,L(A_R)",
+    "$\\Psi$ is therefore a polynomial",
+    "where $P_6^{(i)}$ is the six-point target",
+]
+forbidden44 = ["\\lambda_s", "\\lambda_b", "\\sum_{\\lambda\\in", "q_\\lambda", "L_\\beta L_\\beta", "(L_\\beta)", "[Q]'", "k<l<m<n",
+               "\\bar\\imath", "N(w)=D(w)", "de667a9", "minutes", "one core", "takes 15", "gauge slice", "gauge fixing",
+               "weight-two", "weight four", "Such a loop is therefore", "Positivity can thus not"]
+imperative = re.findall(r"To see (?:it|this), (?!let us|we)\w+|For \([a-c]\), (?!let us|we )\w+|\. Now [a-z]+ the", src44)
+abbrev = re.findall(r"[a-z0-9)\]}$][.!?] (?:Eqs?|Figs?|Secs?|Refs?|Apps?)\.~", src44)
+plainA = [m.start() for m in re.finditer(r"A'?_\{(?:kl|12)\}", src44) if not src44[:m.start()].endswith("\\mathcal ")]
+raw2 = (PAPER_DIR / "sections" / "02_setup.tex").read_text()
+missing44 = [t[:60] for t in printed44 if src44.count(t) != 1]
+present44 = [t for t in forbidden44 if t in src44]
+ok = (not missing44 and not present44 and not imperative and not abbrev and not plainA
+      and "\\mathcalL_\\beta\\mathcalL_\\beta^T" in src44.replace(" ", "")
+      and "given by\n\\begin{equation*}" in raw2 and "\\end{equation*}\nThe summation runs over" in raw2)
+check("C0.44", f"P-I review of 7 Dec 2026: {len(printed44)} reworded statements as printed, each once; first person, no sentence starts with "
+      "an abbreviation, lambda only for spinors, no run times, no 'gauge' for the frame, weights with sign, the new symbols (mathcal A_kl, "
+      "mathcal L_beta, mathcal Q, k_1..k_4, P_6^(i), Psi), no commit hash, no blank lines around the display after Eq. (9)", ok)
+for m_ in missing44:
+    print("    not printed once:", m_)
+for m_ in present44 + imperative + abbrev:
+    print("    still present:", m_)
+
+# C0.45: the connection to the amplituhedron community (since 7 Dec 2026, at the author's request, for the visibility of Paper I there).
+# The abstract says that the subleading term is manifestly positive; Sec. II B says that, with the measure on the moduli space, the
+# Parke-Taylor factor is the canonical form of the region of ordered real points, a positive geometry (Arkani-Hamed, Bai, Lam; Arkani-Hamed,
+# Bai, He, Yan); Sec. V C puts the certificate next to the positivity of amplitudes that is not manifest, the amplitude form inside the
+# amplituhedron (Arkani-Hamed, Trnka; Arkani-Hamed, Hodges, Trnka) and the multi-loop positivity of six-point amplitudes (Dixon, von Hippel,
+# McLeod, Trnka). The five references as INSPIRE gives them, with the JHEP convention of the file (volume = year, number = issue).
+src45 = re.sub(r"\s+", " ", re.sub(r"(?<!\\)%.*", "", paper_source()))
+printed45 = [
+    "The floor holds because the subleading term is manifestly positive, an explicit sum of squares of Mandelstam and parity-odd "
+    "invariants,",
+    "With the measure on the moduli space of $n$ points, $\\PT_\\sigma$ is the canonical form of the region in which real points are "
+    "ordered as in $\\sigma$, a positive geometry~\\cite{Arkani-Hamed:2017tmz,Arkani-Hamed:2017mur}.",
+    "Positivity that is not manifest is known as well: in planar $\\mathcal N=4$ super-Yang-Mills theory the amplitude form is "
+    "conjectured to be positive inside the amplituhedron~\\cite{Arkani-Hamed:2013jha,Arkani-Hamed:2014dca}, and six-point amplitudes "
+    "are found to stay positive in the corresponding kinematic region through several loops~\\cite{Dixon:2016apl}.",
+]
+refs45 = {"Arkani-Hamed:2013jha": ("1312.2007", "10.1007/JHEP10(2014)030", "2014", "10", "030"),
+          "Arkani-Hamed:2014dca": ("1412.8478", "10.1007/JHEP08(2015)030", "2015", "08", "030"),
+          "Dixon:2016apl": ("1611.08325", "10.1007/JHEP02(2017)112", "2017", "02", "112"),
+          "Arkani-Hamed:2017tmz": ("1703.04541", "10.1007/JHEP11(2017)039", "2017", "11", "039"),
+          "Arkani-Hamed:2017mur": ("1711.09102", "10.1007/JHEP05(2018)096", "2018", "05", "096")}
+
+
+def rec45(key):
+    m = re.search(r"@article\{" + re.escape(key) + r",(.*?)\n\}", bibtext, re.S)
+    return dict(re.findall(r'(\w+) = "\{?(.*?)\}?"', m.group(1))) if m else {}
+
+
+ok = (all(src45.count(t) == 1 for t in printed45)
+      and src45.count("Arkani-Hamed:2017tmz") == 1 and src45.count("Dixon:2016apl") == 1
+      and src45.index("Arkani-Hamed:2017tmz") < src45.index("\\label{eq:mhvamp}")                       # Sec. II B, after Eq. (6)
+      and src45.index("\\subsection{The certificate}") < src45.index("Dixon:2016apl") < src45.index("\\label{eq:sosmom}")
+      and all(rec45(k).get("eprint") == e and rec45(k).get("doi") == d and rec45(k).get("journal") == "JHEP"
+              and rec45(k).get("volume") == v and rec45(k).get("number") == n_ and rec45(k).get("pages") == p_
+              for k, (e, d, v, n_, p_) in refs45.items()))
+check("C0.45", "P-I amplituhedron community: 'manifestly positive' in the abstract; Parke-Taylor factors as canonical forms of a positive "
+      "geometry (Sec. II B) and the positivity of amplitudes inside the amplituhedron (Sec. V C), as printed; five references as on "
+      "INSPIRE (1312.2007, 1412.8478, 1611.08325, 1703.04541, 1711.09102)", ok)
+for t in printed45:
+    if src45.count(t) != 1:
+        print("    not printed once:", t[:70])
 
 summary("check_00_conventions")

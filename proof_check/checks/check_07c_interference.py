@@ -517,8 +517,8 @@ m = read("joined diagram", sec, r"is, up to a sign, the color factor of the vacu
          r"its lines are in the adjoint representation", ("2(n-2)",))
 expect("number of vertices", all(val("2(n-2)", n=n) == len(join(*[next(iter(all_trees(list(range(2, n + 1)))))] * 2, 1)) for n in (4, 5, 6, 7)))
 read("two and three lines", sec, r"A loop of two lines gives a factor \$C_A=(\S+?)\$, and a loop of three lines gives \$\\frac(\d)(\d)C_A\$ times a vertex\.", ("2N", "1", "2"))
-read("four lines", sec, r"In a loop of four lines, the trace of four adjoint generators, exchanging two neighboring generators costs a commutator, which leaves a loop of (\w+) lines\. Such "
-     r"a loop is therefore the symmetrized trace \$d_A\^\{abcd\}\$, plus tree diagrams with a factor \$(\S+?)\$\.", ("three", "C_A"))
+read("four lines", sec, r"In a loop of four lines, the trace of four adjoint generators, exchanging two neighboring generators costs a commutator, which leaves a loop of (\w+) lines\. A loop "
+     r"of four lines is therefore the symmetrized trace \$d_A\^\{abcd\}\$, plus tree diagrams with a factor \$(\S+?)\$\.", ("three", "C_A"))
 read("five lines", sec, r"A loop of (\w+) lines changes sign when its direction is reversed, and the same exchanges restore the old direction, so it reduces to loops of (\w+) lines\.",
      ("five", "four"))
 read("six lines", sec, r"Diagrams in which every loop has at least (\w+) lines need (\d+) vertices \(Table~2 of Ref\.~\\cite\{vanRitbergen:1998pn\}\) and do not occur up to (\w+) points\.",
@@ -555,8 +555,8 @@ expect("size of K", np.array(kk_matrix(7)[0]).shape == (720, 120))
 read("odd n", sec, r"Appendix~\\ref\{app:interference\} proves that the top-genus form \$(\S+?)\$ vanishes on the KK subspace for every odd \$n\\ge(\d)\$, so that the sum in "
      r"Eq\.~\\eqref\{eq:partial\} then stops at \$k=(\S+?)\$\. At (\w+) points App\.~\\ref\{app:fivepoint\} derives this also from the pairing identity of "
      r"Sec\.~\\ref\{sec:pairing\}\. At (\w+) points we have confirmed it in exact integer arithmetic as a check: with \$K\$ of size \$(\S+?)\$, the \$(\S+?)\$ matrix "
-     r"\$(\S+?)\$ vanishes identically\.",
-     ("-H_{(n-1)/2}", "5", "(n-5)/2", "five", "seven", "720\\times120", "120\\times120", "K^TM_{H_3}K"))
+     r"\$(\S+?)\$, with \$M_\{H_3\}\$ the 0/1 matrix of \$H_3\$, vanishes identically\.",
+     ("H_{(n-1)/2}", "5", "(n-5)/2", "five", "seven", "720\\times120", "120\\times120", "K^TM_{H_3}K"))
 expect("after the display", "In Eq.~\\eqref{eq:quartic} $L$ and $\\Gamma_1$ do not depend on $N$, so $\\Gamma_1/L$ can be computed for SU(2)." in sec)
 expect("Sec. II C", "Appendix~\\ref{app:interference} shows that this form vanishes on the KK subspace for every odd $n\\ge5$, so that the sum then stops at $k=(n-5)/2$." in T)
 expect("App. C", "which App.~\\ref{app:interference} proves for every odd $n\\ge5$, from the pairing identity~\\eqref{eq:polarized}." in T)

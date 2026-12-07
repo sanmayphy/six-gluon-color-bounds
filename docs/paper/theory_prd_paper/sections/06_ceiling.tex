@@ -4,7 +4,8 @@
 %======================================================================================
 
 We now turn to the opposite question, namely how large the subleading-color correction can become. Since $X_h/L$ does not
-depend on $N$, any bound on it gives an $N$-independent ceiling for $r_{\rm MHV}$ through Eq.~\eqref{eq:rXh}. The numerical
+depend on $N$, any bound on it gives, through Eq.~\eqref{eq:rXh}, a ceiling for $r_{\rm MHV}$ that holds
+for every $N$. The numerical
 answer is clear. Maximizing $r_{\rm MHV}$ over the real and imaginary parts of six celestial coordinates from 60 random starts
 gives a largest value of $X_h/L=3/4$, to within $10^{-8}$. None of $2\times10^4$ random configurations exceeds it. In this
 section we prove the bound and find exactly where it is attained.
@@ -77,12 +78,11 @@ The blocks are labeled by irreducible representations of $S_6$: even $(6)$, $(5,
 $(2^3)$, $(2,1^4)$ with $m_\beta=1,1,3,2,1,3,1$, and odd $(4,2)$, $(4,1^2)$, $(3,2,1)$, $(3,1^3)$, $(2^3)$, $(2,1^4)$ with
 $m_\beta=2,1,2,2,1,1$.
 
-The certificate implies the inequality at once. By Cholesky factorization we can write $G^\beta=L_\beta L_\beta^T$ with
-$L_\beta$ real. Block $\beta$ then contributes
-$\sum_{\pi\in S_6}\sum_{c=1}^{m_\beta}\big(\sum_{a=1}^{m_\beta}(L_\beta)_{ac}h^\beta_a(z\circ\pi)\big)^2$, a sum of squares of real
+The certificate implies the inequality at once. By Cholesky factorization we can write $G^\beta=\mathcal L_\beta \mathcal L_\beta^T$ with
+$\mathcal L_\beta$ real. Block $\beta$ then contributes
+$\sum_{\pi\in S_6}\sum_{c=1}^{m_\beta}\big(\sum_{a=1}^{m_\beta}(\mathcal L_\beta)_{ac}h^\beta_a(z\circ\pi)\big)^2$, a sum of squares of real
 polynomials, and so $P_c\ge0$. The seeds and Gram matrices are part of the data accompanying this paper. The certificate has
-$\sum_{\beta=1}^{13}m_\beta=21$ seeds, and with the $720$ permutations it is a sum of at most $21\times720$ squares of
-weight-two polynomials. We have not been able to compress it into a form as transparent as Eq.~\eqref{eq:sos}.
+$\sum_{\beta=1}^{13}m_\beta=21$ seeds, and with the $720$ permutations it is a sum of at most $21\times720$ squares of polynomials of weight $-2$ in every gluon. We have not been able to compress it into a form as transparent as Eq.~\eqref{eq:sos}.
 
 The proof of Eq.~\eqref{eq:ceilcert} follows that of Eq.~\eqref{eq:sos}. Positive definiteness of every $G^\beta$ is checked by
 an exact $LDL^T$ factorization over $\mathbb Q$, in which every pivot is a positive rational. For the identity, we substitute
@@ -121,8 +121,7 @@ $i,j\le5$ and $\ang{\zeta_i\zeta_6}=-1$.
 The brackets of gluon 1 or 6 have modulus 1, those of two neighbors on the equator, such as $\ang{\zeta_2\zeta_3}=1-i$, modulus
 $\sqrt2$, and those of two opposite gluons on the equator, $\ang{\zeta_2\zeta_4}=2$ and $\ang{\zeta_3\zeta_5}=2i$, modulus 2. Let
 $\ell(\sigma)$ be the number of back-to-back pairs, $(1,6)$, $(2,4)$ and $(3,5)$, that are adjacent in $\sigma$. If gluons 1
-and 6 are adjacent in $\sigma$, they take part in three of its six adjacencies, and the other three join gluons on the equator,
-$\ell(\sigma)-1$ of them are opposite ones. Otherwise they take part in four, and the other two join gluons on the equator,
+and 6 are adjacent in $\sigma$, they take part in three of its six adjacencies, and the other three join gluons on the equator, $\ell(\sigma)-1$ of them opposite ones. Otherwise they take part in four, and the other two join gluons on the equator,
 $\ell(\sigma)$ of them opposite ones. In both cases $|\PT_\sigma|^2=2^{-2-\ell(\sigma)}$. A given set of $j$ back-to-back pairs is
 adjacent in $2^j(5-j)!$ of the 120 orderings, and inclusion and exclusion give 32, 48, 24 and 16 orderings with $\ell=0$, 1, 2
 and 3. Hence $L=\frac14\big(32+\frac{48}2+\frac{24}4+\frac{16}8\big)=16$.
@@ -258,7 +257,8 @@ Eq.~\eqref{eq:su2}, $|\mathcal E|^2=3L+\frac32X_h$, so the two bounds also read
 3L\le|\mathcal E|^2\le\tfrac{33}{8}L .
 \label{eq:su2band}
 \end{equation}
-The SU(2) color sum of a six-gluon MHV amplitude thus lies between its baseline value $3L$ and $11/8$ times this value. At the regular
+The SU(2) color sum $2^4|\mathcal E|^2$ of a six-gluon MHV amplitude thus lies between its baseline value
+$2^4\cdot3L$ and $11/8$ times this value. At the regular
 octahedron, exact arithmetic gives $(\alpha,\beta,\gamma)=(105,101,50)/256$, and Eq.~\eqref{eq:weights} gives
 $X_h/L=192/256=\frac34$, the value found by hand in Sec.~\ref{sec:attainment}.
 
@@ -279,7 +279,7 @@ Since $r_{\rm MHV}$ is constant along rotations and boosts, its first derivative
 configuration. Differentiating this once more at the octahedron, where all first derivatives vanish, shows that the Hessian of
 $X_h/L$ there vanishes whenever one of its two arguments is a rotation or a boost. Parity, which reverses every direction and also leaves $r_{\rm MHV}$ unchanged, maps each shear to itself
 and each bending to its negative, so the Hessian does not couple the two kinds. By Schur's lemma it is therefore a multiple
-$\lambda_s$ of the identity on the shears and a multiple $\lambda_b$ on the bendings, with respect to the angles. We find the
+$\mu_s$ of the identity on the shears and a multiple $\mu_b$ on the bendings, with respect to the angles. We find the
 two numbers at the end of this section.
 
 The third observation concerns the radiation of one gluon off the others. We fix the directions of gluons $1,\dots,5$ and
@@ -314,7 +314,7 @@ Hermitian form that vanishes on vectors that span its space is zero. This part i
 bounds hold only on the curve that the eikonal factors trace as gluon 6 moves, not for five-point forms in general. For random
 five-point configurations and general vectors in place of $e_j(z_6)$, $\Gamma_1/L$ indeed takes negative values in every case we sampled, and values above
 $\frac32$ in about one in twenty.
-Positivity can thus not come from a sum of squared moduli of holomorphic functions of $z_6$, which a semidefinite five-point
+Positivity thus cannot come from a sum of squared moduli of holomorphic functions of $z_6$, which a semidefinite five-point
 form would provide. It needs functions of both $z_6$ and $\bar z_6$, such as the parity-odd invariants of the
 certificate~\eqref{eq:sos}.
 
@@ -379,7 +379,7 @@ subtracting $w^3/(w^4-1)$ from every $e_j$ and multiplying by $w(w^4-1)$, neithe
 $w^3\psi_1+w^2\psi_2+w\psi_3-\delta_1$. Both forms in Eq.~\eqref{eq:pyramidforms} are unchanged when gluons $2,\dots,5$ are
 permuted cyclically, so modes with different angular momentum are orthogonal with respect to them. For the mode $\psi_m$,
 $|e_j-e_l|^2$ is 2, 4 and 2 for neighbors and 4, 0 and 4 for opposite gluons, for $m=1$, 2 and 3, and 1 for the pairs of gluon 1,
-while $\delta_1$ contributes only through the pairs of gluon 1. Eq.~\eqref{eq:pyramidforms} therefore gives
+while $\delta_1$ contributes only through the pairs of gluon 1. Equation~\eqref{eq:pyramidforms} therefore gives
 $\Gamma_1(\psi_1)=\Gamma_1(\psi_3)=-8b$, $\Gamma_1(\psi_2)=16b$, $\Gamma_1(\delta_1)=0$, $L(\psi_1)=L(\psi_3)=16$, $L(\psi_2)=\frac{41}2$
 and $L(\delta_1)=\frac72$, and with $\rho=|w|=\tan(\theta/2)$,
 $\Gamma_1\propto-8b\rho^6+16b\rho^4-8b\rho^2=-8b\rho^2(\rho^2-1)^2$ and $L\propto16\rho^6+\frac{41}2\rho^4+16\rho^2+\frac72$, with the
@@ -428,11 +428,11 @@ length is the same for all gluons. On the tangent plane of one gluon it is a qua
 by $90^\circ$ about the axis of that gluon, and hence a multiple of the squared length of the displacement. It is therefore the
 same for every gluon and every direction of motion. The twelve displacements of single gluons, two perpendicular ones for each
 gluon, form an orthonormal basis, and summing the squared components over them gives three, the dimension, for each kind. Each component therefore has
-squared length $\frac14$, and the Hessian of $X_h/L$ on the displacement is $\frac14(\lambda_s+\lambda_b)$. In
+squared length $\frac14$, and the Hessian of $X_h/L$ on the displacement is $\frac14(\mu_s+\mu_b)$. In
 Eq.~\eqref{eq:slice}, gluon 6 moves away from the octahedron by the angle $\pi-\theta$, and
-$X_h/L=\frac34-\frac{315}{512}(\pi-\theta)^2+O((\pi-\theta)^4)$, so that $\frac14(\lambda_s+\lambda_b)=-\frac{315}{256}$. In Eq.~\eqref{eq:tilt}, gluons 5 and 6 move by the angle $t$ in opposite
+$X_h/L=\frac34-\frac{315}{512}(\pi-\theta)^2+O((\pi-\theta)^4)$, so that $\frac14(\mu_s+\mu_b)=-\frac{315}{256}$. In Eq.~\eqref{eq:tilt}, gluons 5 and 6 move by the angle $t$ in opposite
 directions. This displacement has squared length 2, of which 1 belongs to the rotation about $\hat y$ and 1 to a shear, and
-$X_h/L=\frac34-\frac{165}{128}t^2+O(t^4)$, so that $\lambda_s=-\frac{165}{64}$. Hence $\lambda_b=-\frac{75}{32}$. Both are
+$X_h/L=\frac34-\frac{165}{128}t^2+O(t^4)$, so that $\mu_s=-\frac{165}{64}$. Hence $\mu_b=-\frac{75}{32}$. Both are
 negative, and the octahedron is a strict local maximum, up to Lorentz transformations. None of this proves the ceiling away from
 the two families, which rests on the certificate~\eqref{eq:ceilcert}, but it shows where the value $\frac34$ and the octahedron
 come from.

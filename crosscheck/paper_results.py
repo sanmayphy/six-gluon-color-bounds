@@ -184,11 +184,11 @@ R("structure.su2_upper", "sec:structure", "ratio of the SU(2) color sum's upper 
   "$11/8$ times this value", "11/8", "proved")
 R("structure.su2band", "sec:structure", "Eq. (58): SU(2) form of the bounds", "3L\\le|\\mathcal E|^2\\le\\tfrac{33}{8}L",
   "3L <= |E|^2 <= 33L/8", "computer-assisted")
-R("structure.lambda_s", "sec:structure", "Hessian eigenvalue lambda_s at the octahedron", "$\\lambda_s=-\\frac{165}{64}$",
+R("structure.mu_s", "sec:structure", "Hessian eigenvalue mu_s (shears) at the octahedron", "$\\mu_s=-\\frac{165}{64}$",
   "-165/64", "exact evaluation")
-R("structure.lambda_b", "sec:structure", "Hessian eigenvalue lambda_b at the octahedron", "$\\lambda_b=-\\frac{75}{32}$",
+R("structure.mu_b", "sec:structure", "Hessian eigenvalue mu_b (bendings) at the octahedron", "$\\mu_b=-\\frac{75}{32}$",
   "-75/32", "exact evaluation")
-R("structure.sum", "sec:structure", "(lambda_s + lambda_b)/4", "\\frac14(\\lambda_s+\\lambda_b)=-\\frac{315}{256}$", "-315/256",
+R("structure.sum", "sec:structure", "(mu_s + mu_b)/4", "\\frac14(\\mu_s+\\mu_b)=-\\frac{315}{256}$", "-315/256",
   "exact evaluation")
 R("structure.eps_low", "sec:structure", "smallest displacement in the random test", "$10^{-6}\\le\\epsilon", 1e-6, "parameter")
 
@@ -383,7 +383,7 @@ NOT_RESULTS = [  # numbers printed outside the displays that are not results, wi
     ("\\frac12", "with $X'=\\frac12\\sum_{", "coefficient in a definition"),
     ("\\frac32", "$|\\mathcal E|^2=3L+\\frac32X_h$", "coefficient in Eq. (21) restated"),
     ("\\frac14", "Each component therefore has squared length $\\frac14$", "step in the Hessian computation"),
-    ("\\frac14", "on the displacement is $\\frac14(\\lambda_s+\\lambda_b)$", "coefficient of a formula"),
+    ("\\frac14", "on the displacement is $\\frac14(\\mu_s+\\mu_b)$", "coefficient of a formula"),
     ("1/2", "by $20$, $-5$ or $1/2$", "test values replacing one entry"),
 ]
 

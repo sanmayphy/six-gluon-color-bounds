@@ -351,7 +351,8 @@ for claim in ("The representations of Sec.~\\ref{sec:kkderivation} prove it with
     if claim not in secVA:
         problems.append(("Sec. V A", claim[:50]))
 disp = lambda lab: strip_layout(paper_display(lab).split("\\begin{equation}", 1)[-1])
-if "\\lambda\\in\\{(4,2),(2^3),(3,1^3)\\}" not in disp("eq:schurQ") or "q_\\lambda\\,L(A_\\lambda)".replace("\\,", "") not in disp("eq:schurQ"):
+if ("\\mathcalQ(A)=\\sum_{R\\in\\{(4,2),(2^3),(3,1^3)\\}}" not in disp("eq:schurQ")      # Q -> \mathcal Q, lambda -> R (7 Dec 2026)
+        or "q_R\\,L(A_R)".replace("\\,", "") not in disp("eq:schurQ")):
     problems.append("(E1)")
 e2 = re.findall(r"\((\d),(\d),(\d)\)", disp("eq:positions"))
 if [tuple(map(int, x)) for x in e2] != table:

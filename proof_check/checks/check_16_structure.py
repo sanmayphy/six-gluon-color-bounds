@@ -100,7 +100,8 @@ C2 = np.array(C_N_matrix(6, 2), dtype=float)
 m58 = re.fullmatch(r"3L\\le\|\\mathcalE\|\^2\\le\\tfrac\{(\d+)\}\{(\d)\}L\.?", disp("eq:su2band"))
 rel58 = re.search(r"By Eq\.~\\eqref\{eq:su2\}, \$\|\\mathcal E\|\^2=3L\+\\frac32X_h\$, so the two bounds also read", SEC)
 ok = bool(m58) and Fr(int(m58.group(1)), int(m58.group(2))) == Fr(33, 8) == 3 + Fr(3, 2) * Fr(3, 4) and bool(rel58)
-ok &= "between its baseline value $3L$ and $11/8$ times this value" in SEC and Fr(33, 8) / 3 == Fr(11, 8)
+ok &= ("The SU(2) color sum $2^4|\\mathcal E|^2$ of a six-gluon MHV amplitude thus lies between its baseline value $2^4\\cdot3L$ and "
+       "$11/8$ times this value" in SEC and Fr(33, 8) / 3 == Fr(11, 8))   # 2^(n-2)|E|^2 at n = 6, Sec. III B (since 7 Dec 2026)
 dev = 0.0
 for _ in range(100):
     p = pt6(RNG.normal(size=6) + 1j * RNG.normal(size=6))
@@ -109,7 +110,7 @@ for _ in range(100):
     dev = max(dev, abs(E2 - (3 * L + 1.5 * xh(p))) / L)
     ok &= 3 * L - 1e-9 * L <= E2 <= 33 / 8 * L + 1e-9 * L
 check("C16.2", "Eq. (58): |E|^2 = A^dagger C_2 A/16 = 3L + (3/2)X_h on 100 Parke-Taylor vectors, inside [3L, (33/8)L]; 33/8 = 3 + (3/2)(3/4) "
-      "and 11/8 of the baseline value 3L, as printed", ok and dev < 1e-9)
+      "and 11/8 of the baseline value 2^4 3L of the SU(2) color sum 2^4 |E|^2, as printed", ok and dev < 1e-9)
 
 # ---------------------------------------------------------------------------------------------------- C16.3
 mu = lambda w: (w + 2) / (w + 3)
@@ -300,8 +301,8 @@ ok5 = f0 == Fr(3, 4) and sp.expand(cp - want) == 0
 q = lambda v: (sp.Matrix(v).T * H * sp.Matrix(v))[0] / (sp.Matrix(v).T * sp.Matrix(v))[0]
 ok5 &= q([int(x) for x in SHEAR]) == sp.Rational(-165, 64) and q([int(x) for x in BEND]) == sp.Rational(-75, 32)
 ok5 &= all(q([int(round(x)) for x in vec]) == 0 for vec in LOR)
-ok5 &= ("By Schur's lemma it is therefore a multiple $\\lambda_s$ of the identity on the shears and a multiple $\\lambda_b$ on the bendings, with "
-        "respect to the angles." in SEC and "so that $\\lambda_s=-\\frac{165}{64}$. Hence $\\lambda_b=-\\frac{75}{32}$." in SEC)
+ok5 &= ("By Schur's lemma it is therefore a multiple $\\mu_s$ of the identity on the shears and a multiple $\\mu_b$ on the bendings, with "
+        "respect to the angles." in SEC and "so that $\\mu_s=-\\frac{165}{64}$. Hence $\\mu_b=-\\frac{75}{32}$." in SEC)
 # the gradient vanishes (first derivative, exact): d/dt (X - f0 L) at t = 0 for every unit direction
 
 
@@ -725,10 +726,10 @@ claims12 = [
     "kind does not change when the displacement is rotated.",
     "On the tangent plane of one gluon it is a quadratic form that is invariant under the rotation by $90^\\circ$ about the axis of that gluon, "
     "and hence a multiple of the squared length of the displacement.",
-    "Each component therefore has squared length $\\frac14$, and the Hessian of $X_h/L$ on the displacement is $\\frac14(\\lambda_s+\\lambda_b)$.",
-    "$X_h/L=\\frac34-\\frac{315}{512}(\\pi-\\theta)^2+O((\\pi-\\theta)^4)$, so that $\\frac14(\\lambda_s+\\lambda_b)=-\\frac{315}{256}$.",
+    "Each component therefore has squared length $\\frac14$, and the Hessian of $X_h/L$ on the displacement is $\\frac14(\\mu_s+\\mu_b)$.",
+    "$X_h/L=\\frac34-\\frac{315}{512}(\\pi-\\theta)^2+O((\\pi-\\theta)^4)$, so that $\\frac14(\\mu_s+\\mu_b)=-\\frac{315}{256}$.",
     "This displacement has squared length 2, of which 1 belongs to the rotation about $\\hat y$ and 1 to a shear, and "
-    "$X_h/L=\\frac34-\\frac{165}{128}t^2+O(t^4)$, so that $\\lambda_s=-\\frac{165}{64}$.",
+    "$X_h/L=\\frac34-\\frac{165}{128}t^2+O(t^4)$, so that $\\mu_s=-\\frac{165}{64}$.",
     "Differentiating this once more at the octahedron, where all first derivatives vanish, shows that the Hessian of $X_h/L$ there vanishes "
     "whenever one of its two arguments is a rotation or a boost.",
 ]
@@ -736,7 +737,7 @@ miss12 = [c[:60] for c in claims12 if c not in SEC]
 check("C16.12", "Hessian from the two families: rotations, boosts, shears, bendings orthonormal, 3 dimensions each; every single-gluon unit "
       "displacement has squared component 1/4 on each and exact second derivative -315/256; the tilt has squared length 2 (1 rotation about y, "
       "1 shear) and exact second derivative -165/64; H annihilates rotations and boosts; Eq. (60) gives 3/4 - (315/512)(pi-theta)^2, Eq. (62) "
-      f"3/4 - (165/128)t^2, so lambda_s = -165/64 and lambda_b = -75/32; {len(claims12) - len(miss12)}/{len(claims12)} statements as printed",
+      f"3/4 - (165/128)t^2, so mu_s = -165/64 and mu_b = -75/32; {len(claims12) - len(miss12)}/{len(claims12)} statements as printed",
       ok and not miss12)
 for m_ in miss12:
     print("    missing:", m_)

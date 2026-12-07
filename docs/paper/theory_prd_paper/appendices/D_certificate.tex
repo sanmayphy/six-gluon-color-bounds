@@ -4,7 +4,7 @@
 %======================================================================================
 
 The computer-assisted step in the proof of Eq.~\eqref{eq:sos} is the vanishing of a polynomial on a finite grid. We
-evaluated both sides of Eq.~\eqref{eq:soscomplex} on the gauge slice $z_{1,2,3}=w_{1,2,3}=(0,1,-1)$, for
+evaluated both sides of Eq.~\eqref{eq:soscomplex} on the slice $z_{1,2,3}=w_{1,2,3}=(0,1,-1)$, for
 $(z_4,z_5,z_6,w_4,w_5,w_6)$ in the product of the six sets $\{2,\dots,6\}$, $\{7,\dots,11\}$, \dots, $\{27,\dots,31\}$. We chose these
 sets so that all celestial coordinates are distinct, and we computed the left side from the polynomials $V\PT_\tau$ and the
 right side from $4\times4$ integer determinants of the rows $(1,z_i,w_i,z_iw_i)$, all in exact rational arithmetic. The two
@@ -19,7 +19,7 @@ and the determinants from their definitions. Expanded exactly as a polynomial wi
 $(z_4,z_5,z_6,w_4,w_5,w_6)$, the left side of Eq.~\eqref{eq:soscomplex} has 3452 monomials, of degree at most four in each
 variable. The difference of the two sides is the zero polynomial, so this check needs no interpolation argument at all. The
 real form, Eq.~\eqref{eq:sos} with its constants 192 and 16, also expands to an exact identity in the real coordinates of
-$z_{4,5,6}$ with $z_{1,2,3}=(0,1,-1)$. Finally, both sides agree exactly at random rational points without any gauge fixing,
+$z_{4,5,6}$ with $z_{1,2,3}=(0,1,-1)$. Finally, both sides agree exactly at random rational points without fixing the frame,
 which tests the Lorentz-covariance step on its own. The momentum form, Eq.~\eqref{eq:sosmom}, follows from Eq.~\eqref{eq:sos}
 by the exact substitution~(\ref{eq:dict2}). We also evaluated it directly from spinor brackets, Mandelstam invariants and
 $\varepsilon$-invariants. It holds on 400 physical events (half of them from the LHC-like sample) to $3\times10^{-9}$, the
@@ -62,8 +62,7 @@ afterward, and the quotients from multivariate division~\cite{Cox:2015ode}. None
 verification script multiplies out $M^{(0)}F$ and the two sums $\sum_{j=1}^{131}q_{ij}\mathcal F^{(0)}_j$ and
 $\sum_{j=1}^{57}q'_{ij}\mathcal F^{(1)}_j$, and compares them exactly with $\mathcal F^{(0)}$, $\Delta_z\mathcal F^{(1)}$ and $\Delta_w\mathcal F^{(2)}$. It then
 counts the standard monomials of the leading monomials of $\mathcal F^{(2)}$. It reports $|\mathcal F^{(0)}|=131$, $|\mathcal F^{(1)}|=57$ and
-$|\mathcal F^{(2)}|=29$, finds all identities exact, and counts 30 standard monomials, in about 30 minutes on one core. The same chain
-modulo $2^{31}-1$ takes two minutes and gives the same numbers. We did not use the built-in certification of the software,
+$|\mathcal F^{(2)}|=29$, finds all identities exact, and counts 30 standard monomials. The same chain modulo $2^{31}-1$ gives the same numbers. We did not use the built-in certification of the software,
 which checks the opposite inclusion $\ang{F}\subseteq\ang{\mathcal F^{(0)}}$. We also verify in exact arithmetic that the 30 octahedral points, with coordinates in
 $\mathbb Q(i)$, are distinct common zeros of all 95 $F_k$.
 

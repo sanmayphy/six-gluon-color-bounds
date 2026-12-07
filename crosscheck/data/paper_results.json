@@ -516,10 +516,10 @@
    "kind": "value"
   },
   {
-   "id": "structure.lambda_s",
+   "id": "structure.mu_s",
    "label": "sec:structure",
-   "quantity": "Hessian eigenvalue lambda_s at the octahedron",
-   "printed": "$\\lambda_s=-\\frac{165}{64}$",
+   "quantity": "Hessian eigenvalue mu_s (shears) at the octahedron",
+   "printed": "$\\mu_s=-\\frac{165}{64}$",
    "value": "-165/64",
    "status": "exact evaluation",
    "checked_by": "",
@@ -527,10 +527,10 @@
    "kind": "value"
   },
   {
-   "id": "structure.lambda_b",
+   "id": "structure.mu_b",
    "label": "sec:structure",
-   "quantity": "Hessian eigenvalue lambda_b at the octahedron",
-   "printed": "$\\lambda_b=-\\frac{75}{32}$",
+   "quantity": "Hessian eigenvalue mu_b (bendings) at the octahedron",
+   "printed": "$\\mu_b=-\\frac{75}{32}$",
    "value": "-75/32",
    "status": "exact evaluation",
    "checked_by": "",
@@ -540,8 +540,8 @@
   {
    "id": "structure.sum",
    "label": "sec:structure",
-   "quantity": "(lambda_s + lambda_b)/4",
-   "printed": "\\frac14(\\lambda_s+\\lambda_b)=-\\frac{315}{256}$",
+   "quantity": "(mu_s + mu_b)/4",
+   "printed": "\\frac14(\\mu_s+\\mu_b)=-\\frac{315}{256}$",
    "value": "-315/256",
    "status": "exact evaluation",
    "checked_by": "",
@@ -2036,7 +2036,7 @@
   },
   {
    "printed": "\\frac14",
-   "context": "on the displacement is $\\frac14(\\lambda_s+\\lambda_b)$",
+   "context": "on the displacement is $\\frac14(\\mu_s+\\mu_b)$",
    "reason": "coefficient of a formula"
   },
   {

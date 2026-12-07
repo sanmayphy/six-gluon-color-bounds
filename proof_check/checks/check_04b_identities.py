@@ -725,7 +725,7 @@ class Pairing:
                             (r"\\mathcalP_n\((w|z)\)", lambda g: getattr(self, "P" + g[0])), (r"\\mathcalP_m", lambda g: self.Pm),
                             (r"\\mathcalN_(n|m|3)", lambda g: (lambda q: N ** q - N ** (q - 2))({"n": self.n, "m": self.m, "3": 3}[g[0]])),
                             (r"\(-1\)\^(n|m|\{n\+1\}|\{n\+1\+m\}|\{2m\+2\})", lambda g: (-1) ** EPS[g[0]](self)), (r"\\Pi_\{(k|l)(k|l)\}", lambda g: self.Pi(e[g[0]], e[g[1]])),
-                            (r"\\Pi_m(?:\(x,x\))?", lambda g: sum(PT(s_, self.z) ** 2 for s_ in self.Om)), (r"A_\{(k|l)(k|l)\}", lambda g: self.A(e[g[0]], e[g[1]])), (r"C_A", lambda g: 2 * N),
+                            (r"\\Pi_m(?:\(x,x\))?", lambda g: sum(PT(s_, self.z) ** 2 for s_ in self.Om)), (r"\\mathcalA_\{(k|l)(k|l)\}", lambda g: self.A(e[g[0]], e[g[1]])), (r"C_A", lambda g: 2 * N),
                             (r"\\(?:cdot|times)", lambda g: 1), (r"N\^3", lambda g: N ** 3), (r"N", lambda g: N), (r"(\d+)", lambda g: int(g[0])),
                             (r"P", lambda g: PT((1, 2, 3), self.w) * PT((1, 2, 3), self.z))):
             m = re.match(pattern, text)

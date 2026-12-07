@@ -101,7 +101,7 @@ for m_ in missing:
 # rewording the existing sentences, with no new lines). The ceiling 28/27 is a safe r_max only for MHV events unweighted separately from
 # the other helicities: accepting the events of a mixed sample with probability r/r_max(h) would change the fractions of the classes, so
 # all helicities unweighted together (sampled or summed) need one r_max, and only the KK bound 104/81 is safe for it (Part 13). The
-# abstract presents the use as possible. The introduction and the conclusions are not part of this change.
+# abstract presents the use as possible. Since the review of the same day the introduction and the conclusions say the same.
 abstract_text = T[T.index("\\begin{abstract}"):T.index("\\end{abstract}")]
 need = [(abstract_text, "As a possible use, full-color reweighting of six-gluon MHV events that are unweighted separately from the "
                         "other helicities would have a safe maximum weight known in advance and would accept at least $6/7$ of them."),
@@ -112,10 +112,19 @@ need = [(abstract_text, "As a possible use, full-color reweighting of six-gluon 
                 "with the KK bound alone, and at least $(8/9)/(28/27)=6/7$ with the ceiling."),
         (sec_f, "For NMHV amplitudes no ceiling below $104/81$ is known, so a safe $r_{\\max}$ for all helicities unweighted "
                 "together is still $104/81$.")]
+intro_text = T[T.index("\\section{Introduction}"):T.index("\\section{Color sums and the ratio $r$}")]
+concl_text = T[T.index("\\section{Conclusions}"):T.index("\\begin{acknowledgments}")]
+need += [(intro_text, "The results may also be useful in event generation. If six-gluon MHV events are unweighted separately from "
+                      "the other helicities, their largest reweighting factor is known in advance and need not be estimated from a "
+                      "sample, and the full-color reweighting accepts at least $6/7$ of them."),
+         (concl_text, "If six-gluon MHV events are unweighted separately from the other helicities, the two bounds together fix a "
+                      "safe maximum reweighting factor in advance, and they guarantee that the full-color reweighting accepts at least "
+                      "$6/7$ of them.")]
 old_wording = ["therefore has a safe maximum weight", "and it accepts at least", "For MHV amplitudes the ceiling",
-               "for a sample of all helicities", "of the full-color reweighting of MHV events"]
-missing = [t[:60] for part, t in need if t not in part] + [o for o in old_wording if o in abstract_text + sec_f]
-check("C13.10", "P-I abstract and Sec. VI F (report C, M3): 28/27 is a safe r_max for MHV events unweighted separately; all "
+               "for a sample of all helicities", "of the full-color reweighting of MHV events", "The results have a direct use",
+               "For six-gluon MHV events the largest reweighting factor", "For six-gluon MHV events the two bounds together"]
+missing = [t[:60] for part, t in need if t not in part] + [o for o in old_wording if o in abstract_text + sec_f + intro_text + concl_text]
+check("C13.10", "P-I abstract, Secs. I and VI F and conclusions (report C, M3): 28/27 is a safe r_max for MHV events unweighted separately; all "
       "helicities unweighted together need one r_max, 104/81; the use is presented as possible; the unconditional wording is gone",
       not missing)
 for m_ in missing:
