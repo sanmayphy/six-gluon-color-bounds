@@ -2,9 +2,9 @@
 
 Sanmay Ganguly, Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India (ORCID [0000-0003-1285-9261](https://orcid.org/0000-0003-1285-9261))
 
-This repository holds the code and the verification scripts of the paper S. Ganguly, *Exact bounds on the full-color to leading-color ratio of squared six-gluon MHV tree amplitudes* (arXiv identifier to be added), the instructions for repeating its
+This repository holds the code and the verification scripts of the paper [arXiv:2612.11942](https://arxiv.org/abs/2612.11942), the instructions for repeating its
 checks, and an overview of how its proofs are built. The archived version, with the two event samples of the paper, is the
-Zenodo record [doi:10.5281/zenodo.24904482](https://doi.org/10.5281/zenodo.24904482); the code here is that of the record, version 1.0.
+Zenodo record [doi:10.5281/zenodo.24904481](https://doi.org/10.5281/zenodo.24904481); the code here is that of the record, version 1.0.
 
 ## The result
 
@@ -207,12 +207,13 @@ Matplotlib and mplhep for `crosscheck/equality_locus_figure.py`; Julia 1.10 with
 | `mg5/` | card, drivers, patch and build scripts for the MG5_aMC comparison |
 | `figures/` | Figures 1 and 2 of this README, as SVG and PDF |
 
-Apart from this README, `.gitignore` and `figures/`, every file is that of the Zenodo record, version 1.0, built
-from the project repository at commit `ef10c5d`. `MANIFEST.sha256` lists their SHA-256 checksums. It is the record's
-file, so its line for `README.md` refers to the record's README; to compare the rest, run
+Apart from this README, `CITATION.cff`, `.gitignore` and `figures/`, every file is that of the Zenodo record, version
+1.0, built from the project repository at commit `ef10c5d`. `CITATION.cff` adds the arXiv identifier of the paper
+to the record's copy and cites the record by its concept DOI. `MANIFEST.sha256` lists the SHA-256 checksums of the record's
+files, so its lines for `README.md` and `CITATION.cff` refer to the record's copies; to compare the rest, run
 
 ```console
-grep -v ' README.md$' MANIFEST.sha256 | shasum -a 256 -c
+grep -v -E ' (README\.md|CITATION\.cff)$' MANIFEST.sha256 | shasum -a 256 -c
 ```
 
 ## Licenses
@@ -223,5 +224,5 @@ it; it is not covered by CC BY, and copyright remains with the author.
 
 ## How to cite
 
-Please cite the paper (S. Ganguly, *Exact bounds on the full-color to leading-color ratio of squared six-gluon MHV tree amplitudes* (arXiv identifier to be added)) and the Zenodo record ([doi:10.5281/zenodo.24904482](https://doi.org/10.5281/zenodo.24904482)). `CITATION.cff` has both, and the **Cite this
+Please cite the paper ([arXiv:2612.11942](https://arxiv.org/abs/2612.11942)) and the Zenodo record ([doi:10.5281/zenodo.24904481](https://doi.org/10.5281/zenodo.24904481)). `CITATION.cff` has both, and the **Cite this
 repository** button of GitHub reads it.
