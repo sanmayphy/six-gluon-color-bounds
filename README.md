@@ -1,10 +1,11 @@
 # Exact bounds on the full-color to leading-color ratio of squared six-gluon MHV tree amplitudes
 
-Sanmay Ganguly, Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India (ORCID [0000-0003-1285-9261](https://orcid.org/0000-0003-1285-9261))
+Sanmay Ganguly, Department of Physics, Indian Institute of Technology Kanpur, Uttar Pradesh 208016, India (ORCID [0000-0003-1285-9261](https://orcid.org/0000-0003-1285-9261))
 
 This repository holds the code and the verification scripts of the paper [arXiv:2612.11942](https://arxiv.org/abs/2612.11942), the instructions for repeating its
 checks, and an overview of how its proofs are built. The archived version, with the two event samples of the paper, is the
-Zenodo record [doi:10.5281/zenodo.24904481](https://doi.org/10.5281/zenodo.24904481); the code here is that of the record, version 1.0.
+Zenodo record [doi:10.5281/zenodo.24904481](https://doi.org/10.5281/zenodo.24904481). Version 1.0 of the record was made for version 1 of the preprint. The files here follow the
+revised paper; the section [Changes since version 1.0 of the record](#changes-since-version-10-of-the-record) lists the main differences.
 
 ## The result
 
@@ -63,8 +64,8 @@ its step and the parts of the derivations that carry it out. Click the figure fo
 
 On the color side, the Fierz identity turns every entry of the color matrix into a power of *N*, one factor for each
 closed color loop. The genus expansion and U(1) decoupling then write *r* through partial sums Γ<sub>k</sub> weighted by
-powers of 1/*N*². This formula holds for every helicity and every *N*, and it turns the question of a floor into the
-question whether the partial sums are non-negative; at six points only Γ<sub>1</sub> is left. On the kinematic side, all
+powers of 1/*N*². This formula holds for every helicity and every *N*, and it gives a floor whenever the
+partial sums are non-negative; at six points only Γ<sub>1</sub> is left. On the kinematic side, all
 color orderings of an MHV amplitude share one prefactor, which cancels in *r*, and what remains is the Parke-Taylor vector
 of the celestial coordinates of the gluons. Lorentz transformations act on these coordinates as Möbius maps, so
 *r*<sub>MHV</sub> is a Möbius-invariant function of *n* points on the celestial sphere.
@@ -105,7 +106,7 @@ python proof_check/checks/run_all.py
 ```
 
 `run_all.py` runs every check script, prints one line per script and a total, and exits with status 0 when all checks pass.
-With Julia available, all 385 checks pass (tested with Python 3.13.11). Check C15.10 needs Julia with the packages of `proof_check/checks/julia`
+With Julia available, all 387 checks pass (tested with Python 3.13.11). Check C15.10 needs Julia with the packages of `proof_check/checks/julia`
 (`julia --project=proof_check/checks/julia -e 'using Pkg; Pkg.instantiate()'`); without them it reports SKIP and is not
 counted. Run everything from the top folder of the repository; the scripts in `amplab/` and `crosscheck/` run as modules,
 for example `python -m crosscheck.degree_two_pairing`.
@@ -122,6 +123,8 @@ for example `python -m crosscheck.degree_two_pairing`.
 | Eq. (G1), the degree-two pairing identity | `check_12_beyond.py`; `python -m crosscheck.degree_two_pairing` (about 20 s) |
 | the other equations and statements, as printed | `proof_check/checks/check_00_conventions.py` to `check_16_structure.py` |
 | Table I and the BCJ floor of Sec. III | `python -m crosscheck.kk_spectra_exact`, `crosscheck.bcj_floor_search`, `crosscheck.bcj_floor_channels` |
+| Sec. VII, the failure of partial-sum positivity at ten points | `check_12_beyond.py` (C12.17); `python -m crosscheck.ten_gluon_partial_sums` (about 2 min, 1 GB of memory) |
+| Secs. III C and VIII, seven-gluon NMHV amplitudes below the sampled range | `check_12_beyond.py` (C12.18) |
 | equality locus on physical kinematics (Sec. V) | `python -m crosscheck.physical_locus`, `crosscheck.certificate_momentum_form` |
 | App. A, the generator | `python -m amplab.run_checks`, `crosscheck.bhpz_conventions`, `crosscheck.validate_fastgen`, `crosscheck.limit_checks`; the MG5_aMC comparison with `crosscheck/run_mg5.py` (see `mg5/README.md`) |
 | App. B, analytic properties of the amplitudes (Table III) | `python -m crosscheck.mhv_properties`, `crosscheck.nmhv_properties` |
@@ -207,14 +210,27 @@ Matplotlib and mplhep for `crosscheck/equality_locus_figure.py`; Julia 1.10 with
 | `mg5/` | card, drivers, patch and build scripts for the MG5_aMC comparison |
 | `figures/` | Figures 1 and 2 of this README, as SVG and PDF |
 
-Apart from this README, `CITATION.cff`, `.gitignore` and `figures/`, every file is that of the Zenodo record, version
-1.0, built from the project repository at commit `ef10c5d`. `CITATION.cff` adds the arXiv identifier of the paper
-to the record's copy and cites the record by its concept DOI. `MANIFEST.sha256` lists the SHA-256 checksums of the record's
-files, so its lines for `README.md` and `CITATION.cff` refer to the record's copies; to compare the rest, run
+`MANIFEST.sha256` lists the SHA-256 checksums of all other files of the repository. To compare them, run
 
 ```console
-grep -v -E ' (README\.md|CITATION\.cff)$' MANIFEST.sha256 | shasum -a 256 -c
+shasum -a 256 -c MANIFEST.sha256
 ```
+
+## Changes since version 1.0 of the record
+
+Version 1.0 of the Zenodo record holds the text of version 1 of the preprint. The text here is the revised one, prepared
+as version 2:
+
+- **Sec. VII.** The paper now conjectures the floor *r*<sub>MHV</sub> ≥ 1 − 1/*N*² itself for every number of gluons. Version 1
+  conjectured more, that every partial genus sum Γ<sub>k</sub> is non-negative. This fails at ten points, close to planar
+  events, while *r*<sub>MHV</sub> stays above the floor there. Secs. I, II and VIII follow.
+- **Secs. III C and VIII.** Seven-gluon NMHV amplitudes go much lower than the sampled *r* ≈ 0.844 when one minimizes over the
+  kinematics. The remark in version 1 on what sets their lower bound is withdrawn.
+- **Checks.** C12.17 and C12.18 in `proof_check/checks/check_12_beyond.py` are new and test these statements.
+  `crosscheck/ten_gluon_partial_sums.py`, also new, evaluates the partial genus sums in exact arithmetic at two explicit 2 → 8
+  events.
+
+The bounds at six gluons, the numbered equations, the other scripts and the event samples are the same.
 
 ## Licenses
 

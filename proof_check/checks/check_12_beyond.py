@@ -1,4 +1,5 @@
-"""Part 12: collinear limits, parity, NMHV, BCJ subspace, real scattering-equation solutions, Sec. VII statements (tags C12.x)."""
+"""Part 12: collinear limits, parity, NMHV, BCJ subspace, real scattering-equation solutions, Sec. VII statements, the failure of
+the partial-sum form of the all-n conjecture at n = 10, and a seven-gluon NMHV event far below the floor (tags C12.x)."""
 
 import itertools
 import os
@@ -715,6 +716,92 @@ missing = [c[:60] for c in claims if c not in SRCG]
 check("C12.16", f"Paper I's App. G as printed: the hand proof (G2)-(G4), the check (G5) and the counting for degree three and seven points, "
       f"{len(claims) - len(missing)}/{len(claims)} statements", not missing)
 for m_ in missing:
+    print("    missing:", m_)
+
+# C12.17 the all-n conjecture as the revised paper states it, and the failure of its partial-sum form at ten points, in exact
+# arithmetic at two physical 2 -> 8 events close to a planar one (crosscheck/ten_gluon_partial_sums.py). Its functions are first
+# tested at seven points against the definition: the sum over all pairs of orderings, with the cycle numbers c7 of common.py.
+from fractions import Fraction                           # noqa: E402
+from crosscheck import ten_gluon_partial_sums as tens    # noqa: E402
+
+SRC17 = " ".join(paper_source().split())
+claims17 = [
+    "We conjecture that for MHV amplitudes $r_{\\rm MHV}\\ge1-N^{-2}$ for all $n$ and $N$.",
+    "It would follow if every partial genus sum satisfied $\\Gamma_k\\ge0$, but this stronger statement fails at ten points: near planar "
+    "events the partial sum $\\Gamma_3=-H_4$ takes negative values, while $r_{\\rm MHV}$ stays above the floor there.",
+    "Beyond six points the floor would follow from the positivity of a family of partial genus sums",
+    "and at ten points one of the partial sums becomes negative near planar events.",
+    "its partial-sum formula relates the question of a floor to the signs of partial genus sums.",
+    "and the floor holds whenever these are non-negative.",
+    "This positivity holds in every test we could devise at seven and eight points, but not at ten points, so we conjecture the floor "
+    "for $r_{\\rm MHV}$ itself.",
+]
+missing17 = [c[:60] for c in claims17 if c not in SRC17]
+old17 = "every partial genus sum satisfies $\\Gamma_k\\ge0$, so that" in SRC17
+
+z7 = [(-5, 2), (-3, -1), (-1, 3), (0, -2), (2, 1), (4, -3), (7, 1)]
+pt7 = []
+for s_ in O(7):                                           # PT on all 720 orderings, exact: 1/(x + i y) = (x - i y)/(x^2 + y^2)
+    re_, im_ = Fraction(1), Fraction(0)
+    for k_ in range(7):
+        (x1, y1), (x2, y2) = z7[s_[k_] - 1], z7[s_[(k_ + 1) % 7] - 1]
+        d_ = (x1 - x2) ** 2 + (y1 - y2) ** 2
+        re_, im_ = (re_ * (x1 - x2) + im_ * (y1 - y2)) / d_, (im_ * (x1 - x2) - re_ * (y1 - y2)) / d_
+    pt7.append((re_, im_))
+re7, im7 = (np.array(v_, dtype=object) for v_ in zip(*pt7))
+H7 = [sum(v_ @ ((c7 == 7 - 2 * g).astype(int).astype(object) @ v_) for v_ in (re7, im7)) for g in range(4)]
+same7 = tens.partial_sums([z7])[0] == [sum(H7[:k_ + 1]) / H7[0] for k_ in (1, 2, 3)]
+
+ok17, shown17 = True, []
+for eps17, gam17 in zip(tens.EPS, tens.partial_sums([tens.celestial(e_) for e_ in tens.EPS])):
+    k17 = tens.momenta(eps17)                             # exact: massless, two incoming gluons, momentum conserved, Eq. (5)
+    ok17 &= (all(sum(k_[mu] for k_ in k17) == 0 for mu in range(4)) and all(k_[0] ** 2 == k_[1] ** 2 + k_[2] ** 2 + k_[3] ** 2 for k_ in k17)
+             and [j_ for j_, k_ in enumerate(k17, 1) if k_[0] < 0] == list(tens.INCOMING)
+             and all((k_[1] / (k_[0] + k_[3]), k_[2] / (k_[0] + k_[3])) == (p_, eps17 * y_) for k_, p_, y_ in zip(k17, tens.P, tens.Y)))
+    ok17 &= gam17[0] > 0 and gam17[1] > 0 and gam17[2] < 0 and gam17[3] == 0 and tens.floor_holds(gam17)
+    shown17.append(f"eps = {eps17}: Gamma_3/L = {float(gam17[2]):.3e} with Gamma_1/L = {float(gam17[0]):.3e}, Gamma_2/L = {float(gam17[1]):.3e}")
+check("C12.17", f"Paper I's all-n conjecture is stated for r_MHV ({len(claims17) - len(missing17)}/{len(claims17)} statements as printed; "
+      f"the partial-sum form is gone: {not old17}); ten points, exact, physical 2 -> 8 events z = p + i eps y: {'; '.join(shown17)}; "
+      f"r > 1 - 1/N^2 for every N; at seven points the same code equals the sum over all pairs of orderings: {same7}",
+      not missing17 and not old17 and same7 and ok17)
+for m_ in missing17:
+    print("    missing:", m_)
+
+# C12.18 the two statements of the revised paper on seven-gluon NMHV amplitudes (Secs. III C and VIII), with an explicit
+# physical 2 -> 5 event far below the sampled r = 0.844. The outgoing three-momenta are decimals whose transverse parts add up to
+# zero, and the beams run along the z axis. The reference value was computed once at 60 digits with a separate recursion.
+from amplab.gluon_bg import canonical_orders  # noqa: E402
+
+claims18 = [
+    "At a given kinematic point physical amplitudes are again more constrained than the subspace they live in.",
+    "at the 24 points we sampled the NMHV and N$^2$MHV amplitudes dip to $r\\approx0.844$, and a minimization over the kinematics goes "
+    "much lower.",
+    "Physical NMHV amplitudes do fall below $8/9$ at seven points. How close they can come to the Kleiss-Kuijf bound $40/81$ will be "
+    "the subject of a later paper.",
+]
+missing18 = [c[:60] for c in claims18 if c not in SRC17]
+old18 = any(c in SRC17 for c in ("set by the helicity sectors", "it remains to be found"))
+P18 = np.array([[-181.83, 263.70, 3109.46], [-52.00, 225.70, 1821.72], [-0.73, 0.80, 5.99], [-5619.69, -154.75, 39447.24],
+                [5854.25, -335.45, -30049.31]])
+h18, ref18 = (0, 0, 0, 1, 1, 1, 1), 0.742373108258         # helicities, all outgoing with 1 = plus; r at 60 digits
+pos7 = {t: k for k, t in enumerate(O(7))}
+perm18 = [pos7[canonical(tuple(x + 1 for x in o_))] for o_ in canonical_orders(7)]
+E18 = np.linalg.norm(P18, axis=1)
+Ea18, Eb18 = (E18.sum() + P18[:, 2].sum()) / 2, (E18.sum() - P18[:, 2].sum()) / 2
+mom18 = np.vstack([[-Ea18, 0, 0, -Ea18], [-Eb18, 0, 0, Eb18], np.column_stack([E18, P18])])
+A18 = amps(mom18); V18 = np.empty_like(A18); V18[perm18] = A18              # 720 orderings x 128 helicities, in the order of O(7)
+col18 = lambda h: V18[:, sum(b << (6 - k) for k, b in enumerate(h))]
+r18 = lambda v: (np.vdot(v, 3.0 ** (c7 - 7) @ v) / np.vdot(v, v)).real
+v18 = col18(h18)
+kk18 = np.linalg.norm(v18 - KN[7] @ v18[DDM[7]]) / np.linalg.norm(v18)      # numerical accuracy, from the Kleiss-Kuijf relations
+su2_18 = 8 / 9 * (1 + (np.vdot(v18, GN[7] @ v18) / np.vdot(v18, v18)).real / 9)
+bar18, w18 = r18(col18(tuple(1 - b for b in h18))), np.vdot(v18, v18).real / np.sum(np.abs(V18) ** 2, axis=0).max()
+ok18 = (np.abs(mom18.sum(axis=0)).max() < 1e-9 * E18.sum() and min(Ea18, Eb18) > 0 and kk18 < 1e-5 and abs(r18(v18) - ref18) < 1e-5
+        and abs(su2_18 - ref18) < 1e-5 and abs(bar18 - ref18) < 1e-5 and w18 > 0.2)
+check("C12.18", f"seven-gluon NMHV: {len(claims18) - len(missing18)}/{len(claims18)} statements as printed, the old claim gone: {not old18}; a "
+      f"physical 2 -> 5 event with r = {r18(v18):.6f} (planar weight {w18:.2f} of the largest helicity), against 0.844 at 24 sampled points; "
+      f"the parity conjugate agrees; KK deviation {kk18:.0e}", not missing18 and not old18 and ok18)
+for m_ in missing18:
     print("    missing:", m_)
 
 summary("check_12_beyond")

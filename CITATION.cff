@@ -6,7 +6,7 @@ type: dataset
 authors:
   - family-names: Ganguly
     given-names: Sanmay
-    affiliation: 'Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India'
+    affiliation: 'Department of Physics, Indian Institute of Technology Kanpur, Uttar Pradesh 208016, India'
     orcid: 'https://orcid.org/0000-0003-1285-9261'
 license:
   - MIT
@@ -30,7 +30,7 @@ preferred-citation:
   authors:
     - family-names: Ganguly
       given-names: Sanmay
-      affiliation: 'Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India'
+      affiliation: 'Department of Physics, Indian Institute of Technology Kanpur, Uttar Pradesh 208016, India'
       orcid: 'https://orcid.org/0000-0003-1285-9261'
   url: 'https://arxiv.org/abs/2612.11942'
   identifiers:
